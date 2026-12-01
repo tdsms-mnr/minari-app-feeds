@@ -15,14 +15,19 @@ XLINE = {
     "en": {"savebar": "Savings goals, as a widget", "datto": "Count down to big days", "kotoba": "Your words, as a widget",
            "mantel": "Your photos, as a widget", "bookspine": "Your reads, as a widget", "museday": "A painting a day, as a widget",
            "todayboard": "Calendars, kept separate", "rowmark": "Count rows on the Lock Screen",
-           "nightwick": "Tonight's candle, from your shelf", "driftfall": "Snow and petals on your photos"},
+           "nightwick": "Tonight's candle, from your shelf", "driftfall": "Snow and petals on your photos",
+           "ukiyobook": "Ukiyo-e on your wallpaper", "backlabel": "Read Japanese & Korean labels",
+           "petalbook": "Fold a flower into the book", "awayglass": "Fold it shut. The sand falls."},
     "ja": {"savebar": "貯金の目標をホーム画面に", "datto": "あと何日をホーム画面に", "kotoba": "好きな言葉をホーム画面に",
            "mantel": "好きな写真をホーム画面に", "bookspine": "読んだ本をホーム画面に", "museday": "毎日1枚の名画をホーム画面に",
            "todayboard": "カレンダーを分けて表示", "rowmark": "編み物の段数をロック画面で",
-           "nightwick": "手元の棚から、今夜の1本を", "driftfall": "自分の写真に雪と花びらを"},
+           "nightwick": "手元の棚から、今夜の1本を", "driftfall": "自分の写真に雪と花びらを",
+           "ukiyobook": "浮世絵を壁紙と画帖に", "backlabel": "海外コスメの全成分を日本語で",
+           "petalbook": "閉じると、花が本にはさまる", "awayglass": "閉じている間だけ、砂が落ちる"},
 }
 XNAME = {"savebar": "Savebar", "datto": "Datto", "kotoba": "Kotoba", "mantel": "Mantel", "bookspine": "Bookspine",
-         "museday": "Museday", "todayboard": "Todayboard", "rowmark": "Rowmark", "nightwick": "Nightwick", "driftfall": "Driftfall"}
+         "museday": "Museday", "todayboard": "Todayboard", "rowmark": "Rowmark", "nightwick": "Nightwick", "driftfall": "Driftfall",
+         "ukiyobook": "Ukiyobook", "backlabel": "Backlabel", "petalbook": "Petalbook", "awayglass": "Awayglass"}
 
 UI = {
     "en": dict(pricing="Pricing, plainly", free="Free", faq_h="Questions people ask", xapps_h="More apps", all_apps="All apps",
@@ -31,7 +36,10 @@ UI = {
     "ja": dict(pricing="料金のこと", free="無料", faq_h="よくある質問", xapps_h="ほかのアプリ", all_apps="すべてのアプリ",
                badge_alt="App Storeからダウンロード", priv_word="プライバシーポリシー", ios="iOS 17以降",
                langs='<a href="../" hreflang="en">English</a> · <b>日本語</b>'),
+    "ko": dict(pricing="요금", free="무료", faq_h="자주 묻는 질문", xapps_h="다른 앱", all_apps="모든 앱",
+               badge_alt="App Store에서 다운로드", priv_word="개인정보 처리방침", ios="iOS 17 이상", langs=""),
 }
+LANG_NAME = {"en": "English", "ja": "日本語", "ko": "한국어"}
 
 CSS = """
   :root { %(light)s }
@@ -121,19 +129,22 @@ def page(app, lang, t):
     e = html.escape
     ui = UI[lang]
     slug = app["slug"]
+    langs = app.get("_langs", ["en", "ja"])
     base = ROOT + "apps/%s/" % slug
-    url = base + ("" if lang == "en" else "ja/")
+    url = base + ("" if lang == "en" else lang + "/")
     up = "" if lang == "en" else "../"          # アプリのフォルダまで
     root = "../../" + up                         # サイトの一番上まで
     img = up + "img/"
-    priv = root + "privacy/%s/%s" % (app["privacy"], "" if lang == "en" else "ja/")
+    plang = lang if lang in app.get("privacy_langs", ["en", "ja"]) else "en"
+    priv = root + "privacy/%s/%s" % (app["privacy"], "" if plang == "en" else plang + "/")
+    xl = lang if lang in ("en", "ja") else "en"   # ほかのアプリのページは英・日だけ
     store = "https://apps.apple.com/app/id%s?pt=129250766&ct=lp-%s-%s&mt=8" % (app["app_id"], slug, lang)
     priv_link = '<a href="%s">%s</a>' % (priv, ui["priv_word"])
     plain = lambda s: s.replace("{priv}", ui["priv_word"])
     li = lambda xs: "".join("<li>%s</li>" % e(x) for x in xs)
 
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "SoftwareApplication", "name": app["name"], "operatingSystem": "iOS 17 or later",
+        {"@type": "SoftwareApplication", "name": app["name"], "operatingSystem": app.get("ios", {}).get("en", "iOS 17 or later"),
          "applicationCategory": app["category"], "description": t["desc"], "installUrl": store, "url": url,
          "offers": [{"@type": "Offer", "price": "0", "priceCurrency": "USD"},
                     {"@type": "Offer", "name": app["name"] + " Pro", "price": app["usd"], "priceCurrency": "USD",
@@ -151,9 +162,19 @@ def page(app, lang, t):
                     for q, a in t["faq"])
     xapps = "\n".join(
         '    <li><a href="%sapps/%s/%s"><img src="%sicons/%s.png" alt="" loading="lazy"><span><b>%s</b>%s</span></a></li>'
-        % (root, a, "" if lang == "en" else "ja/", root, a, XNAME[a], e(XLINE[lang][a])) for a in app["xapps"])
+        % (root, a, "" if xl == "en" else "ja/", root, a, XNAME[a], e(XLINE[xl][a])) for a in app["xapps"])
     other = ("ja/", "日本語") if lang == "en" else ("../", "English")
-    price = app["usd_label"] if lang == "en" else app["jpy_label"]
+    price = {"en": app["usd_label"], "ja": app["jpy_label"], "ko": app.get("krw_label")}[lang]
+    if len(langs) > 2:
+        alts = "".join('<link rel="alternate" hreflang="%s" href="%s%s">\n' % (l, base, "" if l == "en" else l + "/") for l in langs)
+        langs_row = " · ".join("<b>%s</b>" % LANG_NAME[l] if l == lang else
+                               '<a href="%s%s" hreflang="%s">%s</a>' % (up, "" if l == "en" else l + "/", l, LANG_NAME[l]) for l in langs)
+        extra_css = "\n  :lang(ko) body { word-break:keep-all; }\n"
+    else:
+        alts = '<link rel="alternate" hreflang="en" href="%s">\n<link rel="alternate" hreflang="ja" href="%sja/">\n' % (base, base)
+        langs_row = ui["langs"]
+        extra_css = ""
+    sep = "・" if lang == "ja" else " · "
 
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -164,10 +185,8 @@ def page(app, lang, t):
 <title>{e(t['title'])}</title>
 <meta name="description" content="{e(t['desc'])}">
 <link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="en" href="{base}">
-<link rel="alternate" hreflang="ja" href="{base}ja/">
-<link rel="alternate" hreflang="x-default" href="{base}">
-<style>{CSS % {"light": _vars(app["light"]), "dark": _vars(app["dark"])}}</style>
+{alts}<link rel="alternate" hreflang="x-default" href="{base}">
+<style>{CSS % {"light": _vars(app["light"]), "dark": _vars(app["dark"])}}{extra_css}</style>
 <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=1)}
 </script>
@@ -206,7 +225,7 @@ def page(app, lang, t):
   <ul>
 {xapps}
   </ul>
-  <p class="all"><a href="{root}{'' if lang == 'en' else 'ja/'}">{ui['all_apps']}</a></p>
+  <p class="all"><a href="{root}{'' if xl == 'en' else 'ja/'}">{ui['all_apps']}</a></p>
 </section>
 
 <section class="closing">
@@ -214,14 +233,15 @@ def page(app, lang, t):
   <a class="badge" href="{store}"><img src="{img}badge_{lang}.svg" alt="{ui['badge_alt']}"></a>
 </section>
 
-<footer>{ui['ios']}{' · ' if lang == 'en' else '・'}Made by minari{' · ' if lang == 'en' else '・'}{priv_link}</footer>
-<p class="langs-row">{ui['langs']}</p>
+<footer>{app.get('ios', {}).get(lang, ui['ios'])}{sep}Made by minari{sep}{priv_link}</footer>
+<p class="langs-row">{langs_row}</p>
 """
 
 
 def build(app_dir, app, T):
+    app = dict(app, _langs=list(T))
     for lang, t in T.items():
-        d = app_dir if lang == "en" else os.path.join(app_dir, "ja")
+        d = app_dir if lang == "en" else os.path.join(app_dir, lang)
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
             f.write(page(app, lang, t))

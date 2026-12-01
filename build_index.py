@@ -30,6 +30,10 @@ APPS = [
     ("classicallog", "ClassicalLog", "A journal for classical concerts", "クラシック演奏会の記録"),
     ("slowdial", "Slowdial", "A timer you can watch shrink", "減っていく円盤のタイマー"),
     ("farwalk", "Farwalk", "Walk the real distance to someone", "誰かのところまで、実際の距離を歩く"),
+    ("ukiyobook", "Ukiyobook", "Ukiyo-e on your wallpaper", "浮世絵を壁紙と画帖に"),
+    ("backlabel", "Backlabel", "Read Japanese & Korean labels", "海外コスメの全成分を日本語で"),
+    ("petalbook", "Petalbook", "Fold a flower into the book", "閉じると、花が本にはさまる"),
+    ("awayglass", "Awayglass", "Fold it shut. The sand falls.", "閉じている間だけ、砂が落ちる"),
 ]
 
 T = {
