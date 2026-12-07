@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star — 今夜の星空と流れ星</title>
+<meta name="description" content="Starは、今いる場所の上にある今夜の本物の空を、部屋で眺めるアプリです。">
+<link rel="canonical" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/star/ja/">
+<link rel="alternate" hreflang="en" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/star/">
+<link rel="alternate" hreflang="ja" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/star/ja/">
+<style>
+  :root { --bg:#1B1F2A; --surface:#252A37; --ink:#F3EEE4; --dim:rgba(243,238,228,.62); --track:#3A3140; --accent:#F4D9A0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", sans-serif; line-height:1.7; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:760px; margin:0 auto; padding:48px max(16px, env(safe-area-inset-left)) 64px; }
+  header { display:flex; align-items:center; gap:16px; }
+  header img { width:64px; height:64px; border-radius:15px; }
+  h1 { font-size:32px; line-height:1.25; margin:0; }
+  .lang { color:var(--dim); font-size:14px; margin-top:8px; }
+  .lead { font-size:18px; margin:24px 0 32px; }
+  h2 { font-size:22px; margin:40px 0 12px; }
+  .plans { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:600px) { .plans { grid-template-columns:1fr; } }
+  .plan { background:var(--surface); border-radius:20px; padding:20px 24px; }
+  .plan h3 { margin:0 0 8px; font-size:18px; }
+  .plan ul { margin:0; padding-left:1.1em; }
+  .q { border-top:1px solid var(--track); padding:16px 0; }
+  .q b { display:block; }
+  .q span { color:var(--dim); }
+  a { color:var(--accent); }
+  footer { color:var(--dim); font-size:14px; margin-top:48px; }
+</style>
+<div class="wrap">
+<header><img src="../img/icon.png" alt=""><h1>Star</h1></header>
+<p class="lang"><a href="../">English</a></p>
+<p class="lead">今いる場所の上にある、今夜の本物の空を部屋で眺めるアプリです。晴れて月明かりが少ない見ごろの夜だけ、お知らせします。</p>
+<h2>無料でできること</h2>
+<div class="plans">
+  <div class="plan"><h3>無料</h3><ul><li>今の空を眺める（星・月・惑星・星座）</li><li>見ごろの夜の一覧</li><li>招かれて一緒に見る</li><li>空を画像に書き出す（透かし入り）</li><li>夜の音楽と波の音</li></ul></div>
+  <div class="plan"><h3>Star Pro（月額・年額）</h3><ul><li>見ごろの夜にお知らせ</li><li>招いて一緒に見る</li><li>透かしなしで書き出す</li><li>スタンバイ表示</li><li>大きいウィジェットとロック画面</li><li>すべての音</li></ul></div>
+</div>
+<p>古い星図・あの日の夜空・音は、それぞれ買い切りでも買えます。</p>
+<h2>よくある質問</h2>
+<div class="q"><b>位置はどこかに送られますか</b><span>開発者には送りません。空の計算はiPhoneの中で行い、天気と地名を調べるときだけ、約1kmに丸めた位置をAppleに渡します。<a href="../../../privacy/star/ja/">プライバシーポリシー</a>もご覧ください。</span></div>
+<div class="q"><b>見ごろのお知らせが来ません</b><span>お知らせはStar Proで、晴れて月明かりが少ない夜だけ届きます。「見ごろ」の画面で「見ごろの夜にお知らせ」がオンか、iPhoneの設定でStarの通知が許可されているかを確かめてください。</span></div>
+<div class="q"><b>一緒に見るにはどうしますか</b><span>FaceTimeかメッセージでつながっている相手を、画面の下の「一緒に見る」から招きます。招く人はStar Pro、招かれた人は無料で参加できます。</span></div>
+<div class="q"><b>別のiPhoneで買いました</b><span>メニューの「設定」で「購入を復元」を押してください。</span></div>
+<div class="q"><b>購読をやめるには</b><span>iPhoneの設定 › 自分の名前 › サブスクリプション から解約できます。</span></div>
+<h2>お問い合わせ</h2>
+<p>minariapps@gmail.com</p>
+<footer>© 2026 minari</footer>
+</div>
