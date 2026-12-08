@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noodlepass — Instant Noodle Passport</title>
+<meta name="description" content="A passport for the instant noodles you eat. Log each pack and fill each country.">
+<link rel="canonical" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/noodlepass/">
+<link rel="alternate" hreflang="en" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/noodlepass/">
+<link rel="alternate" hreflang="ja" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/noodlepass/ja/">
+<style>
+  :root { --bg:#F2F1EE; --surface:#FFFFFF; --ink:#2B2829; --dim:#8E8A88; --track:rgba(43,40,41,.08); --accent:#C2573F; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", sans-serif; line-height:1.7; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:760px; margin:0 auto; padding:48px max(16px, env(safe-area-inset-left)) 64px; }
+  header { display:flex; align-items:center; gap:16px; }
+  header img { width:64px; height:64px; border-radius:15px; }
+  h1 { font-size:32px; line-height:1.25; margin:0; }
+  .lang { color:var(--dim); font-size:14px; margin-top:8px; }
+  .lead { font-size:18px; margin:24px 0 32px; }
+  h2 { font-size:22px; margin:40px 0 12px; }
+  .plans { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:600px) { .plans { grid-template-columns:1fr; } }
+  .plan { background:var(--surface); border-radius:20px; padding:20px 24px; }
+  .plan h3 { margin:0 0 8px; font-size:18px; }
+  .plan ul { margin:0; padding-left:1.1em; }
+  .q { border-top:1px solid var(--track); padding:16px 0; }
+  .q b { display:block; }
+  .q span { color:var(--dim); }
+  a { color:var(--accent); }
+  footer { color:var(--dim); font-size:14px; margin-top:48px; }
+</style>
+<div class="wrap">
+<header><img src="img/icon.png" alt=""><h1>Noodlepass</h1></header>
+<p class="lang"><a href="ja/">日本語</a></p>
+<p class="lead">Noodlepass is a passport for the instant noodles you eat. Log each pack with your own photo, a score and a note, and watch each country fill up. Every Monday, the new packs of the week arrive.</p>
+<h2>What's free</h2>
+<div class="plans">
+  <div class="plan"><h3>Free</h3><ul><li>Log packs with your photo, a score and a note</li><li>Your passport: a page and a stamp for each country</li><li>Scan the barcode to find the pack</li><li>The first packs of this week's new releases</li><li>Share your top 10 as an image, export as CSV</li></ul></div>
+  <div class="plan"><h3>Noodlepass Plus (monthly or yearly)</h3><ul><li>All of this week's new releases, every Monday</li><li>Alerts for limited and regional packs</li><li>Alerts for new packs from the makers you choose</li><li>Every pack, country by country, with sort and filter</li></ul></div>
+</div>
+<h2>Questions</h2>
+<div class="q"><b>Where does the list of packs come from?</b><span>Noodlepass keeps its own list of packs (name, release date, country and flavour) and updates it every Monday. When a barcode is not in the list, the app looks it up in Open Food Facts, an open food database.</span></div>
+<div class="q"><b>A pack I scanned isn't found</b><span>Many packs sold outside their home country have different barcodes. Tap "Type it in" and log it by name. You can fix the name, country, date, photo, score and note later.</span></div>
+<div class="q"><b>Are my photos uploaded?</b><span>No. Your log and photos stay on your iPhone. See the <a href="../../privacy/noodlepass/">privacy policy</a>.</span></div>
+<div class="q"><b>I don't get alerts</b><span>Check that notifications for Noodlepass are allowed in the iPhone Settings app, and that the switches are on for the packs or makers you want to hear about.</span></div>
+<div class="q"><b>I subscribed on another iPhone</b><span>Open the subscription screen in the app and tap Restore purchases.</span></div>
+<div class="q"><b>How do I cancel my subscription?</b><span>Open the iPhone Settings app › your name › Subscriptions.</span></div>
+<p>Product data for barcodes not in the list: Open Food Facts (Open Database License).</p>
+<h2>Contact</h2>
+<p>minariapps@gmail.com</p>
+<footer>© 2026 minari</footer>
+</div>
