@@ -19,10 +19,13 @@
 <p>The packs you log (name, country, score, note, date and the photo you add) and the packs you watch are stored on your iPhone. They are never uploaded. Deleting the app deletes this data. If you export your log as a CSV file, it goes only where you choose to send it.</p>
 
 <h2>Camera and photos</h2>
-<p>The camera is used to read the barcode on a pack and to take a photo of what you ate. Barcodes are read and matched on your iPhone. When you choose a photo from your library, only that photo is read. Photos are not uploaded.</p>
+<p>The camera is used to read the barcode on a pack and to take a photo of what you ate. Barcodes are read and matched against the app's list on your iPhone. When you choose a photo from your library, only that photo is read. Photos are not uploaded.</p>
+
+<h2>Barcodes not in the list</h2>
+<p>If a barcode you scan is not in the app's list, the app sends only that barcode number to <a href="https://world.openfoodfacts.org/">Open Food Facts</a>, an open food database, to look up the product name, brand and country. Nothing else about you is sent. Open Food Facts handles the request under its own <a href="https://world.openfoodfacts.org/privacy">privacy policy</a>. Product data from Open Food Facts is available under the Open Database License.</p>
 
 <h2>The list of packs</h2>
-<p>The app downloads the list of packs (names, release dates, flavours and barcodes taken from noodle makers' public product pages) from the developer's small relay on Cloudflare. The request carries only the app's version. Your log, photos, barcodes you scan and any identifier are not sent. Cloudflare's operational logs may briefly hold the request (including the IP address) for a few days. Noodlepass is not affiliated with the makers; product names belong to their owners.</p>
+<p>The app downloads the list of packs (names, release dates, flavours and barcodes taken from noodle makers' public product pages) from the developer's small relay on Cloudflare. The request carries only the app's version. Your log, photos, barcodes you scan and any identifier are not sent to the relay. Cloudflare's operational logs may briefly hold the request (including the IP address) for a few days. Noodlepass is not affiliated with the makers; product names belong to their owners.</p>
 
 <h2>Notifications</h2>
 <p>Alerts for watched packs and new limited packs are scheduled on your iPhone as local notifications. No push server is used.</p>
@@ -36,4 +39,4 @@
 <h2>Contact</h2>
 <p>minariapps@gmail.com</p>
 
-<p class="dim">Effective date: 2026-12-08</p>
+<p class="dim">Effective date: 2026-12-09</p>
