@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<script src="/minari-app-feeds/legacy-notice.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slowdial — shrinking disc timer</title>
+<meta name="description" content="A visual timer in your browser: a coloured disc that shrinks as time passes. Put it next to your Mac or on the classroom projector. No ads, no sign-up.">
+<link rel="canonical" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/slowdial/timer/">
+<link rel="icon" href="../../../icons/slowdial.png">
+<link rel="apple-touch-icon" href="../../../icons/slowdial.png">
+<meta name="theme-color" content="#FAF7F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F1B1B" media="(prefers-color-scheme: dark)">
+<style>
+  :root {
+    --canvas:#FAF7F5; --surface:#FFFFFF; --ink:#3B3436; --track:#EDE7E3; --disc:#C98B86; --on-accent:#FAF7F5;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --canvas:#1F1B1B; --surface:#2A2526; --ink:#F3EDEA; --track:#3A3335; --disc:#C98B86; --on-accent:#1F1B1B;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--canvas); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+  .page {
+    min-height: 100vh; min-height: 100dvh;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 24px 16px 16px;
+  }
+  .stage {
+    flex: 1; width: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .disc {
+    --d: min(65vh, calc(100vh - 210px), calc(100vw - 32px));
+    width: var(--d); height: var(--d); min-width: 120px; min-height: 120px;
+    padding: 0; margin: 0; border: 0; border-radius: 50%;
+    background: none; cursor: pointer; display: block;
+  }
+  @supports (height: 1dvh) {
+    .disc { --d: min(65dvh, calc(100dvh - 210px), calc(100vw - 32px)); }
+  }
+  .disc svg { width: 100%; height: 100%; display: block; }
+  .disc .track { fill: var(--track); }
+  .disc .remain { fill: var(--disc); }
+  .disc .dot { fill: var(--on-accent); }
+  .time {
+    margin: 18px 0 0; font-size: 17px; line-height: 24px; height: 24px;
+    opacity: .55; letter-spacing: .02em;
+  }
+  .chips {
+    margin-top: 18px;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  }
+  .chip {
+    height: 40px; min-width: 40px; padding: 0 16px; border-radius: 999px;
+    border: 1px solid var(--track); background: var(--surface); color: var(--ink);
+    font: inherit; font-size: 15px; line-height: 38px; cursor: pointer; white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--on-accent); }
+  .chip-input {
+    width: 88px; height: 40px; padding: 0 16px; border-radius: 999px;
+    border: 1px solid var(--ink); background: var(--surface); color: var(--ink);
+    font: inherit; font-size: 15px; text-align: center; font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield; appearance: textfield;
+  }
+  .chip-input::-webkit-outer-spin-button, .chip-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .fs {
+    position: fixed; top: 12px; right: 12px;
+    width: 40px; height: 40px; padding: 0; border: 0; border-radius: 999px;
+    background: none; color: var(--ink); opacity: .45; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .fs:hover { opacity: .8; }
+  .fs[hidden] { display: none; }
+  .store {
+    margin-top: 16px; font-size: 12px; line-height: 20px;
+    color: var(--ink); opacity: .45; text-decoration: none;
+  }
+  .store:hover { opacity: .8; text-decoration: underline; }
+  button:focus { outline: none; }
+  button:focus-visible, .store:focus-visible, .chip-input:focus-visible {
+    outline: 2px solid var(--ink); outline-offset: 3px;
+  }
+  .sr {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  @media (max-width: 420px) {
+    .chips { gap: 6px; }
+    .chip { padding: 0 12px; font-size: 14px; }
+    .chip-input { width: 76px; padding: 0 12px; font-size: 14px; }
+  }
+</style>
+
+<div class="page">
+  <button class="fs" id="fs" type="button" hidden>
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path id="fs-icon" d="M2 6.5V2h4.5M11.5 2H16v4.5M16 11.5V16h-4.5M6.5 16H2v-4.5"/>
+    </svg>
+  </button>
+
+  <main class="stage">
+    <button class="disc" id="disc" type="button">
+      <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <circle class="track" cx="50" cy="50" r="50"/>
+        <circle class="remain" id="full" cx="50" cy="50" r="50"/>
+        <path class="remain" id="sector" d=""/>
+        <circle class="dot" cx="50" cy="50" r="1.8"/>
+      </svg>
+    </button>
+    <p class="time" id="time" aria-hidden="true">5:00</p>
+    <p class="sr" id="live" role="timer" aria-live="polite" aria-atomic="true"></p>
+    <div class="chips" id="chips"></div>
+  </main>
+
+  <a class="store" id="store" href="https://apps.apple.com/app/id6816011464?pt=129250766&amp;ct=web-timer-slowdial-en&amp;mt=8">App for iPhone &amp; iPad</a>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var PRESETS = [5, 10, 15, 30];
+  var MIN = 1, MAX = 180, DEFAULT_MIN = 5;
+
+  var TEXT = {
+    ja: { unit: function (m) { return m + "分"; }, done: "おしまい", store: "iPhone・iPadのアプリ",
+          start: "スタート", pause: "一時停止", resume: "再開", custom: "時間を入力（分）",
+          full: "全画面", exitFull: "全画面を終了",
+          left: function (m) { return "残り" + m + "分"; } },
+    en: { unit: function (m) { return m + " min"; }, done: "Done", store: "App for iPhone & iPad",
+          start: "Start", pause: "Pause", resume: "Resume", custom: "Custom minutes",
+          full: "Full screen", exitFull: "Exit full screen",
+          left: function (m) { return m === 1 ? "1 minute left" : m + " minutes left"; } },
+    es: { unit: function (m) { return m + " min"; }, done: "Listo", store: "App para iPhone y iPad",
+          start: "Iniciar", pause: "Pausar", resume: "Reanudar", custom: "Minutos personalizados",
+          full: "Pantalla completa", exitFull: "Salir de pantalla completa",
+          left: function (m) { return m === 1 ? "Queda 1 minuto" : "Quedan " + m + " minutos"; } }
+  };
+
+  var params = new URLSearchParams(location.search);
+
+  function pickLang() {
+    var q = (params.get("lang") || "").toLowerCase();
+    if (TEXT[q]) return q;
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    var l = String(list[0] || "").toLowerCase();
+    if (l.indexOf("ja") === 0) return "ja";
+    if (l.indexOf("es") === 0) return "es";
+    return "en";
+  }
+
+  function parseMinutes(v) {
+    if (v == null || !/^\s*\d+\s*$/.test(v)) return null;
+    var n = parseInt(v, 10);
+    return n >= MIN && n <= MAX ? n : null;
+  }
+
+  // ---- pure maths (also exercised by the node test) ----
+  function fraction(remainingMs, totalMs) {
+    if (totalMs <= 0) return 0;
+    return Math.max(0, Math.min(1, remainingMs / totalMs));
+  }
+  // Sector from 12 o'clock, going counter-clockwise by f of a turn, in a 100×100 box.
+  function sectorPath(f) {
+    if (f <= 0 || f >= 1) return "";
+    var a = f * 2 * Math.PI;
+    var x = 50 - 50 * Math.sin(a);
+    var y = 50 - 50 * Math.cos(a);
+    var large = f > 0.5 ? 1 : 0;
+    return "M50 50L50 0A50 50 0 " + large + " 0 " + x.toFixed(3) + " " + y.toFixed(3) + "Z";
+  }
+  function clock(ms) {
+    var s = Math.ceil(Math.max(0, ms) / 1000);
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    var ss = (sec < 10 ? "0" : "") + sec;
+    if (h > 0) return h + ":" + (m < 10 ? "0" : "") + m + ":" + ss;
+    return m + ":" + ss;
+  }
+  window.SlowdialMath = { fraction: fraction, sectorPath: sectorPath, clock: clock };
+
+  var lang = pickLang();
+  var T = TEXT[lang];
+  document.documentElement.lang = lang;
+
+  var disc = document.getElementById("disc");
+  var full = document.getElementById("full");
+  var sector = document.getElementById("sector");
+  var timeEl = document.getElementById("time");
+  var live = document.getElementById("live");
+  var chips = document.getElementById("chips");
+  var fsBtn = document.getElementById("fs");
+  var fsIcon = document.getElementById("fs-icon");
+  var store = document.getElementById("store");
+
+  store.textContent = T.store;
+  store.href = "https://apps.apple.com/app/id6816011464?pt=129250766&ct=web-timer-slowdial-" + lang + "&mt=8";
+
+  var BASE_TITLE = document.title;
+  var reduced = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+
+  // ---- state ----
+  var minutes = DEFAULT_MIN;
+  var totalMs = minutes * 60000;
+  var status = "idle";           // idle | running | paused | done
+  var endAt = 0;                 // Date.now() based end time while running
+  var heldMs = totalMs;          // remaining while not running
+  var lastAnnounced = null;
+  var lastSecond = -1;
+  var raf = 0;
+
+  function remaining() {
+    if (status === "running") return Math.max(0, endAt - Date.now());
+    if (status === "done") return 0;
+    return heldMs;
+  }
+
+  // ---- chips ----
+  var customBtn, customVal = null;
+
+  function buildChips() {
+    chips.textContent = "";
+    PRESETS.forEach(function (m) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.dataset.m = m;
+      b.textContent = T.unit(m);
+      b.addEventListener("click", function () { choose(m, true); });
+      chips.appendChild(b);
+    });
+    customBtn = document.createElement("button");
+    customBtn.type = "button"; customBtn.className = "chip"; customBtn.id = "custom";
+    customBtn.setAttribute("aria-label", T.custom);
+    customBtn.addEventListener("click", openInput);
+    chips.appendChild(customBtn);
+  }
+
+  function syncChips() {
+    var isPreset = PRESETS.indexOf(minutes) !== -1;
+    customVal = isPreset ? null : minutes;
+    Array.prototype.forEach.call(chips.querySelectorAll(".chip[data-m]"), function (b) {
+      b.setAttribute("aria-pressed", String(Number(b.dataset.m) === minutes));
+    });
+    customBtn.textContent = customVal ? T.unit(customVal) : "…";
+    customBtn.setAttribute("aria-pressed", String(!!customVal));
+  }
+
+  function openInput() {
+    var input = document.createElement("input");
+    input.type = "number"; input.className = "chip-input";
+    input.min = MIN; input.max = MAX; input.step = 1;
+    input.inputMode = "numeric";
+    input.setAttribute("aria-label", T.custom);
+    input.value = customVal || "";
+    input.placeholder = String(minutes);
+    var closed = false;
+    function close(commit) {
+      if (closed) return; closed = true;
+      var m = commit ? parseMinutes(input.value) : null;
+      input.replaceWith(customBtn);
+      if (m) choose(m, true); else syncChips();
+      customBtn.focus({ preventScroll: true });
+    }
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); close(true); }
+      else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(false); }
+    });
+    input.addEventListener("blur", function () { close(true); });
+    customBtn.replaceWith(input);
+    input.focus();
+    input.select();
+  }
+
+  // ---- actions ----
+  function writeUrl() {
+    var p = new URLSearchParams(location.search);
+    p.set("m", String(minutes));
+    try { history.replaceState(null, "", location.pathname + "?" + p.toString() + location.hash); } catch (e) {}
+  }
+
+  function choose(m, start) {
+    minutes = m; totalMs = m * 60000;
+    heldMs = totalMs; status = "idle"; lastAnnounced = null;
+    syncChips(); writeUrl();
+    if (start) run(); else render(true);
+  }
+
+  function run() {
+    if (status === "done") heldMs = totalMs;
+    endAt = Date.now() + heldMs;
+    status = "running";
+    lastAnnounced = null;
+    render(true); loop();
+  }
+
+  function pause() {
+    heldMs = Math.max(0, endAt - Date.now());
+    status = "paused";
+    render(true);
+  }
+
+  function toggle() {
+    if (status === "running") pause(); else run();
+  }
+
+  function reset() {
+    status = "idle"; heldMs = totalMs; lastAnnounced = null;
+    live.textContent = "";
+    render(true);
+  }
+
+  // ---- drawing ----
+  function draw(f) {
+    full.style.display = f >= 1 ? "" : "none";
+    sector.setAttribute("d", sectorPath(f));
+  }
+
+  function render(force) {
+    var rem = remaining();
+    if (status === "running" && rem <= 0) { status = "done"; force = true; }
+    var f = status === "done" ? 0 : fraction(rem, totalMs);
+
+    var sec = Math.ceil(rem / 1000);
+    if (!reduced.matches || force || sec !== lastSecond) draw(f);
+
+    if (force || sec !== lastSecond) {
+      lastSecond = sec;
+      if (status === "done") {
+        timeEl.textContent = T.done;
+        document.title = T.done + " · Slowdial";
+      } else {
+        timeEl.textContent = clock(rem);
+        document.title = status === "idle" ? BASE_TITLE : clock(rem) + " · Slowdial";
+      }
+      disc.setAttribute("aria-label", status === "running" ? T.pause : status === "paused" ? T.resume : T.start);
+      announce(rem);
+    }
+  }
+
+  function announce(rem) {
+    var msg = null;
+    if (status === "done") msg = T.done;
+    else if (status === "running") {
+      var m = Math.ceil(rem / 60000);
+      if (m !== lastAnnounced) { lastAnnounced = m; msg = T.left(m); }
+      else return;
+    } else return;
+    if (msg !== live.textContent) live.textContent = msg;
+  }
+
+  function loop() {
+    cancelAnimationFrame(raf);
+    (function tick() {
+      render(false);
+      if (status === "running") raf = requestAnimationFrame(tick);
+    })();
+  }
+
+  // Keeps the title and end state right while the tab is in the background (rAF pauses there).
+  setInterval(function () { if (status === "running") render(false); }, 1000);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && status === "running") { render(true); loop(); }
+  });
+
+  // ---- input ----
+  disc.addEventListener("click", toggle);
+
+  function inField(e) { return e.target && e.target.tagName === "INPUT"; }
+  document.addEventListener("keydown", function (e) {
+    if (inField(e) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === " " || e.code === "Space") { e.preventDefault(); if (!e.repeat) toggle(); }
+    else if (e.key === "Escape") { reset(); }
+  });
+  document.addEventListener("keyup", function (e) {
+    if (!inField(e) && (e.key === " " || e.code === "Space")) e.preventDefault();
+  });
+
+  // ---- full screen ----
+  var root = document.documentElement;
+  var canFs = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function syncFs() {
+    var on = !!fsElement();
+    fsBtn.setAttribute("aria-label", on ? T.exitFull : T.full);
+    fsIcon.setAttribute("d", on
+      ? "M6.5 2v4.5H2M16 6.5h-4.5V2M11.5 16v-4.5H16M2 11.5h4.5V16"
+      : "M2 6.5V2h4.5M11.5 2H16v4.5M16 11.5V16h-4.5M6.5 16H2v-4.5");
+  }
+  if (canFs) {
+    fsBtn.hidden = false;
+    syncFs();
+    fsBtn.addEventListener("click", function () {
+      if (fsElement()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+    });
+    document.addEventListener("fullscreenchange", syncFs);
+    document.addEventListener("webkitfullscreenchange", syncFs);
+  }
+
+  // ---- start ----
+  buildChips();
+  var fromUrl = parseMinutes(params.get("m"));
+  if (fromUrl) { minutes = fromUrl; totalMs = heldMs = fromUrl * 60000; syncChips(); run(); }
+  else { syncChips(); render(true); }
+})();
+</script>
