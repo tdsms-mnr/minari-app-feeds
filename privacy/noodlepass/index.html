@@ -13,7 +13,7 @@
 <p class="dim"><a href="ja/">日本語</a></p>
 <p class="dim">If the English and Japanese versions differ, the Japanese text is authoritative.</p>
 
-<p>Noodlepass ("the app") is made by an individual developer. The app has no accounts. Your noodle log stays on your iPhone.</p>
+<p>Noodlepass ("the app") is made by an individual developer. The app has no accounts. Your noodle log stays on your iPhone; it is not included in the anonymous usage described below (version 1.0.1 and later).</p>
 
 <h2>What is stored on your device</h2>
 <p>The packs you log (name, country, score, note, date and the photo you add) and the packs you watch are stored on your iPhone. They are never uploaded. Deleting the app deletes this data. If you export your log as a CSV file, it goes only where you choose to send it.</p>
@@ -30,8 +30,24 @@
 <h2>Notifications</h2>
 <p>Alerts for watched packs and new limited packs are scheduled on your iPhone as local notifications. No push server is used.</p>
 
-<h2>No usage data</h2>
-<p>The app does not send usage records, analytics or crash reports to the developer. No third-party analytics or advertising SDK is included. The app does not use the advertising identifier (IDFA).</p>
+<h2>Anonymous usage (version 1.0.1 and later)</h2>
+<p>Up to version 1.0, the app sends nothing to the developer. From version 1.0.1, to learn which parts of the app people use, the following anonymous records are sent to the developer's server.</p>
+<ul>
+  <li>The kind of action taken, such as opening the app, logging a pack (not which pack), scanning a barcode (only whether it was found), opening the subscription screen, or the result of a purchase, with counts such as the number of packs logged</li>
+  <li>App version, OS version and language setting</li>
+  <li>A random identifier generated on the device (deleted when you delete the app)</li>
+  <li>The country of the connection (IP addresses are not stored)</li>
+</ul>
+<p>The following are never sent:</p>
+<ul>
+  <li>The packs you log or watch, their names, scores, notes and photos</li>
+  <li>Barcode numbers you scan</li>
+  <li>Contact details such as name, email address, phone number or postal address</li>
+  <li>Advertising identifier (IDFA) or device identifier (IDFV)</li>
+  <li>IP address</li>
+</ul>
+<p>These records are not used to serve or measure advertising, are not sold or given to data brokers, and are not linked with any third party's tracking data. No third-party analytics, advertising or crash-reporting SDK is included.</p>
+<p>You can stop sending at any time with "Share anonymous usage" in the Search tab. Turning it off also deletes records that have not been sent yet.</p>
 
 <h2>In-app purchases</h2>
 <p>Subscriptions are made and restored through Apple's App Store. The developer does not receive your name, Apple Account or payment details.</p>
@@ -39,4 +55,4 @@
 <h2>Contact</h2>
 <p>minariapps@gmail.com</p>
 
-<p class="dim">Effective date: 2026-12-09</p>
+<p class="dim">Effective date: 2026-12-13</p>
