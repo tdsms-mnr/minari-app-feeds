@@ -21,8 +21,24 @@ The app does not send them to the developer's servers and does not share them wi
 <p>Text on the label is read on your device with Apple's Vision framework. The directions and cautions are translated on your device with Apple's Translation framework; if a language is not on your device yet, iOS may download it from Apple. The developer receives nothing from this.</p>
 <h2>In-app purchase</h2>
 <p>Backlabel Pro is a one-time purchase handled by Apple through the App Store. The developer does not receive your payment details. Whether you own Pro is checked on your device with Apple's StoreKit.</p>
-<h2>No usage data</h2>
-<p>The app has no analytics and sends no usage records to the developer. No third-party SDK is included.</p>
+<h2>Anonymous usage (version 1.0.1 and later)</h2>
+<p>Up to version 1.0, the app sends nothing to the developer. From version 1.0.1, to learn which parts of the app people use, the following anonymous records are sent to the developer's server.</p>
+<ul>
+  <li>The kind of action taken, such as opening the app, reading a label (how it was read, the label's language and the number of ingredients, never the text), saving a label, opening the Pro screen, or the result of a purchase, with counts such as the number of saved labels</li>
+  <li>App version, OS version and language setting</li>
+  <li>A random identifier generated on the device (deleted when you delete the app)</li>
+  <li>The country of the connection (IP addresses are not stored)</li>
+</ul>
+<p>The following are never sent:</p>
+<ul>
+  <li>Photos, the text read from labels, ingredient names, your notes, your list of ingredients to avoid, and what you search for</li>
+  <li>Contact details such as name, email address, phone number or postal address</li>
+  <li>Advertising identifier (IDFA) or device identifier (IDFV)</li>
+  <li>IP address</li>
+</ul>
+<p>These records are not used to serve or measure advertising, are not sold or given to data brokers, and are not linked with any third party's tracking data. No third-party analytics, advertising or crash-reporting SDK is included.</p>
+<p>You can stop sending at any time with "Share anonymous usage" in Settings. Turning it off also deletes records that have not been sent yet.</p>
+
 <h2>Contact</h2>
 <p>minariapps@gmail.com</p>
-<p class="dim">Effective 2026-11-28</p>
+<p class="dim">Effective 2026-12-13</p>
