@@ -1,52 +1,299 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
+<script src="/minari-app-feeds/legacy-notice.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bogday: Carnivorous Garden</title>
-<meta name="description" content="Grow a Venus flytrap, pitcher plants and butterworts on a windowsill.">
+<meta name="apple-itunes-app" content="app-id=6843998904">
+<title>Bogday — grow a Venus flytrap, pitcher plants and butterworts on your windowsill (iPhone)</title>
+<meta name="description" content="A quiet carnivorous plant garden on your windowsill. Care for your plants once a day, watch the bugs they catch, and read what they write in their diary.">
 <link rel="canonical" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/bogday/">
 <link rel="alternate" hreflang="en" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/bogday/">
 <link rel="alternate" hreflang="ja" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/bogday/ja/">
+<link rel="alternate" hreflang="x-default" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/bogday/">
 <style>
-  :root { --bg:#F3F4EF; --surface:#FFFFFF; --ink:#2A3A30; --dim:#5F6B63; --track:#E6E2D8; --accent:#5E7A5E; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", sans-serif; line-height:1.7; -webkit-font-smoothing:antialiased; }
-  .wrap { max-width:760px; margin:0 auto; padding:48px max(16px, env(safe-area-inset-left)) 64px; }
-  header { display:flex; align-items:center; gap:16px; }
-  header img { width:64px; height:64px; border-radius:15px; }
-  h1 { font-size:32px; line-height:1.25; margin:0; }
-  .lang { color:var(--dim); font-size:14px; margin-top:8px; }
-  .lead { font-size:18px; margin:24px 0 32px; }
-  h2 { font-size:22px; margin:40px 0 12px; }
-  .plans { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-  @media (max-width:600px) { .plans { grid-template-columns:1fr; } }
-  .plan { background:var(--surface); border:1px solid var(--track); border-radius:20px; padding:20px 24px; }
-  .plan h3 { margin:0 0 8px; font-size:18px; }
-  .plan ul { margin:0; padding-left:1.1em; }
-  .q { border-top:1px solid var(--track); padding:16px 0; }
-  .q b { display:block; }
-  .q span { color:var(--dim); }
+  :root { --bezel:#2A3A30; --bg:#EEF1E8; --surface:#F8F6EF; --ink:#2A3A30; --dim:#5F6B63; --track:#DDE3D3; --accent:#C0675A; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bezel:#2A3A30; --bg:#EEF1E8; --surface:#F8F6EF; --ink:#2A3A30; --dim:#5F6B63; --track:#DDE3D3; --accent:#C0675A; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", sans-serif;
+         -webkit-font-smoothing: antialiased; line-height:1.6; }
   a { color:var(--accent); }
-  footer { color:var(--dim); font-size:14px; margin-top:48px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  .nav { position:sticky; top:12px; z-index:2; display:flex; justify-content:center; padding:0 16px; }
+  .nav-inner { display:flex; align-items:center; gap:10px; padding:8px 18px 8px 10px; border-radius:999px;
+               background:color-mix(in srgb, var(--surface) 80%, transparent); backdrop-filter:blur(12px);
+               box-shadow:0 1px 8px rgba(0,0,0,.06); font-weight:600; font-size:15px; }
+  .nav img { width:28px; height:28px; border-radius:7px; }
+  .nav .lang { font-weight:400; font-size:14px; color:var(--dim); text-decoration:none; margin-left:8px; }
+  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center; padding-top:56px; padding-bottom:80px; }
+  h1 { font-size:52px; line-height:1.15; font-weight:700; letter-spacing:-0.03em; margin:0 0 24px; }
+  .lead { color:var(--accent); }
+  .sub { font-size:18px; color:var(--dim); margin:0 0 32px; max-width:30em; }
+  .badge { display:inline-block; }
+  .badge img { height:54px; display:block; }
+  .facts { display:flex; flex-wrap:wrap; gap:8px; margin:28px 0 0; padding:0; list-style:none; }
+  .facts li { font-size:14px; padding:6px 12px; border-radius:999px; background:var(--track); }
+  .device { width:100%; max-width:300px; aspect-ratio:1320/2868; border:10px solid var(--bezel); border-radius:52px;
+            overflow:hidden; box-shadow:0 30px 60px -20px rgba(43,36,39,.35); background:#000; justify-self:center; }
+  .device img { width:100%; height:100%; object-fit:cover; display:block; }
+  .statement { text-align:center; padding:96px 24px; }
+  .statement p { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 auto; max-width:22em; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; padding-bottom:96px; }
+  .split.rev .text { order:2; }
+  h2 { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 0 20px; }
+  .split .text p { font-size:18px; color:var(--dim); margin:0; max-width:28em; }
+  .pricing { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding-bottom:96px; }
+  .pricing h2 { grid-column:1/-1; text-align:center; margin-bottom:12px; }
+  .plan { background:var(--surface); border-radius:32px; padding:32px; }
+  .plan h3 { font-size:22px; letter-spacing:-0.02em; margin:0 0 4px; }
+  .plan h3 .price { font-weight:400; color:var(--dim); margin-left:8px; }
+  .plan .note { color:var(--dim); margin:0 0 16px; font-size:15px; }
+  .plan ul { margin:0; padding-left:1.1em; }
+  .plan li { margin:.35em 0; }
+  .pricing.three { grid-template-columns:repeat(3, 1fr); }
+  .pricing .extra { grid-column:1/-1; background:var(--surface); border-radius:32px; padding:24px 32px; }
+  .pricing .extra h3 { font-size:18px; margin:0 0 8px; }
+  .pricing .extra ul { margin:0; padding-left:1.1em; }
+  .pricing .terms { grid-column:1/-1; text-align:center; color:var(--dim); font-size:14px; margin:8px auto 0; max-width:44em; }
+  .faq { max-width:760px; padding-bottom:96px; }
+  .faq h2 { text-align:center; margin-bottom:32px; }
+  .faq .q { border-top:1px solid var(--track); padding:20px 0; }
+  .faq .q:last-child { border-bottom:1px solid var(--track); }
+  .faq .q b { display:block; font-weight:600; margin-bottom:4px; }
+  .faq .q span { color:var(--dim); }
+  .xapps { padding-bottom:72px; }
+  .xapps h2 { text-align:center; margin:0 0 24px; }
+  .xapps ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px; }
+  .xapps li a { display:flex; gap:16px; align-items:center; background:var(--surface); border-radius:24px;
+                padding:16px 20px 16px 16px; text-decoration:none; color:var(--ink); }
+  .xapps img { width:56px; height:56px; border-radius:13px; flex:none; box-shadow:0 0 0 0.5px rgba(0,0,0,.08); }
+  .xapps li a > span { color:var(--dim); font-size:15px; line-height:1.4; }
+  .xapps b { display:block; font-weight:600; font-size:17px; color:var(--ink); }
+  .xapps .all { text-align:center; margin:24px 0 0; font-size:15px; }
+  .closing { text-align:center; padding:32px 24px 96px; }
+  .closing p { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 auto 32px; max-width:18em; }
+  footer { text-align:center; color:var(--dim); font-size:14px; padding:0 24px 16px; }
+  .langs-row { text-align:center; font-size:13px; line-height:2; color:var(--dim); margin:0 16px 32px; }
+  .nb { display:inline-block; }
+  @media (max-width: 820px) {
+    .wrap { padding:0 16px; }
+    .hero, .split, .pricing, .pricing.three { grid-template-columns:1fr; gap:40px; }
+    .hero { padding-top:48px; padding-bottom:64px; }
+    .split.rev .text { order:0; }
+    h1 { font-size:40px; }
+    h2, .statement p, .closing p { font-size:30px; }
+    .statement { padding:64px 16px; }
+    .split, .pricing, .faq { padding-bottom:64px; }
+    .device { max-width:260px; }
+  }
+  :lang(ja) h1, :lang(ja) h2, :lang(ja) .statement p, :lang(ja) .closing p { letter-spacing:0.01em; line-height:1.35; }
+  :lang(ja) h1 { font-size:46px; }
+  @media (max-width: 820px) { :lang(ja) h1 { font-size:34px; } :lang(ja) h2, :lang(ja) .statement p, :lang(ja) .closing p { font-size:26px; } }
+  :lang(ja) body { word-break:auto-phrase; }
 </style>
-<div class="wrap">
-<header><img src="img/icon.png" alt=""><h1>Bogday</h1></header>
-<p class="lang"><a href="ja/">日本語</a></p>
-<p class="lead">Bogday is a quiet carnivorous plant garden on your windowsill. Care for your plants once a day, watch the bugs they catch, and read what they write in their diary. The seasons follow your hemisphere, and the plants sleep through winter.</p>
-<div class="plans">
-  <div class="plan"><h3>Free</h3><ul><li>Start with one pot, and a new one every 7 days</li><li>Water, sun and the tray, once a day</li><li>A diary in each plant's voice</li><li>1 cross slot and the field guide</li></ul></div>
-  <div class="plan"><h3>Grower (monthly or yearly)</h3><ul><li>More tools and kinds of bugs</li><li>2 cross slots</li><li>A rare visitor every week</li><li>Medium and Lock Screen widgets</li><li>Export the diary and plant cards</li></ul></div>
-  <div class="plan"><h3>Greenhouse Keeper (monthly or yearly)</h3><ul><li>Everything in Grower</li><li>A Nepenthes greenhouse</li><li>3 cross slots</li><li>Pick one cultivar seedling every month</li><li>Redecorate the windowsill</li></ul></div>
-  <div class="plan"><h3>One-time purchase</h3><ul><li>Flytrap cultivar shelf: 6 named cultivars</li></ul></div>
-</div>
-<h2>Questions</h2>
-<div class="q"><b>Can my plant die if I forget?</b><span>No. Plants in Bogday never die. If you skip care, they are a little less lively for a few days.</span></div>
-<div class="q"><b>Why is my plant asleep?</b><span>Flytraps and Sarracenia go dormant in winter, as they do in the wild. They wake up in spring.</span></div>
-<div class="q"><b>Why can't I cross two plants?</b><span>Only plants of the same kind can be crossed. Each cross uses a slot until you pick a seedling.</span></div>
-<div class="q"><b>I subscribed on another iPhone</b><span>Open the Shop in the app and tap Restore purchases.</span></div>
-<div class="q"><b>How do I cancel my subscription?</b><span>Open the iPhone Settings app › your name › Subscriptions.</span></div>
-<div class="q"><b>Is any of my data sent anywhere?</b><span>No. Your garden stays on your iPhone. See the <a href="../../privacy/bogday/">privacy policy</a>.</span></div>
-<h2>Contact</h2>
-<p>minariapps@gmail.com</p>
-<footer>© 2026 minari</footer>
-</div>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "Bogday",
+   "operatingSystem": "iOS 17 or later",
+   "applicationCategory": "GameApplication",
+   "description": "A quiet carnivorous plant garden on your windowsill. Care for your plants once a day, watch the bugs they catch, and read what they write in their diary.",
+   "installUrl": "https://apps.apple.com/app/id6843998904?pt=129250766&ct=lp-bogday-en&mt=8",
+   "url": "https://tdsms-mnr.github.io/minari-app-feeds/apps/bogday/",
+   "offers": [
+    {
+     "@type": "Offer",
+     "price": "0",
+     "priceCurrency": "USD"
+    },
+    {
+     "@type": "Offer",
+     "name": "Bogday Grower (monthly)",
+     "price": "3.99",
+     "priceCurrency": "USD",
+     "description": "Auto-renewing monthly subscription."
+    },
+    {
+     "@type": "Offer",
+     "name": "Bogday Grower (yearly)",
+     "price": "24.99",
+     "priceCurrency": "USD",
+     "description": "Auto-renewing yearly subscription."
+    },
+    {
+     "@type": "Offer",
+     "name": "Bogday Greenhouse Keeper (monthly)",
+     "price": "4.99",
+     "priceCurrency": "USD",
+     "description": "Auto-renewing monthly subscription."
+    },
+    {
+     "@type": "Offer",
+     "name": "Bogday Greenhouse Keeper (yearly)",
+     "price": "29.99",
+     "priceCurrency": "USD",
+     "description": "Auto-renewing yearly subscription."
+    },
+    {
+     "@type": "Offer",
+     "name": "Flytrap cultivar shelf",
+     "price": "3.99",
+     "priceCurrency": "USD",
+     "description": "One-time in-app purchase."
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can my plant die if I forget?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Plants in Bogday never die. If you skip care, they are a little less lively for a few days."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is my plant asleep?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Flytraps and Sarracenia go dormant in winter, as they do in the wild. They wake up in spring."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why can't I cross two plants?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only plants of the same kind can be crossed. Each cross uses a slot until you pick a seedling."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is any of my data sent anywhere?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Your garden stays on your iPhone. See the Privacy Policy."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "I subscribed on another iPhone.",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open the Shop in the app and tap Restore purchases."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I cancel my subscription?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open the iPhone Settings app › your name › Subscriptions."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can I contact you?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Email minariapps@gmail.com."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+
+<nav class="nav"><div class="nav-inner"><img src="img/icon.png" alt="">Bogday<a class="lang" href="ja/">日本語</a></div></nav>
+
+<section class="wrap hero">
+  <div>
+    <h1><span class="lead">Grow flytraps</span> <span class="nb">by your window.</span></h1>
+    <p class="sub">A Venus flytrap, pitcher plants and butterworts on a windowsill. Care for them once a day, and the bugs come on their own.</p>
+    <a class="badge" href="https://apps.apple.com/app/id6843998904?pt=129250766&ct=lp-bogday-en&mt=8"><img src="img/badge_en.svg" alt="Download on the App Store"></a>
+    <ul class="facts"><li>No ads</li><li>Plants never die</li><li>Real seasons</li></ul>
+  </div>
+  <div class="device"><img src="img/s2_en.jpg" alt="A windowsill of carnivorous plants in Bogday, summer"></div>
+</section>
+
+<section class="statement">
+  <p><span class="lead">Water, sun and the tray.</span> Once a day.</p>
+</section>
+
+<section class="wrap split">
+  <div class="text">
+    <h2><span class="lead">The bugs come</span> <span class="nb">on their own.</span></h2>
+    <p>Watch each plant catch ants, flies, spiders and gnats. Start with one pot; a new one arrives every 7 days.</p>
+  </div>
+  <div class="device"><img src="img/s1_en.jpg" alt="" loading="lazy"></div>
+</section>
+<section class="wrap split rev">
+  <div class="text">
+    <h2><span class="lead">Your plants</span> <span class="nb">keep a diary.</span></h2>
+    <p>Five personalities, each with its own voice. Read what each plant writes about its day.</p>
+  </div>
+  <div class="device"><img src="img/s3_en.jpg" alt="" loading="lazy"></div>
+</section>
+<section class="wrap split">
+  <div class="text">
+    <h2><span class="lead">In winter,</span> <span class="nb">they really sleep.</span></h2>
+    <p>The plants follow the real seasons of your hemisphere. Flytraps and Sarracenia sleep through winter, and butterworts switch to winter leaves.</p>
+  </div>
+  <div class="device"><img src="img/s4_en.jpg" alt="" loading="lazy"></div>
+</section>
+<section class="wrap split rev">
+  <div class="text">
+    <h2><span class="lead">Cross them.</span> <span class="nb">Raise your own.</span></h2>
+    <p>Cross two plants and raise the seedlings. Fill a field guide of plants and the creatures that visit them.</p>
+  </div>
+  <div class="device"><img src="img/s5_en.jpg" alt="" loading="lazy"></div>
+</section>
+
+<section class="wrap pricing three">
+  <h2>Pricing, plainly</h2>
+  <div class="plan"><h3>Free</h3><p class="note">No ads.</p><ul><li>One pot to start, and a new one every 7 days</li><li>Care once a day: water, sun and the tray</li><li>Bugs to watch, and a diary for every plant</li><li>Cross two plants and raise the seedlings</li><li>A field guide of plants and visiting creatures</li></ul></div>
+  <div class="plan"><h3>Grower<span class="price">$3.99/mo · $24.99/yr</span></h3><p class="note">Monthly or yearly.</p><ul><li>More tools and more kinds of bugs</li><li>2 cross slots</li><li>A rare visitor every week</li><li>Medium and Lock Screen widgets</li><li>Export the diary and plant cards</li></ul></div>
+  <div class="plan"><h3>Greenhouse Keeper<span class="price">$4.99/mo · $29.99/yr</span></h3><p class="note">Monthly or yearly.</p><ul><li>Everything in Grower</li><li>A Nepenthes greenhouse</li><li>3 cross slots</li><li>Pick one cultivar seedling every month</li><li>Redecorate the windowsill: 10 windows, summer and winter</li></ul></div>
+  <div class="extra"><h3>One-time purchase</h3><ul><li>Flytrap cultivar shelf: 6 named cultivars ($3.99)</li></ul></div>
+  <p class="terms">Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Payment is charged to your Apple Account. Manage or cancel anytime in your Apple Account settings. <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a> · <a href="../../privacy/bogday/">Privacy Policy</a></p>
+</section>
+
+<section class="wrap faq">
+  <h2>Questions people ask</h2>
+  <div class="q"><b>Can my plant die if I forget?</b><span>No. Plants in Bogday never die. If you skip care, they are a little less lively for a few days.</span></div>
+  <div class="q"><b>Why is my plant asleep?</b><span>Flytraps and Sarracenia go dormant in winter, as they do in the wild. They wake up in spring.</span></div>
+  <div class="q"><b>Why can&#x27;t I cross two plants?</b><span>Only plants of the same kind can be crossed. Each cross uses a slot until you pick a seedling.</span></div>
+  <div class="q"><b>Is any of my data sent anywhere?</b><span>No. Your garden stays on your iPhone. See the <a href="../../privacy/bogday/">Privacy Policy</a>.</span></div>
+  <div class="q"><b>I subscribed on another iPhone.</b><span>Open the Shop in the app and tap Restore purchases.</span></div>
+  <div class="q"><b>How do I cancel my subscription?</b><span>Open the iPhone Settings app › your name › Subscriptions.</span></div>
+  <div class="q"><b>How can I contact you?</b><span>Email minariapps@gmail.com.</span></div>
+</section>
+
+<section class="wrap xapps">
+  <h2>More apps</h2>
+  <ul>
+    <li><a href="../../apps/shinkai/"><img src="../../icons/shinkai.png" alt="" loading="lazy"><span><b>Stilldeep</b>Keep animals of the deep sea</span></a></li>
+    <li><a href="../../apps/dinosaur/"><img src="../../icons/dinosaur.png" alt="" loading="lazy"><span><b>Bonewalk</b>Walk, and fossils turn up</span></a></li>
+    <li><a href="../../apps/leafday/"><img src="../../icons/leafday.png" alt="" loading="lazy"><span><b>Leafday</b>Which plants need water today</span></a></li>
+    <li><a href="../../apps/whichbloom/"><img src="../../icons/whichbloom.png" alt="" loading="lazy"><span><b>Whichbloom</b>Pollen, plant by plant</span></a></li>
+    <li><a href="../../apps/petalbook/"><img src="../../icons/petalbook.png" alt="" loading="lazy"><span><b>Petalbook</b>Fold a flower into the book</span></a></li>
+  </ul>
+  <p class="all"><a href="../../">All apps</a></p>
+</section>
+
+<section class="closing">
+  <p><span class="lead">A quiet garden</span> on your windowsill.</p>
+  <a class="badge" href="https://apps.apple.com/app/id6843998904?pt=129250766&ct=lp-bogday-en&mt=8"><img src="img/badge_en.svg" alt="Download on the App Store"></a>
+</section>
+
+<footer>iOS 17 or later · Made by minari · <a href="../../privacy/bogday/">Privacy Policy</a></footer>
+<p class="langs-row"><b>English</b> · <a href="ja/" hreflang="ja">日本語</a></p>

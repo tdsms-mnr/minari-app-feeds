@@ -17,25 +17,44 @@ XLINE = {
            "todayboard": "Calendars, kept separate", "rowmark": "Count rows on the Lock Screen",
            "nightwick": "Tonight's candle, from your shelf", "driftfall": "Snow and petals on your photos",
            "ukiyobook": "Ukiyo-e on your wallpaper", "backlabel": "Read Japanese & Korean labels",
-           "petalbook": "Fold a flower into the book", "awayglass": "Fold it shut. The sand falls."},
+           "petalbook": "Fold a flower into the book", "awayglass": "Fold it shut. The sand falls.",
+           "noodlepass": "A passport for instant noodles", "leafday": "Which plants need water today", "farwalk": "Walk the real distance to someone", "giftline": "One wishlist for every shop",
+           "saypost": "Voice postcards for every season", "bogday": "Grow carnivorous plants",
+           "whichbloom": "Pollen, plant by plant", "star": "The real sky tonight, from your room",
+           "shinkai": "Keep animals of the deep sea", "dinosaur": "Walk, and fossils turn up",
+           "aurora": "Where the aurora is tonight"},
     "ja": {"savebar": "貯金の目標をホーム画面に", "datto": "あと何日をホーム画面に", "kotoba": "好きな言葉をホーム画面に",
            "mantel": "好きな写真をホーム画面に", "bookspine": "読んだ本をホーム画面に", "museday": "毎日1枚の名画をホーム画面に",
            "todayboard": "カレンダーを分けて表示", "rowmark": "編み物の段数をロック画面で",
            "nightwick": "手元の棚から、今夜の1本を", "driftfall": "自分の写真に雪と花びらを",
            "ukiyobook": "浮世絵を壁紙と画帖に", "backlabel": "海外コスメの全成分を日本語で",
-           "petalbook": "閉じると、花が本にはさまる", "awayglass": "閉じている間だけ、砂が落ちる"},
+           "petalbook": "閉じると、花が本にはさまる", "awayglass": "閉じている間だけ、砂が落ちる",
+           "noodlepass": "食べた袋麺のパスポート", "leafday": "今日水をやる鉢をホーム画面に", "farwalk": "誰かのところまで、実際の距離を歩く", "giftline": "どのお店の物も、一つの欲しいものリストに",
+           "saypost": "声で書く、季節のはがき", "bogday": "食虫植物を本物どおりに育てる",
+           "whichbloom": "今日の花粉を、植物の名前で", "star": "今夜の本物の星空を、部屋で",
+           "shinkai": "深海の生きものを飼う", "dinosaur": "歩くと、化石が出てくる",
+           "aurora": "今夜、オーロラはどっちの空に"},
 }
 XNAME = {"savebar": "Savebar", "datto": "Datto", "kotoba": "Kotoba", "mantel": "Mantel", "bookspine": "Bookspine",
          "museday": "Museday", "todayboard": "Todayboard", "rowmark": "Rowmark", "nightwick": "Nightwick", "driftfall": "Driftfall",
-         "ukiyobook": "Ukiyobook", "backlabel": "Backlabel", "petalbook": "Petalbook", "awayglass": "Awayglass"}
+         "ukiyobook": "Ukiyobook", "backlabel": "Backlabel", "petalbook": "Petalbook", "awayglass": "Awayglass",
+         "noodlepass": "Noodlepass", "leafday": "Leafday", "farwalk": "Farwalk", "giftline": "Giftline", "saypost": "Saypost",
+         "bogday": "Bogday", "whichbloom": "Whichbloom", "star": "Star", "shinkai": "Stilldeep",
+         "dinosaur": "Bonewalk", "aurora": "Northwatch"}
 
 UI = {
     "en": dict(pricing="Pricing, plainly", free="Free", faq_h="Questions people ask", xapps_h="More apps", all_apps="All apps",
                badge_alt="Download on the App Store", priv_word="Privacy Policy", ios="iOS 17 or later",
-               langs='<b>English</b> · <a href="ja/" hreflang="ja">日本語</a>'),
+               langs='<b>English</b> · <a href="ja/" hreflang="ja">日本語</a>',
+               sub_terms="Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. "
+                         "Payment is charged to your Apple Account. Manage or cancel anytime in your Apple Account settings.",
+               terms_word="Terms of Use"),
     "ja": dict(pricing="料金のこと", free="無料", faq_h="よくある質問", xapps_h="ほかのアプリ", all_apps="すべてのアプリ",
                badge_alt="App Storeからダウンロード", priv_word="プライバシーポリシー", ios="iOS 17以降",
-               langs='<a href="../" hreflang="en">English</a> · <b>日本語</b>'),
+               langs='<a href="../" hreflang="en">English</a> · <b>日本語</b>',
+               sub_terms="購読は、期間が終わる24時間前までに解約しない限り自動で更新されます。"
+                         "お支払いはApple Accountに請求されます。管理と解約は、設定アプリのサブスクリプションからいつでもできます。",
+               terms_word="利用規約"),
     "ko": dict(pricing="요금", free="무료", faq_h="자주 묻는 질문", xapps_h="다른 앱", all_apps="모든 앱",
                badge_alt="App Store에서 다운로드", priv_word="개인정보 처리방침", ios="iOS 17 이상", langs=""),
 }
@@ -83,6 +102,11 @@ CSS = """
   .plan .note { color:var(--dim); margin:0 0 16px; font-size:15px; }
   .plan ul { margin:0; padding-left:1.1em; }
   .plan li { margin:.35em 0; }
+  .pricing.three { grid-template-columns:repeat(3, 1fr); }
+  .pricing .extra { grid-column:1/-1; background:var(--surface); border-radius:32px; padding:24px 32px; }
+  .pricing .extra h3 { font-size:18px; margin:0 0 8px; }
+  .pricing .extra ul { margin:0; padding-left:1.1em; }
+  .pricing .terms { grid-column:1/-1; text-align:center; color:var(--dim); font-size:14px; margin:8px auto 0; max-width:44em; }
   .faq { max-width:760px; padding-bottom:96px; }
   .faq h2 { text-align:center; margin-bottom:32px; }
   .faq .q { border-top:1px solid var(--track); padding:20px 0; }
@@ -105,7 +129,7 @@ CSS = """
   .nb { display:inline-block; }
   @media (max-width: 820px) {
     .wrap { padding:0 16px; }
-    .hero, .split, .pricing { grid-template-columns:1fr; gap:40px; }
+    .hero, .split, .pricing, .pricing.three { grid-template-columns:1fr; gap:40px; }
     .hero { padding-top:48px; padding-bottom:64px; }
     .split.rev .text { order:0; }
     h1 { font-size:40px; }
@@ -137,18 +161,28 @@ def page(app, lang, t):
     img = up + "img/"
     plang = lang if lang in app.get("privacy_langs", ["en", "ja"]) else "en"
     priv = root + "privacy/%s/%s" % (app["privacy"], "" if plang == "en" else plang + "/")
+    if app.get("privacy_url"):   # 自前のサイトにあるアプリ（Giftline・Saypost）
+        priv = app["privacy_url"].get(lang, app["privacy_url"]["en"])
     xl = lang if lang in ("en", "ja") else "en"   # ほかのアプリのページは英・日だけ
     store = "https://apps.apple.com/app/id%s?pt=129250766&ct=lp-%s-%s&mt=8" % (app["app_id"], slug, lang)
     priv_link = '<a href="%s">%s</a>' % (priv, ui["priv_word"])
     plain = lambda s: s.replace("{priv}", ui["priv_word"])
     li = lambda xs: "".join("<li>%s</li>" % e(x) for x in xs)
 
+    pro_name = app.get("pro_name", app["name"] + " Pro")
+    sub = app.get("sub")   # 購読のアプリ：{"monthly": "3.99", "yearly": "23.99"}（USD）
+    if app.get("offers"):   # 購読が2段＋買い切りのアプリ：[(名前, USD, 説明)]
+        offers = [{"@type": "Offer", "name": n, "price": pr, "priceCurrency": "USD", "description": d} for n, pr, d in app["offers"]]
+    elif sub:
+        offers = [{"@type": "Offer", "name": "%s (%s)" % (pro_name, per), "price": sub[per], "priceCurrency": "USD",
+                   "description": "Auto-renewing %s subscription." % per} for per in ("monthly", "yearly") if per in sub]
+    else:
+        offers = [{"@type": "Offer", "name": pro_name, "price": app["usd"], "priceCurrency": "USD",
+                  "description": "One-time in-app purchase, not a subscription."}]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "SoftwareApplication", "name": app["name"], "operatingSystem": app.get("ios", {}).get("en", "iOS 17 or later"),
          "applicationCategory": app["category"], "description": t["desc"], "installUrl": store, "url": url,
-         "offers": [{"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-                    {"@type": "Offer", "name": app["name"] + " Pro", "price": app["usd"], "priceCurrency": "USD",
-                     "description": "One-time in-app purchase, not a subscription."}]},
+         "offers": [{"@type": "Offer", "price": "0", "priceCurrency": "USD"}] + offers},
         {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in t["faq"]]},
     ]}
@@ -175,6 +209,16 @@ def page(app, lang, t):
         langs_row = ui["langs"]
         extra_css = ""
     sep = "・" if lang == "ja" else " · "
+    if t.get("plans"):
+        plans = "\n".join('  <div class="plan"><h3>%s<span class="price">%s</span></h3><p class="note">%s</p><ul>%s</ul></div>'
+                          % (e(n), e(pr), e(note), li(items)) for n, pr, note, items in t["plans"])
+    else:
+        plans = ('  <div class="plan"><h3>%s<span class="price">%s</span></h3><p class="note">%s</p><ul>%s</ul></div>'
+                 % (e(pro_name), price, t["pro_note"], li(t["pro_items"])))
+    extra = ('  <div class="extra"><h3>%s</h3><ul>%s</ul></div>\n' % (e(t["extra"][0]), li(t["extra"][1]))) if t.get("extra") else ""
+    eula = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+    terms = ('  <p class="terms">%s <a href="%s">%s</a>%s%s</p>\n'
+             % (e(ui["sub_terms"]), eula, ui["terms_word"], sep, priv_link)) if sub else ""
 
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -209,11 +253,11 @@ def page(app, lang, t):
 
 {chr(10).join(splits)}
 
-<section class="wrap pricing">
+<section class="wrap pricing{' three' if len(t.get('plans', [])) == 2 else ''}">
   <h2>{ui['pricing']}</h2>
   <div class="plan"><h3>{ui['free']}</h3><p class="note">{t['free_note']}</p><ul>{li(t['free_items'])}</ul></div>
-  <div class="plan"><h3>{app['name']} Pro<span class="price">{price}</span></h3><p class="note">{t['pro_note']}</p><ul>{li(t['pro_items'])}</ul></div>
-</section>
+{plans}
+{extra}{terms}</section>
 
 <section class="wrap faq">
   <h2>{ui['faq_h']}</h2>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<script src="/minari-app-feeds/legacy-notice.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6846631944">
+<title>Saypost — voice postcards: one photo, your voice, sent as a link (iPhone)</title>
+<meta name="description" content="A postcard they can hear. Pick a photo, say a few words, and send it as a link. They open it in a browser, no app needed. Seal it until New Year&#x27;s morning or a birthday.">
+<link rel="canonical" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/saypost/">
+<link rel="alternate" hreflang="en" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/saypost/">
+<link rel="alternate" hreflang="ja" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/saypost/ja/">
+<link rel="alternate" hreflang="x-default" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/saypost/">
+<style>
+  :root { --bezel:#1B1A18; --bg:#EEEAE3; --surface:#FBF9F4; --ink:#1B1A18; --dim:#7A746B; --track:#D9D2C6; --accent:#E2583E; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bezel:#1B1A18; --bg:#EEEAE3; --surface:#FBF9F4; --ink:#1B1A18; --dim:#7A746B; --track:#D9D2C6; --accent:#E2583E; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", sans-serif;
+         -webkit-font-smoothing: antialiased; line-height:1.6; }
+  a { color:var(--accent); }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  .nav { position:sticky; top:12px; z-index:2; display:flex; justify-content:center; padding:0 16px; }
+  .nav-inner { display:flex; align-items:center; gap:10px; padding:8px 18px 8px 10px; border-radius:999px;
+               background:color-mix(in srgb, var(--surface) 80%, transparent); backdrop-filter:blur(12px);
+               box-shadow:0 1px 8px rgba(0,0,0,.06); font-weight:600; font-size:15px; }
+  .nav img { width:28px; height:28px; border-radius:7px; }
+  .nav .lang { font-weight:400; font-size:14px; color:var(--dim); text-decoration:none; margin-left:8px; }
+  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center; padding-top:56px; padding-bottom:80px; }
+  h1 { font-size:52px; line-height:1.15; font-weight:700; letter-spacing:-0.03em; margin:0 0 24px; }
+  .lead { color:var(--accent); }
+  .sub { font-size:18px; color:var(--dim); margin:0 0 32px; max-width:30em; }
+  .badge { display:inline-block; }
+  .badge img { height:54px; display:block; }
+  .facts { display:flex; flex-wrap:wrap; gap:8px; margin:28px 0 0; padding:0; list-style:none; }
+  .facts li { font-size:14px; padding:6px 12px; border-radius:999px; background:var(--track); }
+  .device { width:100%; max-width:300px; aspect-ratio:1320/2868; border:10px solid var(--bezel); border-radius:52px;
+            overflow:hidden; box-shadow:0 30px 60px -20px rgba(43,36,39,.35); background:#000; justify-self:center; }
+  .device img { width:100%; height:100%; object-fit:cover; display:block; }
+  .statement { text-align:center; padding:96px 24px; }
+  .statement p { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 auto; max-width:22em; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; padding-bottom:96px; }
+  .split.rev .text { order:2; }
+  h2 { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 0 20px; }
+  .split .text p { font-size:18px; color:var(--dim); margin:0; max-width:28em; }
+  .pricing { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding-bottom:96px; }
+  .pricing h2 { grid-column:1/-1; text-align:center; margin-bottom:12px; }
+  .plan { background:var(--surface); border-radius:32px; padding:32px; }
+  .plan h3 { font-size:22px; letter-spacing:-0.02em; margin:0 0 4px; }
+  .plan h3 .price { font-weight:400; color:var(--dim); margin-left:8px; }
+  .plan .note { color:var(--dim); margin:0 0 16px; font-size:15px; }
+  .plan ul { margin:0; padding-left:1.1em; }
+  .plan li { margin:.35em 0; }
+  .pricing.three { grid-template-columns:repeat(3, 1fr); }
+  .pricing .extra { grid-column:1/-1; background:var(--surface); border-radius:32px; padding:24px 32px; }
+  .pricing .extra h3 { font-size:18px; margin:0 0 8px; }
+  .pricing .extra ul { margin:0; padding-left:1.1em; }
+  .pricing .terms { grid-column:1/-1; text-align:center; color:var(--dim); font-size:14px; margin:8px auto 0; max-width:44em; }
+  .faq { max-width:760px; padding-bottom:96px; }
+  .faq h2 { text-align:center; margin-bottom:32px; }
+  .faq .q { border-top:1px solid var(--track); padding:20px 0; }
+  .faq .q:last-child { border-bottom:1px solid var(--track); }
+  .faq .q b { display:block; font-weight:600; margin-bottom:4px; }
+  .faq .q span { color:var(--dim); }
+  .xapps { padding-bottom:72px; }
+  .xapps h2 { text-align:center; margin:0 0 24px; }
+  .xapps ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px; }
+  .xapps li a { display:flex; gap:16px; align-items:center; background:var(--surface); border-radius:24px;
+                padding:16px 20px 16px 16px; text-decoration:none; color:var(--ink); }
+  .xapps img { width:56px; height:56px; border-radius:13px; flex:none; box-shadow:0 0 0 0.5px rgba(0,0,0,.08); }
+  .xapps li a > span { color:var(--dim); font-size:15px; line-height:1.4; }
+  .xapps b { display:block; font-weight:600; font-size:17px; color:var(--ink); }
+  .xapps .all { text-align:center; margin:24px 0 0; font-size:15px; }
+  .closing { text-align:center; padding:32px 24px 96px; }
+  .closing p { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 auto 32px; max-width:18em; }
+  footer { text-align:center; color:var(--dim); font-size:14px; padding:0 24px 16px; }
+  .langs-row { text-align:center; font-size:13px; line-height:2; color:var(--dim); margin:0 16px 32px; }
+  .nb { display:inline-block; }
+  @media (max-width: 820px) {
+    .wrap { padding:0 16px; }
+    .hero, .split, .pricing, .pricing.three { grid-template-columns:1fr; gap:40px; }
+    .hero { padding-top:48px; padding-bottom:64px; }
+    .split.rev .text { order:0; }
+    h1 { font-size:40px; }
+    h2, .statement p, .closing p { font-size:30px; }
+    .statement { padding:64px 16px; }
+    .split, .pricing, .faq { padding-bottom:64px; }
+    .device { max-width:260px; }
+  }
+  :lang(ja) h1, :lang(ja) h2, :lang(ja) .statement p, :lang(ja) .closing p { letter-spacing:0.01em; line-height:1.35; }
+  :lang(ja) h1 { font-size:46px; }
+  @media (max-width: 820px) { :lang(ja) h1 { font-size:34px; } :lang(ja) h2, :lang(ja) .statement p, :lang(ja) .closing p { font-size:26px; } }
+  :lang(ja) body { word-break:auto-phrase; }
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "Saypost",
+   "operatingSystem": "iOS 17 or later",
+   "applicationCategory": "LifestyleApplication",
+   "description": "A postcard they can hear. Pick a photo, say a few words, and send it as a link. They open it in a browser, no app needed. Seal it until New Year's morning or a birthday.",
+   "installUrl": "https://apps.apple.com/app/id6846631944?pt=129250766&ct=lp-saypost-en&mt=8",
+   "url": "https://tdsms-mnr.github.io/minari-app-feeds/apps/saypost/",
+   "offers": [
+    {
+     "@type": "Offer",
+     "price": "0",
+     "priceCurrency": "USD"
+    },
+    {
+     "@type": "Offer",
+     "name": "Saypost Pro (monthly)",
+     "price": "2.99",
+     "priceCurrency": "USD",
+     "description": "Auto-renewing monthly subscription."
+    },
+    {
+     "@type": "Offer",
+     "name": "Saypost Pro (yearly)",
+     "price": "23.99",
+     "priceCurrency": "USD",
+     "description": "Auto-renewing yearly subscription."
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does the person I send it to need the app?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. They open the link in a browser. No app and no account."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is a postcard sealed?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The sender picked an opening date. Until then the page shows only a sealed postcard and a countdown; the photo, voice and message can't be seen by anyone."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I delete a postcard?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open it in Saypost on the iPhone you sent it from and choose Delete. The page, photo, voice and all replies are removed, and the link stops working."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "I got a postcard I didn't want.",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Use Report this card at the bottom of the page, or email minariapps@gmail.com with the link. Reports are reviewed within 24 hours."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens to my photo and voice?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They are kept so the person with the link can open the card, until you delete it. See the Privacy Policy."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "I subscribed on another iPhone.",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open Saypost Pro in the app and tap Restore purchases."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I cancel my subscription?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open the iPhone Settings app › your name › Subscriptions."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How can I contact you?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Email minariapps@gmail.com."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+
+<nav class="nav"><div class="nav-inner"><img src="img/icon.png" alt="">Saypost<a class="lang" href="ja/">日本語</a></div></nav>
+
+<section class="wrap hero">
+  <div>
+    <h1><span class="lead">A postcard</span> <span class="nb">they can hear.</span></h1>
+    <p class="sub">Pick a photo, say a few words, and send it as a link. Seal it until New Year&#x27;s morning or a birthday.</p>
+    <a class="badge" href="https://apps.apple.com/app/id6846631944?pt=129250766&ct=lp-saypost-en&mt=8"><img src="img/badge_en.svg" alt="Download on the App Store"></a>
+    <ul class="facts"><li>Your first postcard is free</li><li>No ads</li><li>They don&#x27;t need the app</li></ul>
+  </div>
+  <div class="device"><img src="img/home_en.jpg" alt="A New Year postcard in Saypost, with the voice recorder below"></div>
+</section>
+
+<section class="statement">
+  <p><span class="lead">The photo is the front.</span> Your voice is the back.</p>
+</section>
+
+<section class="wrap split">
+  <div class="text">
+    <h2><span class="lead">Say a</span> <span class="nb">few words.</span></h2>
+    <p>Up to a minute. Saypost writes your words on the back for you, and you can edit the text. Choose a stamp for the season: New Year, Holidays, Lunar New Year, Valentine&#x27;s, spring, Mother&#x27;s Day, summer, autumn, birthdays and thank-yous.</p>
+  </div>
+  <div class="device"><img src="img/back_en.jpg" alt="" loading="lazy"></div>
+</section>
+<section class="wrap split rev">
+  <div class="text">
+    <h2><span class="lead">They flip it over</span> <span class="nb">and hear you.</span></h2>
+    <p>Send the link in any messenger. They open it in a browser, with no app and no account. Your words appear on the card like handwriting, and they can reply right from the card, by voice or in a few words.</p>
+  </div>
+  <div class="device"><img src="img/web_en.jpg" alt="" loading="lazy"></div>
+</section>
+<section class="wrap split">
+  <div class="text">
+    <h2><span class="lead">Seal it</span> <span class="nb">until the day.</span></h2>
+    <p>Write your New Year card today and seal it. The link opens on New Year&#x27;s morning, or on the birthday you choose.</p>
+  </div>
+  <div class="device"><img src="img/seal_en.jpg" alt="" loading="lazy"></div>
+</section>
+<section class="wrap split rev">
+  <div class="text">
+    <h2><span class="lead">Every card,</span> <span class="nb">in your Post.</span></h2>
+    <p>Every card you send and receive stays in your Post. See at a glance which cards were opened and which got a reply. Four looks for every card: Vertical, Quiet, Photo and Postcard.</p>
+  </div>
+  <div class="device"><img src="img/post_en.jpg" alt="" loading="lazy"></div>
+</section>
+
+<section class="wrap pricing">
+  <h2>Pricing, plainly</h2>
+  <div class="plan"><h3>Free</h3><p class="note">No ads. Your first postcard is free.</p><ul><li>One postcard with your photo and your voice</li><li>Your words written on the back, editable</li><li>Send it as a link: no app or account for them</li><li>Replies by voice or text, in your Post</li></ul></div>
+  <div class="plan"><h3>Saypost Pro<span class="price">$2.99/mo · $23.99/yr</span></h3><p class="note">Monthly or yearly.</p><ul><li>As many postcards as you like</li><li>Sealing a card until the day it opens</li><li>Every season&#x27;s stamps, all year</li><li>Your choice of fonts for the greeting, your words and the names</li><li>Reminders before birthdays and seasons</li></ul></div>
+  <p class="terms">Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Payment is charged to your Apple Account. Manage or cancel anytime in your Apple Account settings. <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a> · <a href="https://saypost.pages.dev/privacy">Privacy Policy</a></p>
+</section>
+
+<section class="wrap faq">
+  <h2>Questions people ask</h2>
+  <div class="q"><b>Does the person I send it to need the app?</b><span>No. They open the link in a browser. No app and no account.</span></div>
+  <div class="q"><b>Why is a postcard sealed?</b><span>The sender picked an opening date. Until then the page shows only a sealed postcard and a countdown; the photo, voice and message can&#x27;t be seen by anyone.</span></div>
+  <div class="q"><b>How do I delete a postcard?</b><span>Open it in Saypost on the iPhone you sent it from and choose Delete. The page, photo, voice and all replies are removed, and the link stops working.</span></div>
+  <div class="q"><b>I got a postcard I didn&#x27;t want.</b><span>Use Report this card at the bottom of the page, or email minariapps@gmail.com with the link. Reports are reviewed within 24 hours.</span></div>
+  <div class="q"><b>What happens to my photo and voice?</b><span>They are kept so the person with the link can open the card, until you delete it. See the <a href="https://saypost.pages.dev/privacy">Privacy Policy</a>.</span></div>
+  <div class="q"><b>I subscribed on another iPhone.</b><span>Open Saypost Pro in the app and tap Restore purchases.</span></div>
+  <div class="q"><b>How do I cancel my subscription?</b><span>Open the iPhone Settings app › your name › Subscriptions.</span></div>
+  <div class="q"><b>How can I contact you?</b><span>Email minariapps@gmail.com.</span></div>
+</section>
+
+<section class="wrap xapps">
+  <h2>More apps</h2>
+  <ul>
+    <li><a href="../../apps/giftline/"><img src="../../icons/giftline.png" alt="" loading="lazy"><span><b>Giftline</b>One wishlist for every shop</span></a></li>
+    <li><a href="../../apps/datto/"><img src="../../icons/datto.png" alt="" loading="lazy"><span><b>Datto</b>Count down to big days</span></a></li>
+    <li><a href="../../apps/mantel/"><img src="../../icons/mantel.png" alt="" loading="lazy"><span><b>Mantel</b>Your photos, as a widget</span></a></li>
+    <li><a href="../../apps/petalbook/"><img src="../../icons/petalbook.png" alt="" loading="lazy"><span><b>Petalbook</b>Fold a flower into the book</span></a></li>
+    <li><a href="../../apps/kotoba/"><img src="../../icons/kotoba.png" alt="" loading="lazy"><span><b>Kotoba</b>Your words, as a widget</span></a></li>
+  </ul>
+  <p class="all"><a href="../../">All apps</a></p>
+</section>
+
+<section class="closing">
+  <p><span class="lead">One photo.</span> Your voice. Sent.</p>
+  <a class="badge" href="https://apps.apple.com/app/id6846631944?pt=129250766&ct=lp-saypost-en&mt=8"><img src="img/badge_en.svg" alt="Download on the App Store"></a>
+</section>
+
+<footer>iOS 17 or later · Made by minari · <a href="https://saypost.pages.dev/privacy">Privacy Policy</a></footer>
+<p class="langs-row"><b>English</b> · <a href="ja/" hreflang="ja">日本語</a></p>

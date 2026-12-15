@@ -34,6 +34,16 @@ APPS = [
     ("backlabel", "Backlabel", "Read Japanese & Korean labels", "海外コスメの全成分を日本語で"),
     ("petalbook", "Petalbook", "Fold a flower into the book", "閉じると、花が本にはさまる"),
     ("awayglass", "Awayglass", "Fold it shut. The sand falls.", "閉じている間だけ、砂が落ちる"),
+    # 2026-12-15 追加（12月公開の9本・公開後の新規DL順）
+    ("star", "Star", "The real sky tonight, from your room", "今夜の本物の星空を、部屋で"),
+    ("aurora", "Northwatch", "Where the aurora is tonight", "今夜、オーロラはどっちの空に"),
+    ("bogday", "Bogday", "Grow carnivorous plants", "食虫植物を本物どおりに育てる"),
+    ("shinkai", "Stilldeep", "Keep animals of the deep sea", "深海の生きものを飼う"),
+    ("noodlepass", "Noodlepass", "A passport for instant noodles", "食べた袋麺のパスポート"),
+    ("whichbloom", "Whichbloom", "Pollen, plant by plant", "今日の花粉を、植物の名前で"),
+    ("dinosaur", "Bonewalk", "Walk, and fossils turn up", "歩くと、化石が出てくる"),
+    ("giftline", "Giftline", "One wishlist for every shop", "どのお店の物も、一つの欲しいものリストに"),
+    ("saypost", "Saypost", "Voice postcards for every season", "声で書く、季節のはがき"),
 ]
 
 T = {
