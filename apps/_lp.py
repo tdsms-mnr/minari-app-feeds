@@ -166,7 +166,10 @@ def page(app, lang, t):
     xl = lang if lang in ("en", "ja") else "en"   # ほかのアプリのページは英・日だけ
     store = "https://apps.apple.com/app/id%s?pt=129250766&ct=lp-%s-%s&mt=8" % (app["app_id"], slug, lang)
     priv_link = '<a href="%s">%s</a>' % (priv, ui["priv_word"])
-    plain = lambda s: s.replace("{priv}", ui["priv_word"])
+    # 使い方の記事（APP["guide"]＝フォルダ名）。よくある質問の答えの {guide} がリンクになる
+    guide_link = '<a href="%sguide/%s/%s">%s</a>' % (up, app.get("guide", ""), "ja/" if lang == "ja" else "",
+                                                     "手順はこちら" if lang == "ja" else "Step-by-step guide")
+    plain = lambda s: s.replace("{priv}", ui["priv_word"]).replace("{guide}", "").strip()
     li = lambda xs: "".join("<li>%s</li>" % e(x) for x in xs)
 
     pro_name = app.get("pro_name", app["name"] + " Pro")
@@ -192,7 +195,7 @@ def page(app, lang, t):
         splits.append('<section class="wrap split%s">\n  <div class="text">\n    <h2>%s</h2>\n    <p>%s</p>\n  </div>\n'
                       '  <div class="device"><img src="%s%s_%s.jpg" alt="" loading="lazy"></div>\n</section>'
                       % (" rev" if i % 2 else "", h, e(p), img, shot, lang))
-    faq = "\n".join('  <div class="q"><b>%s</b><span>%s</span></div>' % (e(q), e(a).replace("{priv}", priv_link))
+    faq = "\n".join('  <div class="q"><b>%s</b><span>%s</span></div>' % (e(q), e(a).replace("{priv}", priv_link).replace("{guide}", guide_link))
                     for q, a in t["faq"])
     xapps = "\n".join(
         '    <li><a href="%sapps/%s/%s"><img src="%sicons/%s.png" alt="" loading="lazy"><span><b>%s</b>%s</span></a></li>'

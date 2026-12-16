@@ -7,6 +7,15 @@
 <title>Mantel — Your own photos on your Home Screen (photo widget, no subscription)</title>
 <meta name="description" content="An iPhone app that rotates the photos you pick in a Home Screen widget. No subscription, no ads, no account.">
 <link rel="canonical" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/mantel/faq/en/">
+<!-- seo -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="minari">
+<meta property="og:title" content="Mantel — Your own photos on your Home Screen (photo widget, no subscription)">
+<meta property="og:description" content="An iPhone app that rotates the photos you pick in a Home Screen widget. No subscription, no ads, no account.">
+<meta property="og:url" content="https://tdsms-mnr.github.io/minari-app-feeds/apps/mantel/faq/en/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<!-- /seo -->
 <link rel="alternate" hreflang="ja" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/mantel/ja/">
 <link rel="alternate" hreflang="en" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/mantel/">
 <link rel="alternate" hreflang="es" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/mantel/es/">
@@ -36,77 +45,110 @@
 <style> ol { padding-left: 1.3rem; } ol li { margin: .45rem 0; } </style>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "Mantel",
+   "alternateName": [
+    "Mantel – Photo Widget"
+   ],
+   "operatingSystem": "iOS 17 or later",
+   "applicationCategory": "PhotographyApplication",
+   "description": "An iPhone app that rotates the photos you pick in a Home Screen widget. No subscription, no ads, no account.",
+   "url": "https://tdsms-mnr.github.io/minari-app-feeds/apps/mantel/",
+   "installUrl": "https://apps.apple.com/app/id6814138903?pt=129250766&ct=faq-mantel-en&mt=8",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "Free with a one-time Pro purchase. Not a subscription."
+   },
+   "author": {
+    "@type": "Person",
+    "name": "minari"
+   },
+   "inLanguage": [
+    "en"
+   ],
+   "image": "https://tdsms-mnr.github.io/minari-app-feeds/icons/mantel.png",
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://tdsms-mnr.github.io/minari-app-feeds/#minari",
+    "name": "minari",
+    "url": "https://tdsms-mnr.github.io/minari-app-feeds/"
+   },
+   "sameAs": "https://apps.apple.com/app/id6814138903"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
     {
-      "@type": "SoftwareApplication",
-      "name": "Mantel",
-      "alternateName": [
-        "Mantel – Photo Widget"
-      ],
-      "operatingSystem": "iOS 17 or later",
-      "applicationCategory": "PhotographyApplication",
-      "description": "An iPhone app that rotates the photos you pick in a Home Screen widget. No subscription, no ads, no account.",
-      "url": "https://tdsms-mnr.github.io/minari-app-feeds/apps/mantel/",
-      "installUrl": "https://apps.apple.com/app/id6814138903?pt=129250766&ct=faq-mantel-en&mt=8",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "description": "Free with a one-time Pro purchase. Not a subscription."
-      },
-      "author": {
-        "@type": "Person",
-        "name": "minari"
-      },
-      "inLanguage": "en"
+     "@type": "Question",
+     "name": "Does Mantel need access to my whole photo library?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It uses the standard iPhone photo picker, so Mantel only sees the photos you pick. Your original photos are never changed."
+     }
     },
     {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Does Mantel need access to my whole photo library?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. It uses the standard iPhone photo picker, so Mantel only sees the photos you pick. Your original photos are never changed."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Are my photos uploaded anywhere?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "They are never sent to the developer's servers. Photos are stored on your device, and — only with Pro and “Sync with iCloud” on — in your own iCloud too (you can turn it off in Settings)."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "There's a lock on my Medium or Large widget.",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Medium, Large and Lock Screen widgets are Pro features. The free version includes one Small widget."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Pro isn't working on my other iPhone.",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Check that the App Store on that iPhone is signed in with the same Apple Account you bought with, then tap “Restore Purchases” in Mantel's Settings. Right after buying, it can take a little while to show up."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I contact you?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "In Mantel, go to Settings → “Contact / report a problem” to send an email. The app version, iOS version and iPhone model are filled in for you."
-          }
-        }
-      ]
+     "@type": "Question",
+     "name": "Are my photos uploaded anywhere?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They are never sent to the developer's servers. Photos are stored on your device, and — only with Pro and “Sync with iCloud” on — in your own iCloud too (you can turn it off in Settings)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "There's a lock on my Medium or Large widget.",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Medium, Large and Lock Screen widgets are Pro features. The free version includes one Small widget."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Pro isn't working on my other iPhone.",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Check that the App Store on that iPhone is signed in with the same Apple Account you bought with, then tap “Restore Purchases” in Mantel's Settings. Right after buying, it can take a little while to show up."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I contact you?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "In Mantel, go to Settings → “Contact / report a problem” to send an email. The app version, iOS version and iPhone model are filled in for you."
+     }
     }
-  ]
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "minari",
+     "item": "https://tdsms-mnr.github.io/minari-app-feeds/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Mantel",
+     "item": "https://tdsms-mnr.github.io/minari-app-feeds/apps/mantel/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Mantel",
+     "item": "https://tdsms-mnr.github.io/minari-app-feeds/apps/mantel/faq/en/"
+    }
+   ]
+  }
+ ]
 }
 </script>
 

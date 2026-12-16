@@ -7,6 +7,15 @@
 <title>Mantel — 把自己的照片放上主屏幕（照片小组件・无订阅）</title>
 <meta name="description" content="把你选的照片放进主屏幕小组件并自动轮换的 iPhone App。无订阅、无广告、无需账户。">
 <link rel="canonical" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/mantel/zh/">
+<!-- seo -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="minari">
+<meta property="og:title" content="Mantel — 把自己的照片放上主屏幕（照片小组件・无订阅）">
+<meta property="og:description" content="把你选的照片放进主屏幕小组件并自动轮换的 iPhone App。无订阅、无广告、无需账户。">
+<meta property="og:url" content="https://tdsms-mnr.github.io/minari-app-feeds/apps/mantel/zh/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<!-- /seo -->
 <link rel="alternate" hreflang="en" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/mantel/">
 <link rel="alternate" hreflang="ja" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/mantel/ja/">
 <link rel="alternate" hreflang="zh-Hans" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/mantel/zh/">
@@ -49,77 +58,104 @@
 <style> ol { padding-left: 1.3rem; } ol li { margin: .45rem 0; } </style>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "Mantel",
+   "alternateName": [
+    "Mantel – Photo Widget"
+   ],
+   "operatingSystem": "iOS 17 or later",
+   "applicationCategory": "PhotographyApplication",
+   "description": "把你选的照片放进主屏幕小组件并自动轮换的 iPhone App。无订阅、无广告、无需账户。",
+   "url": "https://tdsms-mnr.github.io/minari-app-feeds/apps/mantel/zh/",
+   "installUrl": "https://apps.apple.com/app/id6814138903?pt=129250766&ct=lp-mantel-zh&mt=8",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "Free with a one-time Pro purchase. Not a subscription."
+   },
+   "author": {
+    "@type": "Person",
+    "name": "minari"
+   },
+   "inLanguage": [
+    "zh-Hans"
+   ],
+   "image": "https://tdsms-mnr.github.io/minari-app-feeds/icons/mantel.png",
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://tdsms-mnr.github.io/minari-app-feeds/#minari",
+    "name": "minari",
+    "url": "https://tdsms-mnr.github.io/minari-app-feeds/"
+   },
+   "sameAs": "https://apps.apple.com/app/id6814138903"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
     {
-      "@type": "SoftwareApplication",
-      "name": "Mantel",
-      "alternateName": [
-        "Mantel – Photo Widget"
-      ],
-      "operatingSystem": "iOS 17 or later",
-      "applicationCategory": "PhotographyApplication",
-      "description": "把你选的照片放进主屏幕小组件并自动轮换的 iPhone App。无订阅、无广告、无需账户。",
-      "url": "https://tdsms-mnr.github.io/minari-app-feeds/apps/mantel/zh/",
-      "installUrl": "https://apps.apple.com/app/id6814138903?pt=129250766&ct=lp-mantel-zh&mt=8",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "description": "Free with a one-time Pro purchase. Not a subscription."
-      },
-      "author": {
-        "@type": "Person",
-        "name": "minari"
-      },
-      "inLanguage": "zh-Hans"
+     "@type": "Question",
+     "name": "Mantel 需要访问整个照片图库吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不需要。它使用 iPhone 标准的照片选择器，所以 Mantel 只能看到你选的照片。原始照片不会被修改。"
+     }
     },
     {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Mantel 需要访问整个照片图库吗？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不需要。它使用 iPhone 标准的照片选择器，所以 Mantel 只能看到你选的照片。原始照片不会被修改。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "我的照片会被上传吗？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "不会发送到开发者的服务器。照片保存在你的设备上；只有在使用 Pro 并开启“通过 iCloud 同步”时，才会同时保存在你自己的 iCloud 中（可在设置中关闭）。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "中号或大号小组件上显示锁的图标。",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "中号、大号和锁定屏幕小组件是 Pro 功能。免费版包含一个小号小组件。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "在另一台 iPhone 上用不了 Pro。",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "请确认那台 iPhone 的 App Store 登录的是购买时使用的同一个 Apple 账户，然后在 Mantel 的设置中点按“恢复购买”。刚购买后，可能需要一点时间才能生效。"
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "如何联系？",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "在 Mantel 中前往 设置 →“联系 / 报告问题”即可发送邮件。App 版本、iOS 版本和 iPhone 型号会自动填入。"
-          }
-        }
-      ]
+     "@type": "Question",
+     "name": "我的照片会被上传吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不会发送到开发者的服务器。照片保存在你的设备上；只有在使用 Pro 并开启“通过 iCloud 同步”时，才会同时保存在你自己的 iCloud 中（可在设置中关闭）。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "中号或大号小组件上显示锁的图标。",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "中号、大号和锁定屏幕小组件是 Pro 功能。免费版包含一个小号小组件。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "在另一台 iPhone 上用不了 Pro。",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "请确认那台 iPhone 的 App Store 登录的是购买时使用的同一个 Apple 账户，然后在 Mantel 的设置中点按“恢复购买”。刚购买后，可能需要一点时间才能生效。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "如何联系？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "在 Mantel 中前往 设置 →“联系 / 报告问题”即可发送邮件。App 版本、iOS 版本和 iPhone 型号会自动填入。"
+     }
     }
-  ]
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "minari",
+     "item": "https://tdsms-mnr.github.io/minari-app-feeds/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Mantel",
+     "item": "https://tdsms-mnr.github.io/minari-app-feeds/apps/mantel/zh/"
+    }
+   ]
+  }
+ ]
 }
 </script>
 

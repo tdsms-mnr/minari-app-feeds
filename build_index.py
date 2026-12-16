@@ -6,6 +6,7 @@
 使い方：python3 build_index.py
 """
 import html
+import json
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -109,6 +110,19 @@ def page(t):
         rows.append(f'  <li><a href="{href}"><img src="{t["up"]}icons/{folder}.png" alt="" loading="lazy">'
                     f'<span><b>{name}</b><span>{e(line)}</span></span></a></li>')
     url = BASE + ("" if t["lang"] == "en" else "ja/")
+    items = [{"@type": "ListItem", "position": i + 1, "name": name, "description": en if t["lang"] == "en" else ja,
+              "url": f"{BASE}apps/{folder}/" + ("ja/" if t["lang"] == "ja" and os.path.exists(os.path.join(HERE, "apps", folder, "ja", "index.html")) else "")}
+             for i, (folder, name, en, ja) in enumerate(APPS)]
+    org = {"@type": "Organization", "@id": BASE + "#minari", "name": "minari", "url": BASE, "email": "minariapps@gmail.com"}
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [
+        org, {"@type": "WebSite", "name": "minari", "url": BASE, "inLanguage": ["en", "ja"], "publisher": {"@id": org["@id"]}},
+        {"@type": "ItemList", "name": t["title"], "numberOfItems": len(items), "itemListElement": items}]}, ensure_ascii=False, indent=1)
+    og_img = next((p for p in (["og/index_ja.png"] if t["lang"] == "ja" else []) + ["og/index.png"] if os.path.exists(os.path.join(HERE, p))), None)
+    og = "".join(f'<meta property="og:{k}" content="{e(v)}">\n' for k, v in (
+        ("type", "website"), ("site_name", "minari"), ("title", t["title"]), ("description", t["desc"]), ("url", url)))
+    if og_img:
+        og += f'<meta property="og:image" content="{BASE}{og_img}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+    og += f'<meta name="twitter:card" content="{"summary_large_image" if og_img else "summary"}">\n'
     return f"""<!doctype html>
 <html lang="{t['lang']}">
 <meta charset="utf-8">
@@ -120,6 +134,9 @@ def page(t):
 <link rel="alternate" hreflang="en" href="{BASE}">
 <link rel="alternate" hreflang="ja" href="{BASE}ja/">
 <link rel="alternate" hreflang="x-default" href="{BASE}">
+{og}<script type="application/ld+json">
+{ld}
+</script>
 <style>{CSS}</style>
 
 <div class="wrap">

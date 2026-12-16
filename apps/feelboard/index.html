@@ -7,6 +7,15 @@
 <title>Feelboard — tap your mood on the widget; a year of feelings in one picture (no subscription)</title>
 <meta name="description" content="A mood tracker widget for iPhone with no subscription. Tap how you feel right on the Home Screen widget. Every day becomes a colored square — a Year in Pixels from warm to cool. No account.">
 <link rel="canonical" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/feelboard/">
+<!-- seo -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="minari">
+<meta property="og:title" content="Feelboard — tap your mood on the widget; a year of feelings in one picture (no subscription)">
+<meta property="og:description" content="A mood tracker widget for iPhone with no subscription. Tap how you feel right on the Home Screen widget. Every day becomes a colored square — a Year in Pixels from warm to cool. No account.">
+<meta property="og:url" content="https://tdsms-mnr.github.io/minari-app-feeds/apps/feelboard/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<!-- /seo -->
 <link rel="alternate" hreflang="en" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/feelboard/">
 <link rel="alternate" hreflang="ja" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/feelboard/ja/">
 <link rel="alternate" hreflang="zh-Hant" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/feelboard/zh-hant/">
@@ -35,69 +44,97 @@
 </style>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@graph": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "Feelboard",
+   "operatingSystem": "iOS 17 or later",
+   "applicationCategory": "LifestyleApplication",
+   "description": "A mood tracker widget for iPhone with no subscription. Tap how you feel right on the Home Screen widget. Every day becomes a colored square — a Year in Pixels from warm to cool. No account.",
+   "url": "https://tdsms-mnr.github.io/minari-app-feeds/apps/feelboard/",
+   "installUrl": "https://apps.apple.com/app/id6815058047?pt=129250766&ct=lp-feelboard-en&mt=8",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "Free with a one-time Pro purchase. Not a subscription."
+   },
+   "author": {
+    "@type": "Person",
+    "name": "minari"
+   },
+   "inLanguage": [
+    "en",
+    "es",
+    "ja",
+    "ko",
+    "zh-Hant"
+   ],
+   "image": "https://tdsms-mnr.github.io/minari-app-feeds/icons/feelboard.png",
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://tdsms-mnr.github.io/minari-app-feeds/#minari",
+    "name": "minari",
+    "url": "https://tdsms-mnr.github.io/minari-app-feeds/"
+   },
+   "sameAs": "https://apps.apple.com/app/id6815058047"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
     {
-      "@type": "SoftwareApplication",
-      "name": "Feelboard",
-      "operatingSystem": "iOS 17 or later",
-      "applicationCategory": "LifestyleApplication",
-      "description": "A mood tracker widget for iPhone with no subscription. Tap how you feel right on the Home Screen widget. Every day becomes a colored square — a Year in Pixels from warm to cool. No account.",
-      "url": "https://tdsms-mnr.github.io/minari-app-feeds/apps/feelboard/",
-      "installUrl": "https://apps.apple.com/app/id6815058047?pt=129250766&ct=lp-feelboard-en&mt=8",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "description": "Free with a one-time Pro purchase. Not a subscription."
-      },
-      "author": {
-        "@type": "Person",
-        "name": "minari"
-      },
-      "inLanguage": [
-        "en",
-        "ja"
-      ]
+     "@type": "Question",
+     "name": "Is there a mood tracker widget I can tap without opening the app?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Feelboard's Small widget is interactive and free: tap a mood and it is logged."
+     }
     },
     {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Is there a mood tracker widget I can tap without opening the app?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Feelboard's Small widget is interactive and free: tap a mood and it is logged."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is there a Year in Pixels app without a subscription?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Feelboard Pro is a one-time purchase and includes the Large Year in Pixels widget and the in-app year view."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Where are my moods and notes stored?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "On your iPhone. There is no account, and nothing is sent to the developer. If you turn on iCloud sync (Pro), your log is also kept in your own iCloud."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is it a mental-health service?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Feelboard is a simple personal log, not a medical or mental-health service."
-          }
-        }
-      ]
+     "@type": "Question",
+     "name": "Is there a Year in Pixels app without a subscription?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Feelboard Pro is a one-time purchase and includes the Large Year in Pixels widget and the in-app year view."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where are my moods and notes stored?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On your iPhone. There is no account, and nothing is sent to the developer. If you turn on iCloud sync (Pro), your log is also kept in your own iCloud."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it a mental-health service?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Feelboard is a simple personal log, not a medical or mental-health service."
+     }
     }
-  ]
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "minari",
+     "item": "https://tdsms-mnr.github.io/minari-app-feeds/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Feelboard",
+     "item": "https://tdsms-mnr.github.io/minari-app-feeds/apps/feelboard/"
+    }
+   ]
+  }
+ ]
 }
 </script>
 

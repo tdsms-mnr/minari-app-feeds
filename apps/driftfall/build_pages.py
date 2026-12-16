@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Driftfall の公式ページ（英・日）。型は apps/_lp.py。
-文言の出どころ＝~/Driftfall/store/description_{en,ja}.txt・promo。値段＝ASC（2026-11-23：$14.99／¥2,500）。
+文言の出どころ＝~/Driftfall/store/description_{en,ja}.txt・promo（無料の範囲は1.5＝2026-12-16 に直した）。値段＝ASC（2026-11-23：$14.99／¥2,500）。
 使い方：python3 apps/driftfall/build_pages.py
 """
 import os, sys
@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 from _lp import build  # noqa: E402
 
 APP = dict(
-    slug="driftfall", name="Driftfall", app_id="6836211068", privacy="driftfall", category="MultimediaApplication",
+    slug="driftfall", name="Driftfall", app_id="6836211068", privacy="driftfall", category="MultimediaApplication", guide="snow-on-photo",
     usd="14.99", usd_label="$14.99", jpy_label="¥2,500",
     light={"bezel": "#3A3335", "bg": "#F4EFEC", "surface": "#FFFFFF", "ink": "#3A3335", "dim": "#6B5F63", "track": "#E7DFDA", "accent": "#3A3335"},
     dark={"bezel": "#2E292B", "bg": "#221E20", "surface": "#2E292B", "ink": "#EDE7E8", "dim": "#A99FA3", "track": "#3A3336", "accent": "#EDE7E8"},
@@ -34,12 +34,12 @@ T = {
              "Share it as a short video that loops without a seam, to Messages, Instagram, or anywhere you like."),
         ],
         free_note="No ads. No account.",
-        free_items=["Try all 14 on your own photos", "Save and share rain and bubbles"],
+        free_items=["Try all 14 on your own photos", "Save or share one creation (one photo with one effect) with a watermark, in any format", "Rain and bubbles, without a watermark"],
         pro_note="One-time purchase, no subscription.",
-        pro_items=["Save and share all 14", "As a Live Photo for your Lock Screen, or as a looping video"],
+        pro_items=["All 14 without a watermark", "As a Live Photo for your Lock Screen, a looping video, a GIF or a still photo"],
         faq=[
-            ("Is Driftfall a subscription?", "No. You can try all 14 on your own photos for free. Driftfall Pro, which lets you save and share all 14, is a one-time purchase."),
-            ("How do I set it as my wallpaper?", "After saving, open Settings > Wallpaper > Add New Wallpaper > Photos, and choose the Live Photo you saved."),
+            ("Is Driftfall a subscription?", "No. You can try all 14 on your own photos for free, and save or share one creation with a watermark. Driftfall Pro removes the watermark from everything and is a one-time purchase."),
+            ("How do I set it as my wallpaper?", "After saving, open Settings > Wallpaper > Add New Wallpaper > Photos, and choose the Live Photo you saved. {guide}"),
             ("It only moves for a moment.", "That is how iOS plays a Live Photo wallpaper: briefly, when you wake your iPhone. To watch it longer, send it as a video."),
             ("Where are my photos stored?", "Only on your iPhone. There is no account and nothing is uploaded. See the {priv}."),
             ("I bought Pro on another iPhone.", "Open Settings (gear) and tap Restore Purchase."),
@@ -64,12 +64,12 @@ T = {
              "つなぎ目なくループする短い動画にして、メッセージやInstagramなど好きなところへ送れます。"),
         ],
         free_note="広告なし・アカウント不要。",
-        free_items=["14種類すべてを自分の写真で試せる", "雨とシャボン玉は保存・送信もできる"],
+        free_items=["14種類すべてを自分の写真で試せる", "透かし入りで1作品（写真1枚×降らせるもの1つ）まで保存・送信", "雨とシャボン玉は、いつでも透かしなし"],
         pro_note="買い切り・サブスクなし。",
-        pro_items=["14種類すべてを保存して送れる", "ロック画面のLive Photoにも、ループする動画にも"],
+        pro_items=["14種類すべてが透かしなし", "ロック画面のLive Photo・ループする動画・GIF・静止画で保存"],
         faq=[
-            ("サブスクですか", "いいえ。14種類すべてを自分の写真で無料で試せます。14種類すべてを保存して送れるDriftfall Proは買い切りです。"),
-            ("壁紙にするには", "保存したあと、設定＞壁紙＞新しい壁紙を追加＞写真を開いて、保存したLive Photoを選びます。"),
+            ("サブスクですか", "いいえ。14種類すべてを自分の写真で無料で試せて、透かし入りなら1作品まで無料で保存できます。すべて透かしなしになるDriftfall Proは買い切りです。"),
+            ("壁紙にするには", "保存したあと、設定＞壁紙＞新しい壁紙を追加＞写真を開いて、保存したLive Photoを選びます。{guide}"),
             ("少ししか動きません", "iOSのLive Photo壁紙は、画面をつけたときに少しのあいだだけ動く仕組みです。長く見たいときは、動画で送ってください。"),
             ("写真はどこに保存されますか", "iPhoneの中だけです。アカウントは無く、どこにも送られません。{priv}をご覧ください。"),
             ("別のiPhoneでProを買いました", "設定（歯車）を開いて「購入を復元」を押してください。"),

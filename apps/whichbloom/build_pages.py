@@ -15,7 +15,7 @@ from _lp import build  # noqa: E402
 # 地＝chip #EEF0E8・面＝cream #FBF8F1・墨 #2B2F2A・薄墨 #6E736A・線 #E6E2D8・セージ #7D8F6A。アプリはライトのみ
 LIGHT = {"bezel": "#2B2F2A", "bg": "#EEF0E8", "surface": "#FBF8F1", "ink": "#2B2F2A", "dim": "#6E736A", "track": "#E2DFD5", "accent": "#7D8F6A"}
 APP = dict(
-    slug="whichbloom", name="Whichbloom", app_id="6844322941", privacy="whichbloom", category="WeatherApplication",
+    slug="whichbloom", name="Whichbloom", app_id="6844322941", privacy="whichbloom", category="WeatherApplication", guide="which-pollen",
     pro_name="Whichbloom subscription", sub={"monthly": "3.99", "yearly": "23.99"},
     usd_label="$3.99/mo · $23.99/yr", jpy_label="月額¥600・年額¥4,000",
     light=LIGHT, dark=LIGHT,
@@ -50,7 +50,7 @@ T = {
         faq=[
             ("Is this a diagnosis?", "No. The plants Whichbloom shows are possibilities. To know for sure, ask a doctor about an allergy test."),
             ("Why does it say \"A low-pollen day\"?", "Out of season, most plants release little or no pollen. That is the real forecast, not an error."),
-            ("When will I see which plants affect me?", "After about a week of logging, including at least three bad days."),
+            ("When will I see which plants affect me?", "After about a week of logging, including at least three bad days. {guide}"),
             ("Is my location sent anywhere?", "Only rounded coordinates (about 1 km, or about 10 km if you don't subscribe) are sent to get the pollen forecast. Your notes stay on your iPhone. See the {priv}."),
             ("I don't get the night-before heads-up.", "It is part of the subscription and comes only when a plant that affects you is high tomorrow. Check that it is on in Settings, and that notifications for Whichbloom are allowed in the iPhone Settings app."),
             ("I subscribed on another iPhone.", "Open Settings in the app and tap Restore purchases."),
@@ -85,7 +85,7 @@ T = {
         faq=[
             ("診断ですか", "診断ではありません。Whichbloomが出す植物は候補です。確かめるには、医師にアレルギーの検査を相談してください。"),
             ("「花粉の少ない日」と出ます", "季節の外では、ほとんどの植物が花粉をほぼ出しません。不具合ではなく、実際の予報です。"),
-            ("自分に効く植物はいつ分かりますか", "記録を始めて1週間ほど、つらかった日が3日以上たまると分かります。"),
+            ("自分に効く植物はいつ分かりますか", "記録を始めて1週間ほど、つらかった日が3日以上たまると分かります。{guide}"),
             ("位置はどこかに送られますか", "花粉の予報を取るために、丸めた位置（約1km。購読していなければ約10km）だけを送ります。記録はiPhoneの中に残ります。{priv}もご覧ください。"),
             ("前の晩のお知らせが届きません", "購読の機能で、自分に効く植物が翌日に多いときだけ届きます。アプリの設定で「前の晩に知らせる」がオンか、iPhoneの設定アプリでWhichbloomの通知が許可されているかを確かめてください。"),
             ("別のiPhoneで購読しました", "アプリの設定を開き、「購入を復元」を押してください。"),

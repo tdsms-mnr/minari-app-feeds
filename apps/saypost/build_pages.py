@@ -14,7 +14,7 @@ from _lp import build  # noqa: E402
 # アプリはライトのみ＝ダークモードでも同じ色
 LIGHT = {"bezel": "#1B1A18", "bg": "#EEEAE3", "surface": "#FBF9F4", "ink": "#1B1A18", "dim": "#7A746B", "track": "#D9D2C6", "accent": "#E2583E"}
 APP = dict(
-    slug="saypost", name="Saypost", app_id="6846631944", privacy="saypost", category="LifestyleApplication",
+    slug="saypost", name="Saypost", app_id="6846631944", privacy="saypost", category="LifestyleApplication", guide="voice-new-year-card",
     privacy_url={"en": "https://saypost.pages.dev/privacy", "ja": "https://saypost.pages.dev/privacy?lang=ja"},
     pro_name="Saypost Pro", sub={"monthly": "2.99", "yearly": "23.99"},
     usd_label="$2.99/mo · $23.99/yr", jpy_label="月額¥500・年額¥4,000",
@@ -49,6 +49,7 @@ T = {
                    "Your choice of fonts for the greeting, your words and the names", "Reminders before birthdays and seasons"],
         faq=[
             ("Does the person I send it to need the app?", "No. They open the link in a browser. No app and no account."),
+            ("How do I send a New Year card?", "Choose the New Year card, pick a photo, say a few words and send the link. {guide}"),
             ("Why is a postcard sealed?", "The sender picked an opening date. Until then the page shows only a sealed postcard and a countdown; the photo, voice and message can't be seen by anyone."),
             ("How do I delete a postcard?", "Open it in Saypost on the iPhone you sent it from and choose Delete. The page, photo, voice and all replies are removed, and the link stops working."),
             ("I got a postcard I didn't want.", "Use Report this card at the bottom of the page, or email minariapps@gmail.com with the link. Reports are reviewed within 24 hours."),
@@ -85,6 +86,7 @@ T = {
                    "挨拶・本文・名前の書体を選べる（明朝・筆・丸ゴシックなど）", "誕生日と季節の前にお知らせ"],
         faq=[
             ("受け取る人もアプリが要りますか", "要りません。リンクをブラウザで開くだけで、アプリも登録もいりません。"),
+            ("年賀状を送るには", "年賀のはがきを選んで写真を入れ、ひとこと話して、リンクで送ります。{guide}"),
             ("はがきに封がされているのはなぜですか", "送った人が開く日を選んでいます。その日までは封をしたはがきとカウントダウンだけが表示され、写真・声・言葉は誰にも見えません。"),
             ("はがきを削除するには", "送ったiPhoneのSaypostではがきを開き、削除を選んでください。ページ・写真・声・返事がすべて消え、リンクも開けなくなります。"),
             ("望まないはがきが届きました", "ページの下の「このはがきを通報」を使うか、リンクを添えてminariapps@gmail.comにメールしてください。通報は24時間以内に確認します。"),

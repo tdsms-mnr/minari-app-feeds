@@ -4,8 +4,8 @@
   <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/ja/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/nightwick/</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/nightwick/ja/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/driftfall/</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/driftfall/ja/</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/driftfall/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/driftfall/ja/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/ukiyobook/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/ukiyobook/ja/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/backlabel/</loc><lastmod>2026-11-30</lastmod></url>
@@ -25,14 +25,14 @@
   <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/shinkai/ja/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/noodlepass/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/noodlepass/ja/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/whichbloom/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/whichbloom/ja/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/whichbloom/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/whichbloom/ja/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/dinosaur/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/dinosaur/ja/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/giftline/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/giftline/ja/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/saypost/</loc><lastmod>2026-12-15</lastmod></url>
-  <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/saypost/ja/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/saypost/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/saypost/ja/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/bookspine/de/</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/bookspine/es/</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/bookspine/guide/reading-widget/de/</loc><lastmod>2026-11-18</lastmod></url>
@@ -402,4 +402,10 @@
   <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/privacy/todayboard/ja/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/privacy/weeklybump/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/privacy/weeklybump/ja/</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/saypost/guide/voice-new-year-card/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/saypost/guide/voice-new-year-card/ja/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/driftfall/guide/snow-on-photo/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/driftfall/guide/snow-on-photo/ja/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/whichbloom/guide/which-pollen/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://tdsms-mnr.github.io/minari-app-feeds/apps/whichbloom/guide/which-pollen/ja/</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>
