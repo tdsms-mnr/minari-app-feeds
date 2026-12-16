@@ -262,39 +262,77 @@
 }
 </script>
 <style>
-  :root { --bg:#F4F0EB; --surface:#FFFDFB; --ink:#2B2A28; --dim:#7D7A75; --track:#E4DED6; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#1F1E1D; --surface:#2B2A28; --ink:#EDE9E4; --dim:#A6A29C; --track:#34322F; } }
+  :root { --bg:#FFFDFB; --ink:#2B2A28; --dim:#706C66; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1F1E1D; --ink:#EDE9E4; --dim:#A6A29C; } }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--ink);
          font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", sans-serif;
-         -webkit-font-smoothing:antialiased; line-height:1.6; }
+         -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%; line-height:1.6; }
   a { color:inherit; }
-  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  .wrap { max-width:1168px; margin:0 auto; padding:0 24px; }
   header { display:flex; justify-content:space-between; align-items:center; padding-top:32px; }
   .nb { display:inline-block; }
   .mark { font-weight:600; font-size:17px; text-decoration:none; }
   .lang { font-size:14px; color:var(--dim); text-decoration:none; }
-  .hero { padding:96px 0 64px; }
-  h1 { font-size:52px; line-height:1.15; font-weight:700; letter-spacing:-0.03em; margin:0 0 16px; }
+  .hero { padding:88px 0 56px; }
+  h1 { font-size:52px; line-height:1.15; font-weight:700; letter-spacing:-0.03em; margin:0 0 12px; }
   .sub { font-size:18px; color:var(--dim); margin:0; }
-  .apps { list-style:none; margin:0; padding:0 0 96px; display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
-  .apps a { display:flex; gap:16px; align-items:center; background:var(--surface); border-radius:24px;
-            padding:20px 24px 20px 20px; text-decoration:none; height:100%; transition:transform .2s ease; }
-  .apps a:hover { transform:translateY(-2px); }
-  .apps img { width:64px; height:64px; border-radius:15px; flex:none; box-shadow:0 0 0 0.5px rgba(0,0,0,.08); }
-  .apps b { display:block; font-weight:600; font-size:17px; }
-  .apps span span { display:block; color:var(--dim); font-size:15px; line-height:1.4; }
-  footer { border-top:1px solid var(--track); padding:32px 0 48px; color:var(--dim); font-size:14px;
+  .apps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; }
+  .apps + .apps { margin-top:16px; }
+  .apps.big { grid-template-columns:repeat(2, 1fr); }
+  .apps li { container-type:inline-size; }
+  .apps a { position:relative; display:block; overflow:hidden; border-radius:24px; aspect-ratio:268/376;
+            padding:24px; background:var(--t); color:var(--i); text-decoration:none; }
+  .big a { border-radius:28px; aspect-ratio:552/448; padding:32px; }
+  .head { display:flex; align-items:center; gap:12px; }
+  .icon { width:40px; height:40px; border-radius:9px; flex:none; box-shadow:0 0 0 1px rgba(255,255,255,.22); }
+  .apps b { font-weight:600; font-size:18px; line-height:1.3; }
+  .line { display:block; text-wrap:balance; margin-top:12px; font-size:14px; font-weight:500; line-height:1.5; }
+  .big .head { display:block; }
+  .big .icon { display:block; width:56px; height:56px; border-radius:13px; margin-bottom:16px; }
+  .big b { font-size:24px; }
+  .big .line { margin-top:8px; font-size:16px; max-width:calc(50cqw - 44px); }
+  .shot { position:absolute; left:17.2cqw; top:50.7cqw; width:65.6cqw; border-radius:8.9cqw;
+          box-shadow:0 0 0 1px rgba(0,0,0,.14); transition:transform .25s ease; }
+  .big .shot { left:50cqw; top:8.7cqw; width:44.2cqw; border-radius:6cqw; }
+  .big .back { left:27.2cqw; top:35.5cqw; width:38.4cqw; border-radius:5.2cqw; transform:rotate(-5deg); transform-origin:0 0; }
+  .apps a:hover .shot:not(.back) { transform:translateY(-8px); }
+  .apps a:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+  footer { padding:80px 0 48px; color:var(--dim); font-size:14px;
            display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:space-between; }
-  @media (max-width: 900px) { .apps { grid-template-columns:repeat(2, 1fr); } }
-  @media (max-width: 600px) {
-    .wrap { padding:0 16px; }
-    .hero { padding:64px 0 48px; }
-    h1 { font-size:36px; }
-    .apps { grid-template-columns:1fr; gap:12px; padding-bottom:64px; }
+  @media (max-width: 1000px) { .apps { grid-template-columns:repeat(3, 1fr); } }
+  @media (min-width: 761px) and (max-width: 1180px) {
+    .big a { padding:24px; }
+    .big .icon { width:44px; height:44px; border-radius:10px; margin-bottom:12px; }
+    .big b { font-size:20px; }
+    .big .line { margin-top:6px; font-size:14px; max-width:calc(50cqw - 32px); }
+    .big .back { top:45cqw; }
   }
-  :lang(ja) h1 { letter-spacing:0.01em; line-height:1.35; font-size:46px; }
-  @media (max-width: 600px) { :lang(ja) h1 { font-size:32px; } }
+  @media (max-width: 760px) {
+    .wrap { padding:0 16px; }
+    .hero { padding:56px 0 40px; }
+    h1 { font-size:36px; }
+    .sub { font-size:16px; }
+    .apps { grid-template-columns:repeat(2, 1fr); gap:12px; }
+    .apps + .apps { margin-top:12px; }
+    .apps.big { grid-template-columns:1fr; }
+    .apps a { aspect-ratio:173/272; border-radius:20px; padding:14px; }
+    .big a { aspect-ratio:358/344; border-radius:24px; padding:20px; }
+    .head { gap:8px; }
+    .icon { width:28px; height:28px; border-radius:6px; }
+    .apps b { font-size:14px; }
+    .line { margin-top:8px; font-size:12px; }
+    .big .icon { width:44px; height:44px; border-radius:10px; }
+    .big b { font-size:20px; }
+    .big .line { margin-top:6px; font-size:14px; max-width:calc(48cqw - 28px); }
+    .shot { left:16cqw; top:60cqw; width:68cqw; border-radius:9.2cqw; }
+    .big .shot { left:48.6cqw; top:8.9cqw; width:45.8cqw; border-radius:6.2cqw; }
+    .big .back { left:25.7cqw; top:48cqw; width:39.1cqw; border-radius:5.3cqw; }
+    footer { padding-top:48px; font-size:12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .shot { transition:none; } }
+  :lang(ja) h1 { letter-spacing:0.01em; line-height:1.35; font-size:48px; }
+  @media (max-width: 760px) { :lang(ja) h1 { font-size:30px; } }
   :lang(ja) body { word-break:auto-phrase; }
 </style>
 
@@ -304,37 +342,39 @@
   <h1>Small apps for iPhone.</h1>
   <p class="sub">No ads in any of them.</p>
 </section>
+<ul class="apps big">
+  <li><a href="apps/savebar/" style="--t:#C0582F;--i:#FFFFFF"><img class="shot back" src="tiles/savebar_en_back.jpg" alt=""><img class="shot" src="tiles/savebar_en.jpg" alt=""><span class="head"><img class="icon" src="icons/savebar.png" alt=""><b>Savebar</b></span><span class="line">Savings goals, as a widget</span></a></li>
+  <li><a href="apps/datto/" style="--t:#B0735C;--i:#FFFFFF"><img class="shot back" src="tiles/datto_en_back.jpg" alt=""><img class="shot" src="tiles/datto_en.jpg" alt=""><span class="head"><img class="icon" src="icons/datto.png" alt=""><b>Datto</b></span><span class="line">Count down to big days</span></a></li>
+  <li><a href="apps/kotoba/" style="--t:#332B24;--i:#FFFFFF"><img class="shot back" src="tiles/kotoba_en_back.jpg" alt="" loading="lazy"><img class="shot" src="tiles/kotoba_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/kotoba.png" alt=""><b>Kotoba</b></span><span class="line">Your words, as a widget</span></a></li>
+  <li><a href="apps/mantel/" style="--t:#2E6E70;--i:#FFFFFF"><img class="shot back" src="tiles/mantel_en_back.jpg" alt="" loading="lazy"><img class="shot" src="tiles/mantel_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/mantel.png" alt=""><b>Mantel</b></span><span class="line">Your photos, as a widget</span></a></li>
+  <li><a href="apps/bookspine/" style="--t:#D8D1C6;--i:#23201A"><img class="shot back" src="tiles/bookspine_en_back.jpg" alt="" loading="lazy"><img class="shot" src="tiles/bookspine_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/bookspine.png" alt=""><b>Bookspine</b></span><span class="line">Your reads, as a widget</span></a></li>
+  <li><a href="apps/museday/" style="--t:#B79E83;--i:#1F1F1F"><img class="shot back" src="tiles/museday_en_back.jpg" alt="" loading="lazy"><img class="shot" src="tiles/museday_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/museday.png" alt=""><b>Museday</b></span><span class="line">A painting a day, as a widget</span></a></li>
+</ul>
 <ul class="apps">
-  <li><a href="apps/savebar/"><img src="icons/savebar.png" alt="" loading="lazy"><span><b>Savebar</b><span>Savings goals, as a widget</span></span></a></li>
-  <li><a href="apps/datto/"><img src="icons/datto.png" alt="" loading="lazy"><span><b>Datto</b><span>Count down to big days</span></span></a></li>
-  <li><a href="apps/kotoba/"><img src="icons/kotoba.png" alt="" loading="lazy"><span><b>Kotoba</b><span>Your words, as a widget</span></span></a></li>
-  <li><a href="apps/mantel/"><img src="icons/mantel.png" alt="" loading="lazy"><span><b>Mantel</b><span>Your photos, as a widget</span></span></a></li>
-  <li><a href="apps/bookspine/"><img src="icons/bookspine.png" alt="" loading="lazy"><span><b>Bookspine</b><span>Your reads, as a widget</span></span></a></li>
-  <li><a href="apps/museday/"><img src="icons/museday.png" alt="" loading="lazy"><span><b>Museday</b><span>A painting a day, as a widget</span></span></a></li>
-  <li><a href="apps/todayboard/"><img src="icons/todayboard.png" alt="" loading="lazy"><span><b>Todayboard</b><span>Calendars, kept separate</span></span></a></li>
-  <li><a href="apps/threeline/"><img src="icons/threeline.png" alt="" loading="lazy"><span><b>Threeline</b><span>Three things today</span></span></a></li>
-  <li><a href="apps/leafday/"><img src="icons/leafday.png" alt="" loading="lazy"><span><b>Leafday</b><span>Which plants need water today</span></span></a></li>
-  <li><a href="apps/feelboard/"><img src="icons/feelboard.png" alt="" loading="lazy"><span><b>Feelboard</b><span>A year of moods in one picture</span></span></a></li>
-  <li><a href="apps/weeklybump/"><img src="icons/weeklybump.png" alt="" loading="lazy"><span><b>Petalweek</b><span>Your pregnancy week, as a widget</span></span></a></li>
-  <li><a href="apps/rowmark/"><img src="icons/rowmark.png" alt="" loading="lazy"><span><b>Rowmark</b><span>Count rows on the Lock Screen</span></span></a></li>
-  <li><a href="apps/nightwick/"><img src="icons/nightwick.png" alt="" loading="lazy"><span><b>Nightwick</b><span>Tonight&#x27;s candle, from your shelf</span></span></a></li>
-  <li><a href="apps/driftfall/"><img src="icons/driftfall.png" alt="" loading="lazy"><span><b>Driftfall</b><span>Snow and petals on your photos</span></span></a></li>
-  <li><a href="apps/classicallog/"><img src="icons/classicallog.png" alt="" loading="lazy"><span><b>ClassicalLog</b><span>A journal for classical concerts</span></span></a></li>
-  <li><a href="apps/slowdial/"><img src="icons/slowdial.png" alt="" loading="lazy"><span><b>Slowdial</b><span>A timer you can watch shrink</span></span></a></li>
-  <li><a href="apps/farwalk/"><img src="icons/farwalk.png" alt="" loading="lazy"><span><b>Farwalk</b><span>Walk the real distance to someone</span></span></a></li>
-  <li><a href="apps/ukiyobook/"><img src="icons/ukiyobook.png" alt="" loading="lazy"><span><b>Ukiyobook</b><span>Ukiyo-e on your wallpaper</span></span></a></li>
-  <li><a href="apps/backlabel/"><img src="icons/backlabel.png" alt="" loading="lazy"><span><b>Backlabel</b><span>Read Japanese &amp; Korean labels</span></span></a></li>
-  <li><a href="apps/petalbook/"><img src="icons/petalbook.png" alt="" loading="lazy"><span><b>Petalbook</b><span>Fold a flower into the book</span></span></a></li>
-  <li><a href="apps/awayglass/"><img src="icons/awayglass.png" alt="" loading="lazy"><span><b>Awayglass</b><span>Fold it shut. The sand falls.</span></span></a></li>
-  <li><a href="apps/star/"><img src="icons/star.png" alt="" loading="lazy"><span><b>Star</b><span>The real sky tonight, from your room</span></span></a></li>
-  <li><a href="apps/aurora/"><img src="icons/aurora.png" alt="" loading="lazy"><span><b>Northwatch</b><span>Where the aurora is tonight</span></span></a></li>
-  <li><a href="apps/bogday/"><img src="icons/bogday.png" alt="" loading="lazy"><span><b>Bogday</b><span>Grow carnivorous plants</span></span></a></li>
-  <li><a href="apps/shinkai/"><img src="icons/shinkai.png" alt="" loading="lazy"><span><b>Stilldeep</b><span>Keep animals of the deep sea</span></span></a></li>
-  <li><a href="apps/noodlepass/"><img src="icons/noodlepass.png" alt="" loading="lazy"><span><b>Noodlepass</b><span>A passport for instant noodles</span></span></a></li>
-  <li><a href="apps/whichbloom/"><img src="icons/whichbloom.png" alt="" loading="lazy"><span><b>Whichbloom</b><span>Pollen, plant by plant</span></span></a></li>
-  <li><a href="apps/dinosaur/"><img src="icons/dinosaur.png" alt="" loading="lazy"><span><b>Bonewalk</b><span>Walk, and fossils turn up</span></span></a></li>
-  <li><a href="apps/giftline/"><img src="icons/giftline.png" alt="" loading="lazy"><span><b>Giftline</b><span>One wishlist for every shop</span></span></a></li>
-  <li><a href="apps/saypost/"><img src="icons/saypost.png" alt="" loading="lazy"><span><b>Saypost</b><span>Voice postcards for every season</span></span></a></li>
+  <li><a href="apps/todayboard/" style="--t:#3B55B5;--i:#FFFFFF"><img class="shot" src="tiles/todayboard_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/todayboard.png" alt=""><b>Todayboard</b></span><span class="line">Calendars, kept separate</span></a></li>
+  <li><a href="apps/threeline/" style="--t:#3F7A4A;--i:#FFFFFF"><img class="shot" src="tiles/threeline_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/threeline.png" alt=""><b>Threeline</b></span><span class="line">Three things today</span></a></li>
+  <li><a href="apps/leafday/" style="--t:#8CC7A6;--i:#22301F"><img class="shot" src="tiles/leafday_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/leafday.png" alt=""><b>Leafday</b></span><span class="line">Which plants need water today</span></a></li>
+  <li><a href="apps/feelboard/" style="--t:#3E4A6E;--i:#FFFFFF"><img class="shot" src="tiles/feelboard_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/feelboard.png" alt=""><b>Feelboard</b></span><span class="line">A year of moods in one picture</span></a></li>
+  <li><a href="apps/weeklybump/" style="--t:#EBCED3;--i:#3A2B30"><img class="shot" src="tiles/weeklybump_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/weeklybump.png" alt=""><b>Petalweek</b></span><span class="line">Your pregnancy week, as a widget</span></a></li>
+  <li><a href="apps/rowmark/" style="--t:#34506B;--i:#FFFFFF"><img class="shot" src="tiles/rowmark_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/rowmark.png" alt=""><b>Rowmark</b></span><span class="line">Count rows on the Lock Screen</span></a></li>
+  <li><a href="apps/nightwick/" style="--t:#D9B98C;--i:#2B2427"><img class="shot" src="tiles/nightwick_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/nightwick.png" alt=""><b>Nightwick</b></span><span class="line">Tonight&#x27;s candle, from your shelf</span></a></li>
+  <li><a href="apps/driftfall/" style="--t:#3A3335;--i:#FFFFFF"><img class="shot" src="tiles/driftfall_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/driftfall.png" alt=""><b>Driftfall</b></span><span class="line">Snow and petals on your photos</span></a></li>
+  <li><a href="apps/classicallog/" style="--t:#23565C;--i:#FFFFFF"><img class="shot" src="tiles/classicallog_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/classicallog.png" alt=""><b>ClassicalLog</b></span><span class="line">A journal for classical concerts</span></a></li>
+  <li><a href="apps/slowdial/" style="--t:#C98B86;--i:#3B3436"><img class="shot" src="tiles/slowdial_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/slowdial.png" alt=""><b>Slowdial</b></span><span class="line">A timer you can watch shrink</span></a></li>
+  <li><a href="apps/farwalk/" style="--t:#B5604F;--i:#FFFFFF"><img class="shot" src="tiles/farwalk_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/farwalk.png" alt=""><b>Farwalk</b></span><span class="line">Walk the real distance to someone</span></a></li>
+  <li><a href="apps/ukiyobook/" style="--t:#45597A;--i:#FFFFFF"><img class="shot" src="tiles/ukiyobook_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/ukiyobook.png" alt=""><b>Ukiyobook</b></span><span class="line">Ukiyo-e on your wallpaper</span></a></li>
+  <li><a href="apps/backlabel/" style="--t:#D9DED6;--i:#2E332E"><img class="shot" src="tiles/backlabel_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/backlabel.png" alt=""><b>Backlabel</b></span><span class="line">Read Japanese &amp; Korean labels</span></a></li>
+  <li><a href="apps/petalbook/" style="--t:#F2EFE8;--i:#36332E"><img class="shot" src="tiles/petalbook_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/petalbook.png" alt=""><b>Petalbook</b></span><span class="line">Fold a flower into the book</span></a></li>
+  <li><a href="apps/awayglass/" style="--t:#46403B;--i:#F2EAE0"><img class="shot" src="tiles/awayglass_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/awayglass.png" alt=""><b>Awayglass</b></span><span class="line">Fold it shut. The sand falls.</span></a></li>
+  <li><a href="apps/star/" style="--t:#212530;--i:#F3EEE4"><img class="shot" src="tiles/star_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/star.png" alt=""><b>Star</b></span><span class="line">The real sky tonight, from your room</span></a></li>
+  <li><a href="apps/aurora/" style="--t:#0B1A18;--i:#CBEFEB"><img class="shot" src="tiles/aurora_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/aurora.png" alt=""><b>Northwatch</b></span><span class="line">Where the aurora is tonight</span></a></li>
+  <li><a href="apps/bogday/" style="--t:#EEF1E8;--i:#2A3A30"><img class="shot" src="tiles/bogday_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/bogday.png" alt=""><b>Bogday</b></span><span class="line">Grow carnivorous plants</span></a></li>
+  <li><a href="apps/shinkai/" style="--t:#0B222F;--i:#D9CFC4"><img class="shot" src="tiles/shinkai_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/shinkai.png" alt=""><b>Stilldeep</b></span><span class="line">Keep animals of the deep sea</span></a></li>
+  <li><a href="apps/noodlepass/" style="--t:#C2573F;--i:#FFFFFF"><img class="shot" src="tiles/noodlepass_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/noodlepass.png" alt=""><b>Noodlepass</b></span><span class="line">A passport for instant noodles</span></a></li>
+  <li><a href="apps/whichbloom/" style="--t:#D4E3EE;--i:#2B2F2A"><img class="shot" src="tiles/whichbloom_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/whichbloom.png" alt=""><b>Whichbloom</b></span><span class="line">Pollen, plant by plant</span></a></li>
+  <li><a href="apps/dinosaur/" style="--t:#C98B6B;--i:#2B2522"><img class="shot" src="tiles/dinosaur_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/dinosaur.png" alt=""><b>Bonewalk</b></span><span class="line">Walk, and fossils turn up</span></a></li>
+  <li><a href="apps/giftline/" style="--t:#F2D64B;--i:#151515"><img class="shot" src="tiles/giftline_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/giftline.png" alt=""><b>Giftline</b></span><span class="line">One wishlist for every shop</span></a></li>
+  <li><a href="apps/saypost/" style="--t:#EEEAE3;--i:#1B1A18"><img class="shot" src="tiles/saypost_en.jpg" alt="" loading="lazy"><span class="head"><img class="icon" src="icons/saypost.png" alt=""><b>Saypost</b></span><span class="line">Voice postcards for every season</span></a></li>
 </ul>
 <footer><span>Contact: minariapps@gmail.com</span><span>© 2026 minari</span></footer>
 </div>

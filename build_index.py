@@ -3,6 +3,9 @@
 
 載せるのは App Store で公開中のアプリだけ（2026-11-23 に iTunes の lookup で US・JP とも確認した17本）。
 並びは累計DLの多い順（監査_推移.md §0）。新しいアプリが公開されたら APPS に1行足して流し直す。
+2026-12-16：アプリの画面を主役にしたタイルに変更（先頭6本＝大きいタイル・残り＝4列）。
+画面の絵は tiles/<フォルダ>_<en|ja>.jpg（大きいタイルは後ろの画面 _back.jpg も）。無いアプリは画面なしで出る。
+タイルの地と文字の色は TILE（アプリの Theme の色から取る）。
 使い方：python3 build_index.py
 """
 import html
@@ -47,6 +50,22 @@ APPS = [
     ("saypost", "Saypost", "Voice postcards for every season", "声で書く、季節のはがき"),
 ]
 
+BIG = 6   # 先頭の何本を大きいタイルにするか
+
+# タイルの地・文字の色（アプリの配色から）
+TILE = {
+    "savebar": ("#C0582F", "#FFFFFF"), "datto": ("#B0735C", "#FFFFFF"), "kotoba": ("#332B24", "#FFFFFF"),
+    "mantel": ("#2E6E70", "#FFFFFF"), "bookspine": ("#D8D1C6", "#23201A"), "museday": ("#B79E83", "#1F1F1F"),
+    "todayboard": ("#3B55B5", "#FFFFFF"), "threeline": ("#3F7A4A", "#FFFFFF"), "leafday": ("#8CC7A6", "#22301F"),
+    "feelboard": ("#3E4A6E", "#FFFFFF"), "weeklybump": ("#EBCED3", "#3A2B30"), "rowmark": ("#34506B", "#FFFFFF"),
+    "nightwick": ("#D9B98C", "#2B2427"), "driftfall": ("#3A3335", "#FFFFFF"), "classicallog": ("#23565C", "#FFFFFF"),
+    "slowdial": ("#C98B86", "#3B3436"), "farwalk": ("#B5604F", "#FFFFFF"), "ukiyobook": ("#45597A", "#FFFFFF"),
+    "backlabel": ("#D9DED6", "#2E332E"), "petalbook": ("#F2EFE8", "#36332E"), "awayglass": ("#46403B", "#F2EAE0"),
+    "star": ("#212530", "#F3EEE4"), "aurora": ("#0B1A18", "#CBEFEB"), "bogday": ("#EEF1E8", "#2A3A30"),
+    "shinkai": ("#0B222F", "#D9CFC4"), "noodlepass": ("#C2573F", "#FFFFFF"), "whichbloom": ("#D4E3EE", "#2B2F2A"),
+    "dinosaur": ("#C98B6B", "#2B2522"), "giftline": ("#F2D64B", "#151515"), "saypost": ("#EEEAE3", "#1B1A18"),
+}
+
 T = {
     "en": dict(lang="en", up="", other=("ja/", "日本語"),
                title="minari — small apps for iPhone",
@@ -63,39 +82,77 @@ T = {
 }
 
 CSS = """
-  :root { --bg:#F4F0EB; --surface:#FFFDFB; --ink:#2B2A28; --dim:#7D7A75; --track:#E4DED6; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#1F1E1D; --surface:#2B2A28; --ink:#EDE9E4; --dim:#A6A29C; --track:#34322F; } }
+  :root { --bg:#FFFDFB; --ink:#2B2A28; --dim:#706C66; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1F1E1D; --ink:#EDE9E4; --dim:#A6A29C; } }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--ink);
          font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", sans-serif;
-         -webkit-font-smoothing:antialiased; line-height:1.6; }
+         -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%; line-height:1.6; }
   a { color:inherit; }
-  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  .wrap { max-width:1168px; margin:0 auto; padding:0 24px; }
   header { display:flex; justify-content:space-between; align-items:center; padding-top:32px; }
   .nb { display:inline-block; }
   .mark { font-weight:600; font-size:17px; text-decoration:none; }
   .lang { font-size:14px; color:var(--dim); text-decoration:none; }
-  .hero { padding:96px 0 64px; }
-  h1 { font-size:52px; line-height:1.15; font-weight:700; letter-spacing:-0.03em; margin:0 0 16px; }
+  .hero { padding:88px 0 56px; }
+  h1 { font-size:52px; line-height:1.15; font-weight:700; letter-spacing:-0.03em; margin:0 0 12px; }
   .sub { font-size:18px; color:var(--dim); margin:0; }
-  .apps { list-style:none; margin:0; padding:0 0 96px; display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
-  .apps a { display:flex; gap:16px; align-items:center; background:var(--surface); border-radius:24px;
-            padding:20px 24px 20px 20px; text-decoration:none; height:100%; transition:transform .2s ease; }
-  .apps a:hover { transform:translateY(-2px); }
-  .apps img { width:64px; height:64px; border-radius:15px; flex:none; box-shadow:0 0 0 0.5px rgba(0,0,0,.08); }
-  .apps b { display:block; font-weight:600; font-size:17px; }
-  .apps span span { display:block; color:var(--dim); font-size:15px; line-height:1.4; }
-  footer { border-top:1px solid var(--track); padding:32px 0 48px; color:var(--dim); font-size:14px;
+  .apps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; }
+  .apps + .apps { margin-top:16px; }
+  .apps.big { grid-template-columns:repeat(2, 1fr); }
+  .apps li { container-type:inline-size; }
+  .apps a { position:relative; display:block; overflow:hidden; border-radius:24px; aspect-ratio:268/376;
+            padding:24px; background:var(--t); color:var(--i); text-decoration:none; }
+  .big a { border-radius:28px; aspect-ratio:552/448; padding:32px; }
+  .head { display:flex; align-items:center; gap:12px; }
+  .icon { width:40px; height:40px; border-radius:9px; flex:none; box-shadow:0 0 0 1px rgba(255,255,255,.22); }
+  .apps b { font-weight:600; font-size:18px; line-height:1.3; }
+  .line { display:block; text-wrap:balance; margin-top:12px; font-size:14px; font-weight:500; line-height:1.5; }
+  .big .head { display:block; }
+  .big .icon { display:block; width:56px; height:56px; border-radius:13px; margin-bottom:16px; }
+  .big b { font-size:24px; }
+  .big .line { margin-top:8px; font-size:16px; max-width:calc(50cqw - 44px); }
+  .shot { position:absolute; left:17.2cqw; top:50.7cqw; width:65.6cqw; border-radius:8.9cqw;
+          box-shadow:0 0 0 1px rgba(0,0,0,.14); transition:transform .25s ease; }
+  .big .shot { left:50cqw; top:8.7cqw; width:44.2cqw; border-radius:6cqw; }
+  .big .back { left:27.2cqw; top:35.5cqw; width:38.4cqw; border-radius:5.2cqw; transform:rotate(-5deg); transform-origin:0 0; }
+  .apps a:hover .shot:not(.back) { transform:translateY(-8px); }
+  .apps a:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+  footer { padding:80px 0 48px; color:var(--dim); font-size:14px;
            display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:space-between; }
-  @media (max-width: 900px) { .apps { grid-template-columns:repeat(2, 1fr); } }
-  @media (max-width: 600px) {
-    .wrap { padding:0 16px; }
-    .hero { padding:64px 0 48px; }
-    h1 { font-size:36px; }
-    .apps { grid-template-columns:1fr; gap:12px; padding-bottom:64px; }
+  @media (max-width: 1000px) { .apps { grid-template-columns:repeat(3, 1fr); } }
+  @media (min-width: 761px) and (max-width: 1180px) {
+    .big a { padding:24px; }
+    .big .icon { width:44px; height:44px; border-radius:10px; margin-bottom:12px; }
+    .big b { font-size:20px; }
+    .big .line { margin-top:6px; font-size:14px; max-width:calc(50cqw - 32px); }
+    .big .back { top:45cqw; }
   }
-  :lang(ja) h1 { letter-spacing:0.01em; line-height:1.35; font-size:46px; }
-  @media (max-width: 600px) { :lang(ja) h1 { font-size:32px; } }
+  @media (max-width: 760px) {
+    .wrap { padding:0 16px; }
+    .hero { padding:56px 0 40px; }
+    h1 { font-size:36px; }
+    .sub { font-size:16px; }
+    .apps { grid-template-columns:repeat(2, 1fr); gap:12px; }
+    .apps + .apps { margin-top:12px; }
+    .apps.big { grid-template-columns:1fr; }
+    .apps a { aspect-ratio:173/272; border-radius:20px; padding:14px; }
+    .big a { aspect-ratio:358/344; border-radius:24px; padding:20px; }
+    .head { gap:8px; }
+    .icon { width:28px; height:28px; border-radius:6px; }
+    .apps b { font-size:14px; }
+    .line { margin-top:8px; font-size:12px; }
+    .big .icon { width:44px; height:44px; border-radius:10px; }
+    .big b { font-size:20px; }
+    .big .line { margin-top:6px; font-size:14px; max-width:calc(48cqw - 28px); }
+    .shot { left:16cqw; top:60cqw; width:68cqw; border-radius:9.2cqw; }
+    .big .shot { left:48.6cqw; top:8.9cqw; width:45.8cqw; border-radius:6.2cqw; }
+    .big .back { left:25.7cqw; top:48cqw; width:39.1cqw; border-radius:5.3cqw; }
+    footer { padding-top:48px; font-size:12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .shot { transition:none; } }
+  :lang(ja) h1 { letter-spacing:0.01em; line-height:1.35; font-size:48px; }
+  @media (max-width: 760px) { :lang(ja) h1 { font-size:30px; } }
   :lang(ja) body { word-break:auto-phrase; }
 """
 
@@ -107,8 +164,15 @@ def page(t):
         has_ja = os.path.exists(os.path.join(HERE, "apps", folder, "ja", "index.html"))
         href = f"{t['up']}apps/{folder}/" + ("ja/" if t["lang"] == "ja" and has_ja else "")
         line = en if t["lang"] == "en" else ja
-        rows.append(f'  <li><a href="{href}"><img src="{t["up"]}icons/{folder}.png" alt="" loading="lazy">'
-                    f'<span><b>{name}</b><span>{e(line)}</span></span></a></li>')
+        bg, ink = TILE.get(folder, ("#E9E4DC", "#2B2A28"))
+        big = len(rows) < BIG
+        def shot(tail, cls):
+            f = f"tiles/{folder}_{t['lang']}{tail}.jpg"
+            lazy = "" if len(rows) < 2 else ' loading="lazy"'
+            return f'<img class="shot{cls}" src="{t["up"]}{f}" alt=""{lazy}>' if os.path.exists(os.path.join(HERE, f)) else ""
+        rows.append(f'  <li><a href="{href}" style="--t:{bg};--i:{ink}">{shot("_back", " back") if big else ""}{shot("", "")}'
+                    f'<span class="head"><img class="icon" src="{t["up"]}icons/{folder}.png" alt=""><b>{name}</b></span>'
+                    f'<span class="line">{e(line)}</span></a></li>')
     url = BASE + ("" if t["lang"] == "en" else "ja/")
     items = [{"@type": "ListItem", "position": i + 1, "name": name, "description": en if t["lang"] == "en" else ja,
               "url": f"{BASE}apps/{folder}/" + ("ja/" if t["lang"] == "ja" and os.path.exists(os.path.join(HERE, "apps", folder, "ja", "index.html")) else "")}
@@ -145,8 +209,11 @@ def page(t):
   <h1>{t['h1']}</h1>
   <p class="sub">{e(t['sub'])}</p>
 </section>
+<ul class="apps big">
+{chr(10).join(rows[:BIG])}
+</ul>
 <ul class="apps">
-{chr(10).join(rows)}
+{chr(10).join(rows[BIG:])}
 </ul>
 <footer><span>{t['contact']}minariapps@gmail.com</span><span>© 2026 minari</span></footer>
 </div>
