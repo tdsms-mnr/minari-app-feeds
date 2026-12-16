@@ -2,7 +2,7 @@
 """Saypost の公式ページ（英・日）。型は apps/_lp.py（購読のアプリ＝APP["sub"]）。
 文言の出どころ＝ASC の店頭説明文・プロモーション文・サブタイトル（1.0・2026-12-15 取得）。無料とProの範囲＝1.1 の説明文（2026-12-16）と saypost.pages.dev/support。
 値段＝ASC（2026-12-15：Saypost Pro 月$2.99・年$23.99／月¥500・年¥4,000）。
-画面＝~/Saypost/screenshots/v3（英・日）。はがきの受け取りページ・サポート・プライバシーは自前の saypost.pages.dev のまま。
+画面＝~/Saypost/screenshots/v3（英・日）、home と back は v4（1.1 の新しいホーム・2026-12-16）。はがきの受け取りページ・サポート・プライバシーは自前の saypost.pages.dev のまま。
 使い方：python3 apps/saypost/build_pages.py
 """
 import os, sys
