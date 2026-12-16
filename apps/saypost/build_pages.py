@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Saypost の公式ページ（英・日）。型は apps/_lp.py（購読のアプリ＝APP["sub"]）。
-文言の出どころ＝ASC の店頭説明文・プロモーション文・サブタイトル（1.0・2026-12-15 取得）と saypost.pages.dev/support。
+文言の出どころ＝ASC の店頭説明文・プロモーション文・サブタイトル（1.0・2026-12-15 取得）。無料とProの範囲＝1.1 の説明文（2026-12-16）と saypost.pages.dev/support。
 値段＝ASC（2026-12-15：Saypost Pro 月$2.99・年$23.99／月¥500・年¥4,000）。
 画面＝~/Saypost/screenshots/v3（英・日）。はがきの受け取りページ・サポート・プライバシーは自前の saypost.pages.dev のまま。
 使い方：python3 apps/saypost/build_pages.py
@@ -28,7 +28,7 @@ T = {
         desc="A postcard they can hear. Pick a photo, say a few words, and send it as a link. They open it in a browser, no app needed. Seal it until New Year's morning or a birthday.",
         h1='<span class="lead">A postcard</span> <span class="nb">they can hear.</span>',
         sub="Pick a photo, say a few words, and send it as a link. Seal it until New Year's morning or a birthday.",
-        facts=["Your first postcard is free", "No ads", "They don't need the app"],
+        facts=["Free to use", "No ads", "They don't need the app"],
         hero_shot="home", hero_alt="A New Year postcard in Saypost, with the voice recorder below",
         statement='<span class="lead">The photo is the front.</span> Your voice is the back.',
         splits=[
@@ -41,11 +41,12 @@ T = {
             ("post", '<span class="lead">Every card,</span> <span class="nb">in your Post.</span>',
              "Every card you send and receive stays in your Post. See at a glance which cards were opened and which got a reply. Four looks for every card: Vertical, Quiet, Photo and Postcard."),
         ],
-        free_note="No ads. Your first postcard is free.",
-        free_items=["One postcard with your photo and your voice", "Your words written on the back, editable",
+        free_note="No ads. As many thank-you and seasonal cards as you like.",
+        free_items=["Thank-you, Thanksgiving, Halloween, spring, summer, autumn and winter cards, as many as you like",
+                    "Your first three Pro cards: New Year, Holidays, birthdays, Valentine's, Easter, Mother's Day, Father's Day, graduation and Lunar New Year", "Your words written on the back, editable",
                     "Send it as a link: no app or account for them", "Replies by voice or text, in your Post"],
         pro_note="Monthly or yearly.",
-        pro_items=["As many postcards as you like", "Sealing a card until the day it opens", "Every season's stamps, all year",
+        pro_items=["As many Pro cards as you like", "Sealing a card until the day it opens",
                    "Your choice of fonts for the greeting, your words and the names", "Reminders before birthdays and seasons"],
         faq=[
             ("Does the person I send it to need the app?", "No. They open the link in a browser. No app and no account."),
@@ -65,7 +66,7 @@ T = {
         desc="声が聞こえる、はがき。写真を1枚選んで、ひとこと話すだけ。リンクで送れて、受け取る人はブラウザで開くだけ。元日の朝や誕生日まで封をしておけます。",
         h1='<span class="lead">声が聞こえる、</span><span class="nb">はがき。</span>',
         sub="写真を1枚選んで、ひとこと話すだけ。リンクで送れて、元日の朝や誕生日まで封をしておけます。",
-        facts=["最初の1通は無料", "広告なし", "受け取る人はアプリ不要"],
+        facts=["無料で使える", "広告なし", "受け取る人はアプリ不要"],
         hero_shot="home", hero_alt="Saypostで作った縦書きの年賀状と、その下の録音機",
         statement='<span class="lead">表は写真。</span>裏は、あなたの声。',
         splits=[
@@ -78,11 +79,12 @@ T = {
             ("post", '<span class="lead">送ったはがきも、</span><span class="nb">届いたはがきも。</span>',
              "送ったはがきも届いたはがきも、ポストに残っていきます。開かれたか、返事が来たかもひと目で分かります。見た目は縦書き・余白・フォト・絵はがきの4種。縦書きは日付が和暦で入ります。"),
         ],
-        free_note="広告なし・最初の1通は無料。",
-        free_items=["写真と声のはがきを1通", "話した言葉は自動で文字に（あとから直せる）",
+        free_note="広告なし・お礼や季節のはがきは何通でも。",
+        free_items=["お礼・春・暑中見舞い・秋・寒中見舞い・ハロウィン・感謝祭のはがきを何通でも",
+                    "年賀・クリスマス・誕生日・バレンタイン・母の日・父の日・卒業・イースター・旧正月のProカードを、合わせて3枚まで", "話した言葉は自動で文字に（あとから直せる）",
                     "リンクで送る：受け取る人はアプリも登録も不要", "返事は声でも文字でも、ポストに届く"],
         pro_note="月額または年額。",
-        pro_items=["はがきを何通でも", "封をして、その日に開く", "すべての季節の切手を一年中",
+        pro_items=["Proカードを何枚でも", "封をして、その日に開く",
                    "挨拶・本文・名前の書体を選べる（明朝・筆・丸ゴシックなど）", "誕生日と季節の前にお知らせ"],
         faq=[
             ("受け取る人もアプリが要りますか", "要りません。リンクをブラウザで開くだけで、アプリも登録もいりません。"),
