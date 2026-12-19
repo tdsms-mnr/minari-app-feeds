@@ -73,7 +73,7 @@ def build(k, cur):
 
 <section class="duo" data-r>
  <h2>iPhone Duoのために作りました。</h2>
- <p class="lead">スマホがそのまま本になります。ほかのiPhoneでは、閉じる代わりにPressをタップします。</p>
+ <p class="lead">スマホがそのまま本になります。ほかのiPhoneでは、閉じる代わりに「押す」をタップします。</p>
 </section>
 
 <section class="days">
@@ -101,7 +101,7 @@ def build(k, cur):
 <section class="sec price-sec" style="padding-top:0">
  <div class="w">
   <h2 class="h3">料金のこと</h2>
-  {k.price(['花は3輪まで（Exampleの標本は数えません）', '名前・くれた人・場所のラベル', '標本を画像で保存', '広告なし・アカウント不要'],
+  {k.price(['花は3輪まで（見本の標本は数えません）', '名前・くれた人・場所のラベル', '標本を画像で保存', '広告なし・アカウント不要'],
            'Petalbook Pro', '¥1,000', ['花の数の上限なし'], '買い切り・サブスクなし。')}
  </div>
 </section>
