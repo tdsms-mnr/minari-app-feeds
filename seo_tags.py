@@ -6,7 +6,7 @@ LP・ガイド・使い方ページは作り方が何通りもある（apps/_lp.
   python3 seo_tags.py            # 入れ直す
   python3 seo_tags.py --check    # 書かずに、抜けだけ出す
 
-- OGP：title・description・canonical はページの値をそのまま使う。画像＝og/<slug>_ja.png（日本語のページ）／og/<slug>.png（それ以外）。
+- OGP：title・description・canonical はページの値をそのまま使う。画像＝og/<slug>_<言語>.png（zh-Hans→zh・pt-BR→pt）があればそれ、無ければ og/<slug>.png（＝英語）。2026-12-19 言語別に。
   画像がまだ無いアプリは og:image を入れない（リンク切れを作らない）
 - 構造化データ：SoftwareApplication に 画像・提供元（minari）・App Store のページ（sameAs）を足し、パンくずを入れる
 """
@@ -57,7 +57,8 @@ def process(rel):
 
     # 1. OGP
     e = lambda s: html.escape(s, quote=True)
-    img = next((p for p in ([f"og/{slug}_ja.png"] if lang == "ja" else []) + [f"og/{slug}.png"]
+    suf = {"zh-hans": "zh", "pt-br": "pt"}.get(lang.lower(), lang.lower())
+    img = next((p for p in ([f"og/{slug}_{suf}.png"] if suf != "en" else []) + [f"og/{slug}.png"]
                 if os.path.exists(os.path.join(HERE, p))), None)
     tags = [("property", "og:type", "website"), ("property", "og:site_name", "minari"), ("property", "og:title", title),
             ("property", "og:description", desc), ("property", "og:url", can), ("property", "og:locale", OG_LOCALE.get(lang, "en_US"))]
