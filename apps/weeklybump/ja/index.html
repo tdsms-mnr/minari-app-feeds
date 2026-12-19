@@ -7,18 +7,6 @@
 <title>Petalweek — 妊娠週数をホーム画面に。ひと月1枚の花びらで（サブスクなし）</title>
 <meta name="description" content="Petalweek は、妊娠週数と予定日まであと何日かをホーム画面のウィジェットに置く iPhone アプリです。ひと月に1枚ずつ花びらが色づき、10枚で40週。ふたご・みつごにも対応。サブスクなし・広告なし・アカウント不要。">
 <link rel="canonical" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/weeklybump/ja/">
-<!-- seo -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="minari">
-<meta property="og:title" content="Petalweek — 妊娠週数をホーム画面に。ひと月1枚の花びらで（サブスクなし）">
-<meta property="og:description" content="Petalweek は、妊娠週数と予定日まであと何日かをホーム画面のウィジェットに置く iPhone アプリです。ひと月に1枚ずつ花びらが色づき、10枚で40週。ふたご・みつごにも対応。サブスクなし・広告なし・アカウント不要。">
-<meta property="og:url" content="https://tdsms-mnr.github.io/minari-app-feeds/apps/weeklybump/ja/">
-<meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="https://tdsms-mnr.github.io/minari-app-feeds/og/weeklybump_ja.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<!-- /seo -->
 <link rel="alternate" hreflang="ja" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/weeklybump/ja/">
 <link rel="alternate" hreflang="en" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/weeklybump/">
 <link rel="alternate" hreflang="th" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/weeklybump/th/">
@@ -26,27 +14,144 @@
 <link rel="alternate" hreflang="pt-BR" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/weeklybump/pt/">
 <link rel="alternate" hreflang="es" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/weeklybump/es/">
 <link rel="alternate" hreflang="x-default" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/weeklybump/">
+<meta name="theme-color" content="#FBF3F4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#2b2b2b; --dim:#6b6b6b; --line:#e6e4e1; --bg:#faf9f7; --accent:#A85E4E; }
-  @media (prefers-color-scheme: dark) {
-    :root { --ink:#ece9e6; --dim:#a09a94; --line:#332f2c; --bg:#171614; --accent:#E9A898; }
-  }
-  body { font-family: -apple-system, "Helvetica Neue", sans-serif; max-width: 42rem;
-         margin: 0 auto; padding: 3.5rem 1.5rem 5rem; line-height: 1.7;
-         color: var(--ink); background: var(--bg); }
-  h1 { font-size: 1.9rem; margin: 0 0 .2rem; letter-spacing: -.01em; }
-  .tagline { color: var(--accent); font-weight: 600; margin: 0 0 2rem; }
-  h2 { font-size: 1.05rem; margin: 2.5rem 0 .6rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-  ul { padding-left: 1.2rem; }
-  li { margin: .3rem 0; }
-  .lede { font-size: 1.05rem; }
-  .dim { color: var(--dim); font-size: .9rem; }
-  a { color: var(--accent); }
-  .cta { display: inline-block; margin: 1.2rem 0; padding: .7rem 1.4rem; background: var(--accent); color: #fff;
-         border-radius: 999px; text-decoration: none; font-weight: 600; }
-  .langs { font-size: .85rem; color: var(--dim); margin-bottom: 2rem; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;
+ font-weight:500;line-height:1.75;-webkit-font-smoothing:antialiased;word-break:auto-phrase;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.sf{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;letter-spacing:-.01em}
+.w{max-width:1248px;margin:0 auto;padding:0 24px;position:relative}
+h1,h2,.h1,.h2,.h3{font-weight:700;margin:0;letter-spacing:.04em;line-height:1.4}
+h1,.h1{font-size:clamp(34px,4.6vw,66px)}
+h2,.h2{font-size:clamp(28px,3.6vw,52px)}
+.h3{font-size:clamp(24px,2.8vw,40px)}
+.lead{font-size:clamp(16px,1.4vw,20px);opacity:.82;margin:24px 0 0;max-width:34em}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:28px 48px;position:relative;z-index:3}
+.nav-app{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:18px}
+.nav-app img{width:36px;height:36px;border-radius:8px}
+.nav-lang{font-size:15px;text-decoration:none;opacity:.8}
+.badge{display:inline-block;margin-top:36px}
+.badge img{height:54px;width:auto}
+.ph{margin:0;aspect-ratio:600/1304;border-radius:12.5%/5.752%;overflow:hidden;
+ box-shadow:0 24px 60px -20px rgba(0,0,0,.28);background:#000}
+.ph img{width:100%;height:100%;object-fit:cover}
+.crop{background-repeat:no-repeat;border-radius:28px}
+.sec{position:relative;padding:clamp(80px,10vw,150px) 0}
+.row{display:grid;grid-template-columns:1fr minmax(240px,380px);gap:clamp(40px,6vw,120px);align-items:center}
+.row.rev{grid-template-columns:minmax(240px,380px) 1fr}
+.row.rev>.ph,.row.rev>.vis{order:-1}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.pcard{border-radius:28px;padding:36px 40px 40px;background:var(--p-free,#fff);color:var(--p-free-ink,var(--ink))}
+.pcard.pro{background:var(--p-pro,#333);color:var(--p-pro-ink,#fff)}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:20px}
+.phead .pp{font-size:26px}
+.pcard ul{list-style:none;padding:0;margin:20px 0 0;font-size:16px;line-height:1.9;opacity:.88}
+.pnote{font-size:13px;opacity:.65;margin:14px 0 0}
+.terms{font-size:13px;opacity:.7;margin:20px 0 0;line-height:1.8}
+.xa{list-style:none;margin:40px 0 0;padding:0}
+.xa a{text-decoration:none}
+.xa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:28px 12px}
+.xa-grid a{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;text-align:center}
+.xa-grid img{width:64px;height:64px;border-radius:14px;box-shadow:0 0 0 .5px rgba(0,0,0,.1)}
+.xa-chips{display:flex;flex-wrap:wrap;gap:12px}
+.xa-chips a{display:flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--chip,#fff);font-size:14px;font-weight:600}
+.xa-chips img{width:28px;height:28px;border-radius:7px}
+.xa-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 32px}
+.xa-list a{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule,rgba(0,0,0,.1));font-size:14px}
+.xa-list img{width:44px;height:44px;border-radius:10px}
+.xa-list b{display:block;font-size:16px}
+.xa-list span{opacity:.75}
+.xa-list b{opacity:1}
+.faq{max-width:860px;margin:0 auto}
+.faq .q{border-top:1px solid var(--rule,rgba(0,0,0,.12));padding:20px 0}
+.faq .q:last-of-type{border-bottom:1px solid var(--rule,rgba(0,0,0,.12))}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;position:relative;padding-right:32px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:-2px;font-size:22px;font-weight:400;opacity:.6}
+.faq details[open] summary::after{content:"−"}
+.faq .q p{margin:10px 0 0;opacity:.8;font-size:16px}
+.faq h2{margin-bottom:32px}
+.faq .guides{margin:24px 0 0;font-size:15px}
+.foot{text-align:center;font-size:13px;padding:40px 24px 24px;opacity:.8}
+.foot p{margin:0 0 8px}
+.foot a{text-decoration:none}
+.foot .langs-row{opacity:.8}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+/* 出てくる動き（JS が html に .js を付けたときだけ） */
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js [data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none;transition:none}}
+@media (max-width:820px){
+ .nav{padding:20px 20px}
+ .row,.row.rev{grid-template-columns:1fr;gap:48px}
+ .row>.ph,.row.rev>.ph{width:min(72vw,320px);justify-self:center}
+ .row.rev>.ph,.row.rev>.vis{order:0}
+ .price{grid-template-columns:1fr}
+ .pcard{padding:28px 24px 32px}
+ .xa-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:22px 8px}
+ .xa-grid img{width:56px;height:56px;border-radius:12px}
+ .xa-grid a{font-size:11px}
+ .badge img{height:48px}
+ p br{display:none}
+}
+
+:root{--bg:#FBF3F4;--ink:#3A2B30;--p-free:#fff;--p-pro:#8E4F62;--chip:#FBF3F4;--rule:rgba(58,43,48,.12)}
+.fl ellipse{fill:var(--c);stroke:#FBF3F4;stroke-width:1.4;transition:fill .7s ease}
+.js .fl:not(.in) ellipse.on{fill:#F0E4E7}
+.hero{padding:0 0 120px}
+.hero .row{grid-template-columns:1.25fr minmax(280px,480px);align-items:center;margin-top:40px}
+.hero h1{font-size:clamp(30px,3.9vw,56px)}
+.wk{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.wk b{font-size:clamp(64px,7vw,96px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.wk span{font-size:28px;opacity:.7}
+.cap{text-align:center;font-size:20px;font-weight:700;margin-top:16px}
+.hero .fl{width:100%;max-width:500px}
+.white{background:#fff}
+.left{display:block}
+.bar{background:#FBF3F4;border-radius:28px;padding:28px 32px;margin-top:48px;max-width:620px}
+.bar .t{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.bar .t b{font-size:24px}.bar .t span{font-size:16px;opacity:.7}
+.track{height:10px;border-radius:5px;background:#EAD9DD;margin-top:28px;overflow:hidden}
+.track i{display:block;height:100%;width:61%;background:#8E4F62;border-radius:5px;transform-origin:left;transition:transform 1.6s cubic-bezier(.3,.7,.2,1)}
+.js .bar:not(.in) .track i{transform:scaleX(0)}
+.ends{display:flex;justify-content:space-between;font-size:14px;opacity:.6;margin-top:8px}
+.crow{grid-template-columns:1fr 1.2fr}
+.colors{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:20px}
+.colors figure{margin:0;text-align:center}
+.colors .fl{width:100%;max-width:360px;margin:0 auto}
+.colors figcaption{font-size:20px;font-weight:700;margin-top:12px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.card{background:#FBF3F4;border-radius:28px;padding:36px 40px}
+.card small{font-size:15px;color:#8E4F62;font-weight:700}
+.card b{display:block;font-size:28px;margin-top:8px}
+.card p{margin:16px 0 0;font-size:18px;opacity:.8}
+.close{background:#F3DDE2;text-align:center;padding:120px 0 24px}
+.close .fl{width:240px;margin:0 auto}
+.close h2{margin-top:48px}
+.close .badge{margin:40px auto 0}
+.close .foot{margin-top:100px}
+@media (max-width:820px){
+ .hero .row{grid-template-columns:1fr}
+ .hero .fl{max-width:300px;margin:0 auto;display:block}
+ .wk{justify-content:center}
+ .crow{grid-template-columns:1fr}.colors{gap:16px}.colors figcaption{font-size:16px}
+ .twocol{grid-template-columns:1fr}
+ .card{padding:28px 24px}.card b{font-size:22px}
+ .bar{padding:22px 22px}.bar .t b{font-size:20px}.bar .t span{font-size:13px}
+}
 </style>
-<style> ol { padding-left: 1.3rem; } ol li { margin: .45rem 0; } </style>
+<script>
+if(!/still/.test(location.search))document.documentElement.classList.add('js');
+addEventListener('DOMContentLoaded',()=>{
+ const io=new IntersectionObserver(es=>{for(const x of es){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}},{rootMargin:'0px 0px -12% 0px'});
+ document.querySelectorAll('[data-r],[data-in]').forEach(el=>io.observe(el));
+});
+</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -141,59 +246,87 @@
  ]
 }
 </script>
+<body class="lp-weeklybump">
 
-<h1>Petalweek</h1>
-<p class="tagline">妊娠週数を、ひと月1枚の花びらで。</p>
-<p class="langs"><strong>日本語</strong> · <a href="../">English</a> · <a href="../th/">ไทย</a> · <a href="../ko/">한국어</a> · <a href="../pt/">Português</a> · <a href="../es/">Español</a></p>
-<p class="lede">予定日を一度入れれば、いま何週何日か、予定日まであと何日かが毎日0時に更新されます。ひと月ごとに花びらが1枚ずつ色づき、10枚そろうと40週です。</p>
-<a class="cta" href="https://apps.apple.com/app/id6815057854?pt=129250766&ct=lp-weeklybump-ja&mt=8">App Store で見る</a>
-<h2>使い方</h2>
-<ol><li>Petalweek を開き、予定日（または最終月経の開始日）を入れます。ふたご・みつごのときは人数を選び、呼び名を人数ぶん入れられます。</li><li>ホーム画面の何もないところを長押しし、「編集」→「ウィジェットを追加」から Petalweek を選んで置きます。Small は無料です。</li><li>ウィジェットは毎日0時に更新されます。花びらは、今月の1枚が週ごとに少しずつ色づいていきます。</li></ol>
-<h2>もっと楽しむ</h2>
-<p><strong>花の色を選ぶ</strong><br>設定の「外観」で、ローズとピオニーから選べます。ウィジェットも同じ色になります。</p>
-<p><strong>おなかの写真アルバム（Pro）</strong><br>1週に1枚、40週を1か所に。スライドショーで見返せます。</p>
-<p><strong>大切な日までのカウントダウン（Pro）</strong><br>産休やベビーシャワーなど、大切な日まであと何日かをウィジェットに出せます。</p>
-<p><strong>記録を閉じる</strong><br>設定の「記録を閉じる」で、予定日・写真・大切な日を消し、ウィジェットを空に戻せます。</p>
-<h2>料金</h2>
-<ul><li>無料：アプリの中の週数・あと何日・花びら、Small ウィジェット、花の色。期限はありません。</li><li>Pro（買い切り・サブスクではありません）：Medium・Large・ロック画面のウィジェット、おなかの写真アルバム、大切な日のカウントダウン、週替わりのお知らせ。</li><li>広告なし・アカウント不要。</li></ul>
-<h2>よくある質問</h2>
-<p><strong>サブスクですか？</strong><br>いいえ。ダウンロードは無料で、Pro は1回だけの買い切りです。自動で更新されることはありません。</p>
-<p><strong>ふたご・みつごに使えますか？</strong><br>使えます。人数を選ぶと、呼び名を人数ぶん入れられます。週数と予定日は1つです。</p>
-<p><strong>医療上の助言をしますか？</strong><br>しません。予定日から週数とあと何日かを出すだけです。</p>
-<p><strong>問い合わせ先は？</strong><br>Petalweek の設定 →「問い合わせ・不具合の報告」からメールを送れます。アプリの版・iOS の版・機種が入った状態で開きます（予定日・呼び名・写真は入りません）。</p>
-<h2>対応</h2>
-<ul><li>iPhone（iOS 17 以降）</li><li>日本語・英語・タイ語・韓国語・ポルトガル語（ブラジル）・スペイン語</li></ul>
-<h2>プライバシー</h2>
-<p>予定日・呼び名・写真は端末の中にあります。送るのは匿名の利用状況だけで、設定から止められます。 <a href="../../../privacy/weeklybump/ja/">プライバシーポリシー</a></p>
+<header class="hero">
+ <nav class="nav "><a class="nav-app" href="./"><img src="../../../icons/weeklybump.png" alt="" width="36" height="36"><span class="sf">Petalweek</span></a><a class="nav-lang sf" href="../" hreflang="en">English</a></nav>
+ <div class="w row">
+  <div data-r>
+   <h1>妊娠週数を、<br>ひと月1枚の花びらで。</h1>
+   <p class="lead">予定日を一度入れれば、いま何週何日か、予定日まであと何日かが<br>毎日0時に更新されます。</p>
+   <a class="badge " href="https://apps.apple.com/app/id6815057854?pt=129250766&ct=lp-weeklybump-ja&mt=8"><img src="../img/badge_ja.svg" alt="App Storeからダウンロード" width="163" height="54"></a>
+  </div>
+  <div class="vis">
+   <div class="wk"><b class="sf">24</b><span>週3日</span></div>
+   <svg class="fl " viewBox="-100 -100 200 200" role="img" aria-label="10枚のうち6枚目の花びら" data-in><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(0)" class="on" style="--c:#E5A3B1;transition-delay:0.15s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(36)" class="on" style="--c:#E5A3B1;transition-delay:0.27s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(72)" class="on" style="--c:#E5A3B1;transition-delay:0.39s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(108)" class="on" style="--c:#E5A3B1;transition-delay:0.51s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(144)" class="on" style="--c:#E5A3B1;transition-delay:0.63s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(180)" class="on" style="--c:#E5A3B1;fill-opacity:0.45;transition-delay:0.75s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(216)" style="--c:#F0E4E7"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(252)" style="--c:#F0E4E7"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(288)" style="--c:#F0E4E7"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(324)" style="--c:#F0E4E7"/><circle r="8" fill="#8E4F62" fill-opacity=".85"/></svg>
+   <p class="cap">10枚のうち6枚目の花びら</p>
+  </div>
+ </div>
+</header>
 
-<!-- xapps -->
-<style>
-  .xapps { margin-top:72px; margin-bottom:72px; }
-  .xapps h2 { text-align:center; margin:0 0 24px; }
-  .xapps ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px; }
-  .xapps li { margin:0; }
-  .xapps a { display:flex; gap:16px; align-items:center; background:var(--surface, transparent); border:1px solid var(--line, transparent);
-             border-radius:24px; padding:16px 20px 16px 16px; text-decoration:none; color:var(--ink); }
-  .xapps img { width:56px; height:56px; border-radius:13px; flex:none; box-shadow:0 0 0 0.5px rgba(0,0,0,.08); }
-  .xapps a > span { color:var(--dim); font-size:15px; line-height:1.4; }
-  .xapps b { display:block; font-weight:600; font-size:17px; color:var(--ink); }
-  .xapps .note { text-align:center; color:var(--dim); font-size:15px; margin:20px 0 0; }
-</style>
-<section class="wrap xapps">
-  <h2>ほかのアプリ</h2>
-  <ul>
-    <li><a href="../../savebar/ja/"><img src="../../../icons/savebar.png" alt="" loading="lazy"><span><b>Savebar</b>貯金の目標をホーム画面に</span></a></li>
-    <li><a href="../../datto/ja/"><img src="../../../icons/datto.png" alt="" loading="lazy"><span><b>Datto</b>あと何日をホーム画面に</span></a></li>
-    <li><a href="../../kotoba/ja/"><img src="../../../icons/kotoba.png" alt="" loading="lazy"><span><b>Kotoba</b>好きな言葉をホーム画面に</span></a></li>
-    <li><a href="../../mantel/ja/"><img src="../../../icons/mantel.png" alt="" loading="lazy"><span><b>Mantel</b>好きな写真をホーム画面に</span></a></li>
-    <li><a href="../../bookspine/ja/"><img src="../../../icons/bookspine.png" alt="" loading="lazy"><span><b>Bookspine</b>読んだ本をホーム画面に</span></a></li>
-    <li><a href="../../todayboard/ja/"><img src="../../../icons/todayboard.png" alt="" loading="lazy"><span><b>Todayboard</b>カレンダーを分けて表示</span></a></li>
-  </ul>
-  <p class="note">どれも広告なし・サブスクなし。Proは買い切りです。</p>
-  <p class="note all-apps"><a href="../../../ja/" style="display:inline;background:none;border:0;padding:0;border-radius:0;color:inherit;text-decoration:underline">すべてのアプリ</a></p>
+<section class="sec white">
+ <div class="w row">
+  <div data-r>
+   <h2>毎日0時に、<br>ひとりでに進む。</h2>
+   <p class="lead">ウィジェットは毎日0時に更新されます。花びらは、今月の1枚が週ごとに少しずつ色づいていきます。<br>ふたご・みつごのときは人数を選び、呼び名を人数ぶん入れられます。</p>
+   <div class="bar" data-in>
+    <div class="t"><b>あと109日</b><span>予定日 2027年4月4日</span></div>
+    <div class="track"><i></i></div>
+    <div class="ends"><span>0週</span><span>40週</span></div>
+   </div>
+  </div>
+  <figure class="ph "><img src="../img/lp2/main.jpg" alt="Petalweekの画面" loading="lazy" decoding="async"></figure>
+ </div>
 </section>
-<!-- /xapps -->
 
-<p class="dim" style="margin-top:3rem">
-  Made by minari
-</p>
+<section class="sec">
+ <div class="w row crow">
+  <div data-r>
+   <h2>花の色を選ぶ。</h2>
+   <p class="lead">設定の「外観」で、ローズとピオニーから選べます。<br>ウィジェットも同じ色になります。</p>
+  </div>
+  <div class="colors">
+   <figure><svg class="fl " viewBox="-100 -100 200 200" role="img" aria-label="ローズ" data-in><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(0)" class="on" style="--c:#E5A3B1;transition-delay:0.15s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(36)" class="on" style="--c:#E5A3B1;transition-delay:0.27s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(72)" class="on" style="--c:#E5A3B1;transition-delay:0.39s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(108)" class="on" style="--c:#E5A3B1;transition-delay:0.51s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(144)" class="on" style="--c:#E5A3B1;transition-delay:0.63s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(180)" class="on" style="--c:#E5A3B1;transition-delay:0.75s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(216)" style="--c:#F0E4E7"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(252)" style="--c:#F0E4E7"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(288)" style="--c:#F0E4E7"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(324)" style="--c:#F0E4E7"/><circle r="8" fill="#8E4F62" fill-opacity=".85"/></svg><figcaption>ローズ</figcaption></figure>
+   <figure><svg class="fl " viewBox="-100 -100 200 200" role="img" aria-label="ピオニー" data-in><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(0)" class="on" style="--c:#C77D93;transition-delay:0.15s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(36)" class="on" style="--c:#C77D93;transition-delay:0.27s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(72)" class="on" style="--c:#C77D93;transition-delay:0.39s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(108)" class="on" style="--c:#C77D93;transition-delay:0.51s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(144)" class="on" style="--c:#C77D93;transition-delay:0.63s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(180)" class="on" style="--c:#C77D93;transition-delay:0.75s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(216)" style="--c:#F0E4E7"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(252)" style="--c:#F0E4E7"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(288)" style="--c:#F0E4E7"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(324)" style="--c:#F0E4E7"/><circle r="8" fill="#8E4F62" fill-opacity=".85"/></svg><figcaption>ピオニー</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="sec white">
+ <div class="w">
+  <h2 data-r>40週を、1か所に。</h2>
+  <div class="twocol">
+   <div class="card" data-r><small class="sf">Pro</small><b>おなかの写真アルバム</b><p>1週に1枚、40週を1か所に。<br>スライドショーで見返せます。</p></div>
+   <div class="card" data-r><small class="sf">Pro</small><b>大切な日までのカウントダウン</b><p>産休やベビーシャワーなど、大切な日まで<br>あと何日かをウィジェットに出せます。</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <div class="w">
+  <h2 class="h3">料金</h2>
+  <div class="price "><div class="pcard free"><div class="phead"><b>無料</b><b class="pp">¥0</b></div><ul><li>アプリの中の週数・あと何日・花びら</li><li>Smallウィジェット</li><li>花の色（ローズ・ピオニー）</li><li>期限はありません</li><li>広告なし・アカウント不要</li></ul></div><div class="pcard pro"><div class="phead"><b>Petalweek Pro</b><b class="pp">¥1,500</b></div><ul><li>Medium・Large・ロック画面のウィジェット</li><li>おなかの写真アルバム</li><li>大切な日のカウントダウン</li><li>週替わりのお知らせ</li></ul><p class="pnote">買い切り。サブスクではありません。</p></div></div>
+ </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+ <div class="w"><div class="faq "><h2 class="h3">よくある質問</h2><details class="q"><summary>サブスクですか？</summary><p>いいえ。ダウンロードは無料で、Pro は1回だけの買い切りです。自動で更新されることはありません。</p></details><details class="q"><summary>ふたご・みつごに使えますか？</summary><p>使えます。人数を選ぶと、呼び名を人数ぶん入れられます。週数と予定日は1つです。</p></details><details class="q"><summary>医療上の助言をしますか？</summary><p>しません。予定日から週数とあと何日かを出すだけです。</p></details><details class="q"><summary>問い合わせ先は？</summary><p>Petalweek の設定 →「問い合わせ・不具合の報告」からメールを送れます。アプリの版・iOS の版・機種が入った状態で開きます（予定日・呼び名・写真は入りません）。</p></details></div></div>
+</section>
+
+<section class="sec white">
+ <div class="w">
+  <h2 class="h3" style="font-size:32px">ほかのアプリ</h2>
+  <ul class="xa xa-chips "><li><a href="../../savebar/ja/"><img src="../../../icons/savebar.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Savebar</span></a></li><li><a href="../../datto/ja/"><img src="../../../icons/datto.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Datto</span></a></li><li><a href="../../kotoba/ja/"><img src="../../../icons/kotoba.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Kotoba</span></a></li><li><a href="../../mantel/ja/"><img src="../../../icons/mantel.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Mantel</span></a></li><li><a href="../../bookspine/ja/"><img src="../../../icons/bookspine.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Bookspine</span></a></li><li><a href="../../museday/ja/"><img src="../../../icons/museday.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Museday</span></a></li><li><a href="../../todayboard/ja/"><img src="../../../icons/todayboard.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Todayboard</span></a></li><li><a href="../../threeline/ja/"><img src="../../../icons/threeline.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Threeline</span></a></li><li><a href="../../leafday/ja/"><img src="../../../icons/leafday.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Leafday</span></a></li><li><a href="../../feelboard/ja/"><img src="../../../icons/feelboard.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Feelboard</span></a></li><li><a href="../../rowmark/ja/"><img src="../../../icons/rowmark.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Rowmark</span></a></li><li><a href="../../nightwick/ja/"><img src="../../../icons/nightwick.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Nightwick</span></a></li><li><a href="../../driftfall/ja/"><img src="../../../icons/driftfall.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Driftfall</span></a></li><li><a href="../../classicallog/ja/"><img src="../../../icons/classicallog.png" alt="" loading="lazy" width="28" height="28"><span class="sf">ClassicalLog</span></a></li><li><a href="../../slowdial/ja/"><img src="../../../icons/slowdial.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Slowdial</span></a></li><li><a href="../../farwalk/ja/"><img src="../../../icons/farwalk.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Farwalk</span></a></li><li><a href="../../ukiyobook/ja/"><img src="../../../icons/ukiyobook.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Ukiyobook</span></a></li><li><a href="../../backlabel/ja/"><img src="../../../icons/backlabel.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Backlabel</span></a></li><li><a href="../../petalbook/ja/"><img src="../../../icons/petalbook.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Petalbook</span></a></li><li><a href="../../awayglass/ja/"><img src="../../../icons/awayglass.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Awayglass</span></a></li><li><a href="../../star/ja/"><img src="../../../icons/star.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Star</span></a></li><li><a href="../../aurora/ja/"><img src="../../../icons/aurora.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Northwatch</span></a></li><li><a href="../../bogday/ja/"><img src="../../../icons/bogday.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Bogday</span></a></li><li><a href="../../shinkai/ja/"><img src="../../../icons/shinkai.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Stilldeep</span></a></li><li><a href="../../noodlepass/ja/"><img src="../../../icons/noodlepass.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Noodlepass</span></a></li><li><a href="../../whichbloom/ja/"><img src="../../../icons/whichbloom.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Whichbloom</span></a></li><li><a href="../../dinosaur/ja/"><img src="../../../icons/dinosaur.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Bonewalk</span></a></li><li><a href="../../giftline/ja/"><img src="../../../icons/giftline.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Giftline</span></a></li><li><a href="../../saypost/ja/"><img src="../../../icons/saypost.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Saypost</span></a></li></ul>
+ </div>
+</section>
+
+<section class="close">
+ <div class="w">
+  <svg class="fl " viewBox="-100 -100 200 200" role="img" aria-label="10枚そろった花" data-in><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(0)" class="on" style="--c:#E5A3B1;transition-delay:0.15s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(36)" class="on" style="--c:#E5A3B1;transition-delay:0.27s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(72)" class="on" style="--c:#E5A3B1;transition-delay:0.39s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(108)" class="on" style="--c:#E5A3B1;transition-delay:0.51s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(144)" class="on" style="--c:#E5A3B1;transition-delay:0.63s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(180)" class="on" style="--c:#E5A3B1;transition-delay:0.75s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(216)" class="on" style="--c:#E5A3B1;transition-delay:0.87s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(252)" class="on" style="--c:#E5A3B1;transition-delay:0.99s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(288)" class="on" style="--c:#E5A3B1;transition-delay:1.11s"/><ellipse cx="0" cy="-50" rx="18" ry="40" transform="rotate(324)" class="on" style="--c:#E5A3B1;transition-delay:1.23s"/><circle r="8" fill="#8E4F62" fill-opacity=".85"/></svg>
+  <h2>10枚そろうと、40週。</h2>
+  <a class="badge " href="https://apps.apple.com/app/id6815057854?pt=129250766&ct=lp-weeklybump-ja&mt=8"><img src="../img/badge_ja.svg" alt="App Storeからダウンロード" width="163" height="54"></a>
+  <footer class="foot "><p>Made by minari ・ <a href="../../../privacy/weeklybump/ja/">プライバシーポリシー</a> ・ <a href="mailto:minariapps@gmail.com">お問い合わせ</a> ・ <a href="../../../ja/">すべてのアプリ</a></p></footer>
+ </div>
+</section>
+
+</body>

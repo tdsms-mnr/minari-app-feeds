@@ -242,6 +242,7 @@ h2,.h2{font-size:clamp(28px,3.6vw,52px)}
  .xa-grid img{width:56px;height:56px;border-radius:12px}
  .xa-grid a{font-size:11px}
  .badge img{height:48px}
+ p br{display:none}
 }
 """
 
