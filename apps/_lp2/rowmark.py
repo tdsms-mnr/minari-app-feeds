@@ -8,6 +8,7 @@ CSS = """
 .rsec .row{align-items:start}
 .rsec .ph{margin-top:calc(var(--row)*-2);position:relative;z-index:1}
 .mk{position:relative;z-index:0}
+html,body{overflow-x:clip}
 .mk::before{content:"";position:absolute;z-index:-1;left:-100vw;right:-100vw;top:0;height:calc(var(--row)*2);background:var(--mk);
  transform-origin:left;transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
 .js [data-in] .mk::before{transform:scaleX(0)}
