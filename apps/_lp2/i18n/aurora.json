@@ -1,0 +1,143 @@
+{
+ "今夜、オーロラは<br>自分の空のどこに。": {
+  "en": "Where in your sky<br>the aurora will be tonight."
+ },
+ "今夜のオーロラは自分の空まで届くか。どの方角のどのくらいの高さかを示し、暗くて晴れている夜だけお知らせします。": {
+  "en": "Will tonight's aurora reach your sky? Northwatch shows which way to look and how high, and lets you know only on nights that are dark and clear."
+ },
+ "広告なし": {
+  "en": "No ads"
+ },
+ "アカウント不要": {
+  "en": "No account"
+ },
+ "位置は開発者に送らない": {
+  "en": "Location never sent to the developer"
+ },
+ "北": {
+  "en": "N"
+ },
+ "東": {
+  "en": "E"
+ },
+ "南": {
+  "en": "S"
+ },
+ "西": {
+  "en": "W"
+ },
+ "見えない・カメラなら写る・目で見える・頭上まで。": {
+  "en": "None, Camera, Eye, Overhead."
+ },
+ "自分の場所の見込みを4段で。": {
+  "en": "A four-step outlook for your own place."
+ },
+ "見えない": {
+  "en": "None"
+ },
+ "カメラなら写る": {
+  "en": "Camera"
+ },
+ "今夜": {
+  "en": "Tonight"
+ },
+ "目で見える": {
+  "en": "Eye"
+ },
+ "頭上まで": {
+  "en": "Overhead"
+ },
+ "出ているなら、<br>どの方角のどの高さ。": {
+  "en": "When it's out,<br>which way and how high."
+ },
+ "方角と、地平線からの高さを目盛りで。<br>暗くなる時刻・雲・いちばん強い時間も分かります。": {
+  "en": "The direction and the height above the horizon, on a dial.<br>Also when it gets dark, the clouds, and the strongest time of the night."
+ },
+ "iPhoneをかざして、<br>そちらを向く。": {
+  "en": "Hold up your iPhone<br>and turn to face it."
+ },
+ "iPhoneをかざすと、どちらへ向けばいいかが分かります。": {
+  "en": "Hold up your iPhone and it shows which way to turn."
+ },
+ "この先の夜と、<br>次の見込み。": {
+  "en": "The next nights,<br>and the next chance."
+ },
+ "この先の夜の見込みと、4週間先までの次の見込み。": {
+  "en": "The outlook for the coming nights, and the next chance up to four weeks ahead."
+ },
+ "晴れて暗い夜だけ、<br>知らせる。": {
+  "en": "Alerts only on<br>dark, clear nights."
+ },
+ "無料でも、自分の空まで届く大きな嵐（Kp7以上）は知らせます。Northwatch Proなら、晴れて暗い夜だけ前もって知らせ、強まったらもう一度。知らせる強さは自分で決められます。": {
+  "en": "Even for free, you get an alert for big storms (Kp 7 or more) that should reach your sky. With Northwatch Pro, alerts come ahead of time, only when it's dark and clear, and again if it strengthens. You choose how strong it has to be."
+ },
+ "料金のこと": {
+  "en": "Pricing, plainly"
+ },
+ "無料": {
+  "en": "Free"
+ },
+ "¥0": {
+  "en": "$0"
+ },
+ "自分の空まで届く大きな嵐（Kp7以上）のお知らせ": {
+  "en": "An alert for big storms (Kp 7 or more) that should reach your sky"
+ },
+ "広告なし・アカウント不要": {
+  "en": "No ads. No account."
+ },
+ "月額¥600・年額¥4,000": {
+  "en": "$3.99/mo · $24.99/yr"
+ },
+ "晴れて暗い夜だけ知らせる": {
+  "en": "Alerts only when it's dark and clear"
+ },
+ "前もって知らせる": {
+  "en": "Alerts ahead of time"
+ },
+ "強まったらもう一度": {
+  "en": "Again if it strengthens"
+ },
+ "知らせる強さを選ぶ": {
+  "en": "Choose the strength"
+ },
+ "今夜の見込みを出すロック画面のウィジェット": {
+  "en": "Lock Screen widget with tonight's outlook"
+ },
+ "購読は、期間が終わる24時間前までに解約しない限り自動で更新されます。お支払いはApple Accountに請求されます。管理と解約は、設定アプリのサブスクリプションからいつでもできます。<br>": {
+  "en": "Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Payment is charged to your Apple Account. Manage or cancel anytime in your Apple Account settings.<br>"
+ },
+ "利用規約": {
+  "en": "Terms of Use"
+ },
+ "・": {
+  "en": "·"
+ },
+ "プライバシーポリシー": {
+  "en": "Privacy Policy"
+ },
+ "ほかのアプリ": {
+  "en": "More apps"
+ },
+ "今夜の空の、<br>どこに出るか。": {
+  "en": "Where in tonight's sky<br>it will be."
+ },
+ "App Storeからダウンロード": {
+  "en": "Download on the App Store"
+ },
+ "Northwatchの今夜の見込み": {
+  "en": "Northwatch's outlook for tonight"
+ },
+ "方角と高さの画面": {
+  "en": "The direction and height screen"
+ },
+ "iPhoneをかざして方角を合わせる画面": {
+  "en": "Holding up the iPhone to find the direction"
+ },
+ "この先の夜の画面": {
+  "en": "The coming nights"
+ },
+ "お知らせの設定画面": {
+  "en": "Alert settings"
+ }
+}

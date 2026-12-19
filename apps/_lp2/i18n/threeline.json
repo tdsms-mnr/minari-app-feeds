@@ -1,0 +1,362 @@
+{
+ "12月16日 水曜日": {
+  "en": "Wednesday, December 16",
+  "es": "miércoles, 16 de diciembre",
+  "pt": "quarta-feira, 16 de dezembro",
+  "zh": "12月16日 星期三"
+ },
+ "3つだけ。<br>それが全部。": {
+  "en": "Just three.<br>That’s all.",
+  "es": "Solo tres.<br>Eso es todo.",
+  "pt": "Só três.<br>É tudo.",
+  "zh": "只有三件，<br>这就是全部。"
+ },
+ "今日大事な3つを書いて、ホーム画面でそのままタップして終える。<br>アプリを開かなくても。30個ではなく、3つ。": {
+  "en": "Write the three things that matter today, and tap them done right on your Home Screen.<br>No need to open the app. Three, not thirty.",
+  "es": "Escribe las tres cosas que importan hoy y márcalas con un toque en la pantalla de inicio.<br>Sin abrir la app. Tres, no treinta.",
+  "pt": "Escreva as três coisas que importam hoje e marque com um toque direto na Tela de Início.<br>Sem abrir o app. Três, não trinta.",
+  "zh": "写下今天最重要的三件事，在主屏幕上直接点按完成。<br>不用打开 App。是三件，而不是三十件。"
+ },
+ "ウィジェットの丸を、<br>その場でタップ。": {
+  "en": "Tap the circle<br>right on the widget.",
+  "es": "Toca el círculo<br>en el propio widget.",
+  "pt": "Toque no círculo<br>direto no widget.",
+  "zh": "小组件上的圆圈，<br>当场点按。"
+ },
+ "ホーム画面のウィジェットで丸をタップすると、その場でチェック。アプリを開かなくても終えられます。": {
+  "en": "Tap a circle on the Home Screen widget and it’s checked off on the spot. You can finish without opening the app.",
+  "es": "Toca un círculo en el widget de la pantalla de inicio y se marca ahí mismo. Puedes terminar sin abrir la app.",
+  "pt": "Toque em um círculo no widget da Tela de Início e ele é marcado ali mesmo. Dá para concluir sem abrir o app.",
+  "zh": "在主屏幕小组件上点按圆圈，当场勾选。不用打开 App 就能完成。"
+ },
+ "昨日の残りは、<br>持ち越すか、手放すか。": {
+  "en": "Yesterday’s leftovers:<br>carry over, or let go.",
+  "es": "Lo pendiente de ayer:<br>pasarlo a hoy o dejarlo ir.",
+  "pt": "O que sobrou de ontem:<br>trazer para hoje ou deixar de lado.",
+  "zh": "昨天没做完的，<br>移到今天，还是放下。"
+ },
+ "毎朝、新しい空の1日。終わらなかったものは、持ち越すか手放すかを選べます。": {
+  "en": "Every morning, a new, empty day. Whatever you didn’t finish, you can carry over or let go.",
+  "es": "Cada mañana, un día nuevo y vacío. Lo que no terminaste puedes pasarlo a hoy o dejarlo ir.",
+  "pt": "Toda manhã, um dia novo e vazio. O que não terminou, você escolhe trazer para hoje ou deixar de lado.",
+  "zh": "每天早上，都是全新的空白一天。没做完的事，可以选择移到今天或放下。"
+ },
+ "付箋も、<br>ホーム画面に。": {
+  "en": "Sticky notes,<br>on your Home Screen too.",
+  "es": "Notas, también<br>en la pantalla de inicio.",
+  "pt": "Notas também<br>na Tela de Início.",
+  "zh": "便签，<br>也能放上主屏幕。"
+ },
+ "ホーム画面のウィジェットに付箋を。1枚は無料です。": {
+  "en": "Put a sticky note on a Home Screen widget. One is free.",
+  "es": "Pon una nota en un widget de la pantalla de inicio. Una es gratis.",
+  "pt": "Coloque uma nota em um widget da Tela de Início. Uma é grátis.",
+  "zh": "把便签贴到主屏幕小组件上。一张免费。"
+ },
+ "料金のこと": {
+  "en": "Pricing, plainly",
+  "es": "Precios, sin rodeos",
+  "pt": "Preços, sem rodeios",
+  "zh": "价格说明"
+ },
+ "無料": {
+  "en": "Free",
+  "es": "Gratis",
+  "pt": "Grátis",
+  "zh": "免费"
+ },
+ "¥0": {
+  "en": "$0",
+  "es": "0 €",
+  "pt": "R$ 0",
+  "zh": "¥0"
+ },
+ "今日の3行。毎朝、新しい空の1日": {
+  "en": "Three lines for today; a new, empty day every morning",
+  "es": "Tres líneas para hoy; cada mañana, un día nuevo y vacío",
+  "pt": "Três linhas para hoje; um dia novo e vazio toda manhã",
+  "zh": "今天的三行。每天早上，全新的空白一天"
+ },
+ "インタラクティブなSmallウィジェット": {
+  "en": "Interactive Small widget",
+  "es": "Widget pequeño interactivo",
+  "pt": "Widget pequeno interativo",
+  "zh": "可交互的小尺寸小组件"
+ },
+ "昨日の残りを持ち越すか、手放すか": {
+  "en": "Carry over yesterday’s leftovers, or let them go",
+  "es": "Pasar a hoy lo pendiente de ayer, o dejarlo ir",
+  "pt": "Trazer para hoje o que sobrou de ontem, ou deixar de lado",
+  "zh": "昨天没做完的，移到今天或放下"
+ },
+ "付箋1枚": {
+  "en": "One sticky note",
+  "es": "Una nota",
+  "pt": "Uma nota",
+  "zh": "一张便签"
+ },
+ "広告なし・アカウント不要": {
+  "en": "No ads, no account",
+  "es": "Sin anuncios ni cuenta",
+  "pt": "Sem anúncios, sem conta",
+  "zh": "无广告，无需账户"
+ },
+ "¥600": {
+  "en": "One-time purchase",
+  "es": "Compra única",
+  "pt": "Compra única",
+  "zh": "一次买断"
+ },
+ "Medium・Largeウィジェット": {
+  "en": "Medium and Large widgets",
+  "es": "Widgets mediano y grande",
+  "pt": "Widgets médio e grande",
+  "zh": "中号和大号小组件"
+ },
+ "8週間の履歴と連続記録": {
+  "en": "Eight weeks of history and streaks",
+  "es": "Ocho semanas de historial y rachas",
+  "pt": "Oito semanas de histórico e sequências",
+  "zh": "八周的历史与连续记录"
+ },
+ "朝のリマインダー": {
+  "en": "Morning reminder",
+  "es": "Recordatorio matutino",
+  "pt": "Lembrete matinal",
+  "zh": "早间提醒"
+ },
+ "月と年の振り返り": {
+  "en": "Monthly and yearly review",
+  "es": "Repaso del mes y del año",
+  "pt": "Retrospectiva do mês e do ano",
+  "zh": "月度与年度回顾"
+ },
+ "付箋を何枚でも": {
+  "en": "As many sticky notes as you like",
+  "es": "Todas las notas que quieras",
+  "pt": "Quantas notas quiser",
+  "zh": "便签数量不限"
+ },
+ "リマインダーから選ぶ（ここで終えるとリマインダー側も完了）": {
+  "en": "Pick from Reminders (check one off here and it’s completed in Reminders too)",
+  "es": "Elegir desde Recordatorios (al marcarla aquí, también se completa en Recordatorios)",
+  "pt": "Escolher nos Lembretes (marque aqui e ele também é concluído nos Lembretes)",
+  "zh": "从提醒事项中选择（在这里勾选，提醒事项中也会标记为完成）"
+ },
+ "iCloud同期": {
+  "en": "iCloud sync",
+  "es": "Sincronización con iCloud",
+  "pt": "Sincronização com o iCloud",
+  "zh": "iCloud 同步"
+ },
+ "買い切り。サブスクではありません。": {
+  "en": "One-time purchase, not a subscription.",
+  "es": "Compra única, no es una suscripción.",
+  "pt": "Compra única, não é assinatura.",
+  "zh": "一次买断，不是订阅。"
+ },
+ "ほかのアプリ": {
+  "en": "More apps",
+  "es": "Más apps",
+  "pt": "Mais apps",
+  "zh": "更多 App"
+ },
+ "貯金の目標をホーム画面に": {
+  "en": "Savings goals on your Home Screen",
+  "es": "Tus metas de ahorro en la pantalla de inicio",
+  "pt": "Suas metas de economia na Tela de Início",
+  "zh": "把存钱目标放上主屏幕"
+ },
+ "あと何日をホーム画面に": {
+  "en": "Days until, on your Home Screen",
+  "es": "Cuántos días faltan, en la pantalla de inicio",
+  "pt": "Quantos dias faltam, na Tela de Início",
+  "zh": "把倒数日放上主屏幕"
+ },
+ "好きな言葉をホーム画面に": {
+  "en": "Your favorite words on your Home Screen",
+  "es": "Tus palabras favoritas en la pantalla de inicio",
+  "pt": "Suas palavras favoritas na Tela de Início",
+  "zh": "把喜欢的话放上主屏幕"
+ },
+ "好きな写真をホーム画面に": {
+  "en": "Your favorite photos on your Home Screen",
+  "es": "Tus fotos favoritas en la pantalla de inicio",
+  "pt": "Suas fotos favoritas na Tela de Início",
+  "zh": "把喜欢的照片放上主屏幕"
+ },
+ "読んだ本をホーム画面に": {
+  "en": "The books you read, on your Home Screen",
+  "es": "Los libros que lees, en la pantalla de inicio",
+  "pt": "Os livros que você lê, na Tela de Início",
+  "zh": "把读过的书放上主屏幕"
+ },
+ "毎日1枚の名画をホーム画面に": {
+  "en": "A masterpiece a day on your Home Screen",
+  "es": "Una obra maestra al día en la pantalla de inicio",
+  "pt": "Uma obra-prima por dia na Tela de Início",
+  "zh": "每天一幅名画，放上主屏幕"
+ },
+ "カレンダーを分けて表示": {
+  "en": "Your calendars, shown separately",
+  "es": "Tus calendarios, cada uno por separado",
+  "pt": "Seus calendários, cada um separado",
+  "zh": "日历分开显示"
+ },
+ "今日水をやる鉢をホーム画面に": {
+  "en": "Today’s plants to water, on your Home Screen",
+  "es": "Las plantas que regar hoy, en la pantalla de inicio",
+  "pt": "As plantas para regar hoje, na Tela de Início",
+  "zh": "把今天要浇水的盆栽放上主屏幕"
+ },
+ "1年の気分を1枚の絵に": {
+  "en": "A year of moods in one picture",
+  "es": "Un año de estados de ánimo en una imagen",
+  "pt": "Um ano de humores em uma imagem",
+  "zh": "一年的心情，画成一幅画"
+ },
+ "妊娠週数をホーム画面に": {
+  "en": "Your pregnancy week on your Home Screen",
+  "es": "Tu semana de embarazo en la pantalla de inicio",
+  "pt": "Sua semana de gravidez na Tela de Início",
+  "zh": "把孕周放上主屏幕"
+ },
+ "編み物の段数をロック画面で": {
+  "en": "Your knitting rows on the Lock Screen",
+  "es": "Tus vueltas de tejido en la pantalla bloqueada",
+  "pt": "As carreiras do tricô na Tela Bloqueada",
+  "zh": "在锁定屏幕上数编织行数"
+ },
+ "手元の棚から、今夜の1本を": {
+  "en": "Tonight’s candle, from your own shelf",
+  "es": "La vela de esta noche, de tu propia estantería",
+  "pt": "A vela desta noite, da sua própria prateleira",
+  "zh": "从自己的收藏里，选今晚的一支蜡烛"
+ },
+ "自分の写真に雪と花びらを": {
+  "en": "Snow and petals on your own photos",
+  "es": "Nieve y pétalos sobre tus propias fotos",
+  "pt": "Neve e pétalas nas suas próprias fotos",
+  "zh": "在自己的照片上飘雪和花瓣"
+ },
+ "クラシック演奏会の記録": {
+  "en": "A journal of classical concerts",
+  "es": "Un diario de conciertos de música clásica",
+  "pt": "Um diário de concertos de música clássica",
+  "zh": "古典音乐会记录"
+ },
+ "減っていく円盤のタイマー": {
+  "en": "A timer with a shrinking disc",
+  "es": "Un temporizador con un disco que se encoge",
+  "pt": "Um timer com um disco que diminui",
+  "zh": "圆盘逐渐变小的计时器"
+ },
+ "誰かのところまで、実際の距離を歩く": {
+  "en": "Walk the real distance to someone",
+  "es": "Camina la distancia real hasta alguien",
+  "pt": "Caminhe a distância real até alguém",
+  "zh": "步行走完到某人身边的真实距离"
+ },
+ "浮世絵を壁紙と画帖に": {
+  "en": "Ukiyo-e as wallpapers and an album",
+  "es": "Ukiyo-e como fondos de pantalla y álbum",
+  "pt": "Ukiyo-e como papéis de parede e álbum",
+  "zh": "把浮世绘做成壁纸和画册"
+ },
+ "海外コスメの全成分を日本語で": {
+  "en": "Japanese and Korean ingredient lists, in English",
+  "es": "Ingredientes de cosmética japonesa y coreana, en inglés",
+  "pt": "Ingredientes de cosméticos japoneses e coreanos, em inglês",
+  "zh": "日韩化妆品的全成分表，用英文读懂"
+ },
+ "閉じると、花が本にはさまる": {
+  "en": "Close it, and a flower is pressed in a book",
+  "es": "Al cerrarlo, una flor queda prensada en un libro",
+  "pt": "Ao fechar, uma flor fica prensada em um livro",
+  "zh": "合上，花就夹进书里"
+ },
+ "閉じている間だけ、砂が落ちる": {
+  "en": "Sand falls only while it’s closed",
+  "es": "La arena cae solo mientras está cerrado",
+  "pt": "A areia cai só enquanto está fechado",
+  "zh": "只在合上的时候，沙子才会落下"
+ },
+ "今夜の本物の星空を、部屋で": {
+  "en": "Tonight’s real starry sky, in your room",
+  "es": "El cielo estrellado real de esta noche, en tu cuarto",
+  "pt": "O céu estrelado real desta noite, no seu quarto",
+  "zh": "今晚真实的星空，在房间里看"
+ },
+ "今夜、オーロラはどっちの空に": {
+  "en": "Tonight, which way to look for the aurora",
+  "es": "Esta noche, hacia dónde mirar la aurora",
+  "pt": "Esta noite, para que lado olhar a aurora",
+  "zh": "今晚，极光在哪个方向的天空"
+ },
+ "食虫植物を本物どおりに育てる": {
+  "en": "Grow carnivorous plants the way they really grow",
+  "es": "Cultiva plantas carnívoras como son de verdad",
+  "pt": "Cultive plantas carnívoras como elas são de verdade",
+  "zh": "按真实的样子养食虫植物"
+ },
+ "深海の生きものを飼う": {
+  "en": "Keep deep-sea creatures",
+  "es": "Cuida criaturas de las profundidades marinas",
+  "pt": "Cuide de criaturas do fundo do mar",
+  "zh": "饲养深海生物"
+ },
+ "食べた袋麺のパスポート": {
+  "en": "A passport for the instant noodles you eat",
+  "es": "Un pasaporte de los fideos instantáneos que comes",
+  "pt": "Um passaporte dos macarrões instantâneos que você come",
+  "zh": "你吃过的方便面护照"
+ },
+ "今日の花粉を、植物の名前で": {
+  "en": "Today’s pollen, by plant name",
+  "es": "El polen de hoy, por nombre de planta",
+  "pt": "O pólen de hoje, pelo nome da planta",
+  "zh": "今天的花粉，按植物名称查看"
+ },
+ "歩くと、化石が出てくる": {
+  "en": "Walk, and fossils turn up",
+  "es": "Camina y aparecen fósiles",
+  "pt": "Caminhe e fósseis aparecem",
+  "zh": "走路，就能挖出化石"
+ },
+ "どのお店の物も、一つの欲しいものリストに": {
+  "en": "One wishlist for things from any shop",
+  "es": "Una lista de deseos para cosas de cualquier tienda",
+  "pt": "Uma lista de desejos para itens de qualquer loja",
+  "zh": "任何商店的东西，都放进一个心愿单"
+ },
+ "声で書く、季節のはがき": {
+  "en": "Seasonal postcards, written with your voice",
+  "es": "Postales de temporada, con tu voz",
+  "pt": "Cartões-postais da estação, com a sua voz",
+  "zh": "用声音写的季节明信片"
+ },
+ "30個ではなく、3つ。": {
+  "en": "Three, not thirty.",
+  "es": "Tres, no treinta.",
+  "pt": "Três, não trinta.",
+  "zh": "是三件，而不是三十件。"
+ },
+ "App Storeからダウンロード": {
+  "en": "Download on the App Store",
+  "es": "Descárgalo en el App Store",
+  "pt": "Baixar na App Store",
+  "zh": "在 App Store 下载"
+ },
+ "Threelineの今日の3つ": {
+  "en": "Today’s three in Threeline",
+  "es": "Tus tres de hoy en Threeline",
+  "pt": "As três de hoje no Threeline",
+  "zh": "Threeline 中今天的三件事"
+ },
+ "チェック": {
+  "en": "Check off",
+  "es": "Marcar",
+  "pt": "Marcar",
+  "zh": "勾选"
+ }
+}

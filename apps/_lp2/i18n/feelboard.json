@@ -1,0 +1,290 @@
+{
+ "1年の気分を、<br>1枚の絵に。": {
+  "en": "A year of moods,<br>in one picture.",
+  "es": "Un año de emociones,<br>en una sola imagen.",
+  "ko": "1년의 기분을,<br>한 장의 그림으로.",
+  "zh-hant": "一年的心情，<br>化成一張圖。"
+ },
+ "5つの気分を、ウィジェットの上でそのままタップ。1日が1マスの色になります。": {
+  "en": "Tap one of five moods right on the widget. Each day becomes one colored square.",
+  "es": "Toca uno de cinco estados de ánimo directamente en el widget. Cada día se convierte en un cuadrito de color.",
+  "ko": "다섯 가지 기분을 위젯에서 바로 탭하세요. 하루가 색깔 칸 하나가 돼요.",
+  "zh-hant": "直接在小工具上點選五種心情之一。每一天都會變成一個彩色格子。"
+ },
+ "1月": {
+  "en": "Jan",
+  "es": "ene",
+  "ko": "1월",
+  "zh-hant": "1月"
+ },
+ "2月": {
+  "en": "Feb",
+  "es": "feb",
+  "ko": "2월",
+  "zh-hant": "2月"
+ },
+ "3月": {
+  "en": "Mar",
+  "es": "mar",
+  "ko": "3월",
+  "zh-hant": "3月"
+ },
+ "4月": {
+  "en": "Apr",
+  "es": "abr",
+  "ko": "4월",
+  "zh-hant": "4月"
+ },
+ "5月": {
+  "en": "May",
+  "es": "may",
+  "ko": "5월",
+  "zh-hant": "5月"
+ },
+ "6月": {
+  "en": "Jun",
+  "es": "jun",
+  "ko": "6월",
+  "zh-hant": "6月"
+ },
+ "7月": {
+  "en": "Jul",
+  "es": "jul",
+  "ko": "7월",
+  "zh-hant": "7月"
+ },
+ "8月": {
+  "en": "Aug",
+  "es": "ago",
+  "ko": "8월",
+  "zh-hant": "8月"
+ },
+ "9月": {
+  "en": "Sep",
+  "es": "sep",
+  "ko": "9월",
+  "zh-hant": "9月"
+ },
+ "10月": {
+  "en": "Oct",
+  "es": "oct",
+  "ko": "10월",
+  "zh-hant": "10月"
+ },
+ "11月": {
+  "en": "Nov",
+  "es": "nov",
+  "ko": "11월",
+  "zh-hant": "11月"
+ },
+ "12月": {
+  "en": "Dec",
+  "es": "dic",
+  "ko": "12월",
+  "zh-hant": "12月"
+ },
+ "ウィジェットで、<br>気分をタップ。": {
+  "en": "Tap your mood<br>on the widget.",
+  "es": "Toca tu ánimo<br>en el widget.",
+  "ko": "위젯에서<br>기분을 탭.",
+  "zh-hant": "在小工具上，<br>點選心情。"
+ },
+ "無料のSmallウィジェットで、気分をそのままタップ。何度でも記録できます。": {
+  "en": "Tap your mood right on the free Small widget. Log as often as you like.",
+  "es": "Toca tu estado de ánimo directamente en el widget pequeño gratis. Registra todas las veces que quieras.",
+  "ko": "무료 작은 위젯에서 기분을 바로 탭하세요. 몇 번이든 기록할 수 있어요.",
+  "zh-hant": "在免費的小型小工具上直接點選心情，想記幾次都可以。"
+ },
+ "ひとことメモと、<br>今月のカレンダー。": {
+  "en": "A one-line note,<br>and this month’s calendar.",
+  "es": "Una nota breve<br>y el calendario del mes.",
+  "ko": "한 줄 메모와<br>이번 달 캘린더.",
+  "zh-hant": "一句話筆記，<br>和本月月曆。"
+ },
+ "その日の気分に、ひとこと添えて。<br>今月は、色のカレンダーで見られます。": {
+  "en": "Add a line to how you felt that day.<br>See this month as a calendar of colors.",
+  "es": "Añade una línea a cómo te sentiste ese día.<br>Mira este mes como un calendario de colores.",
+  "ko": "그날의 기분에 한마디를 더해요.<br>이번 달은 색깔 캘린더로 볼 수 있어요.",
+  "zh-hant": "為當天的心情寫上一句話。<br>本月可以用彩色月曆查看。"
+ },
+ "暖かい色から、<br>冷たい色まで。": {
+  "en": "From warm colors<br>to cool ones.",
+  "es": "De los colores cálidos<br>a los fríos.",
+  "ko": "따뜻한 색부터<br>차가운 색까지.",
+  "zh-hant": "從暖色，<br>到冷色。"
+ },
+ "色は1本の階調。1年がひと目で読めます。": {
+  "en": "The colors sit on one scale, so a year reads at a glance.",
+  "es": "Los colores siguen una sola escala: el año se lee de un vistazo.",
+  "ko": "색은 하나의 그러데이션. 1년이 한눈에 읽혀요.",
+  "zh-hant": "顏色是同一道色階，一年的心情一眼就看得懂。"
+ },
+ "最高": {
+  "en": "Great",
+  "es": "Genial",
+  "ko": "최고",
+  "zh-hant": "超棒"
+ },
+ "いい": {
+  "en": "Good",
+  "es": "Bien",
+  "ko": "좋음",
+  "zh-hant": "不錯"
+ },
+ "ふつう": {
+  "en": "Okay",
+  "es": "Normal",
+  "ko": "보통",
+  "zh-hant": "普通"
+ },
+ "いまいち": {
+  "en": "Low",
+  "es": "Regular",
+  "ko": "별로",
+  "zh-hant": "低落"
+ },
+ "つらい": {
+  "en": "Awful",
+  "es": "Mal",
+  "ko": "힘듦",
+  "zh-hant": "難受"
+ },
+ "料金について": {
+  "en": "Pricing, plainly",
+  "es": "Precios, sin rodeos",
+  "ko": "가격은 솔직하게",
+  "zh-hant": "價格，說清楚"
+ },
+ "無料": {
+  "en": "Free",
+  "es": "Gratis",
+  "ko": "무료",
+  "zh-hant": "免費"
+ },
+ "¥0": {
+  "en": "$0",
+  "es": "0 €",
+  "ko": "₩0",
+  "zh-hant": "NT$0"
+ },
+ "Smallウィジェットで気分をタップ（何度でも）": {
+  "en": "Tap a mood on the Small widget (as often as you like)",
+  "es": "Toca tu ánimo en el widget pequeño (todas las veces que quieras)",
+  "ko": "작은 위젯에서 기분을 탭 (몇 번이든)",
+  "zh-hant": "在小型小工具上點選心情（不限次數）"
+ },
+ "ひとことメモと、今月のカレンダー": {
+  "en": "A one-line note and this month’s calendar",
+  "es": "Una nota breve y el calendario del mes",
+  "ko": "한 줄 메모와 이번 달 캘린더",
+  "zh-hant": "一句話筆記與本月月曆"
+ },
+ "暖から寒への1本の階調": {
+  "en": "One scale from warm to cool",
+  "es": "Una sola escala de cálido a frío",
+  "ko": "따뜻한 색부터 차가운 색까지 하나의 그러데이션",
+  "zh-hant": "由暖到冷的同一道色階"
+ },
+ "広告なし・アカウント不要": {
+  "en": "No ads, no account",
+  "es": "Sin anuncios ni cuenta",
+  "ko": "광고 없음 · 계정 없음",
+  "zh-hant": "沒有廣告，不需要帳號"
+ },
+ "¥1,300": {
+  "en": "One-time",
+  "es": "Pago único",
+  "ko": "한 번 구매",
+  "zh-hant": "一次性購買"
+ },
+ "今週のMediumウィジェット": {
+  "en": "Medium widget with this week",
+  "es": "Widget mediano con esta semana",
+  "ko": "이번 주를 보여 주는 중간 위젯",
+  "zh-hant": "顯示本週的中型小工具"
+ },
+ "今月のカレンダーと1年の帯のLarge": {
+  "en": "Large widget with this month’s calendar and your year as one strip",
+  "es": "Widget grande con el calendario del mes y tu año en una franja",
+  "ko": "이번 달 캘린더와 1년 띠를 보여 주는 큰 위젯",
+  "zh-hant": "顯示本月月曆與一整年色帶的大型小工具"
+ },
+ "アプリ内の1年の画面": {
+  "en": "The year view in the app",
+  "es": "La vista del año en la app",
+  "ko": "앱 안의 1년 보기",
+  "zh-hant": "App 內的年度檢視"
+ },
+ "タグと振り返り（何が気分を上げるか）": {
+  "en": "Tags and Insights (what lifts your mood)",
+  "es": "Etiquetas y análisis (qué mejora tu ánimo)",
+  "ko": "태그와 돌아보기 (무엇이 기분을 좋게 하는지)",
+  "zh-hant": "標籤與回顧（什麼讓你心情變好）"
+ },
+ "曜日別・月別の傾向": {
+  "en": "Trends by weekday and month",
+  "es": "Tendencias por día de la semana y por mes",
+  "ko": "요일별·월별 경향",
+  "zh-hant": "星期與每月趨勢"
+ },
+ "Face IDでロック": {
+  "en": "Face ID lock",
+  "es": "Bloqueo con Face ID",
+  "ko": "Face ID 잠금",
+  "zh-hant": "Face ID 鎖定"
+ },
+ "自分だけの気分（全部で10個まで）": {
+  "en": "Your own moods (up to 10 in all)",
+  "es": "Tus propios estados de ánimo (hasta 10 en total)",
+  "ko": "나만의 기분 (모두 합쳐 최대 10개)",
+  "zh-hant": "自訂心情（總共最多 10 種）"
+ },
+ "夜のお知らせ": {
+  "en": "Evening reminder",
+  "es": "Recordatorio nocturno",
+  "ko": "저녁 알림",
+  "zh-hant": "晚間提醒"
+ },
+ "買い切り。サブスクではありません。": {
+  "en": "One-time purchase. Not a subscription.",
+  "es": "Compra única. No es una suscripción.",
+  "ko": "한 번만 구매해요. 구독이 아니에요.",
+  "zh-hant": "一次性購買，不是訂閱。"
+ },
+ "ほかのアプリ": {
+  "en": "More apps",
+  "es": "Más apps",
+  "ko": "다른 앱",
+  "zh-hant": "更多 App"
+ },
+ "1日が、1マスの色に。": {
+  "en": "Each day, one square of color.",
+  "es": "Cada día, un cuadrito de color.",
+  "ko": "하루가, 색깔 칸 하나로.",
+  "zh-hant": "每一天，化成一格顏色。"
+ },
+ "App Storeからダウンロード": {
+  "en": "Download on the App Store",
+  "es": "Descargar en el App Store",
+  "ko": "App Store에서 다운로드",
+  "zh-hant": "在 App Store 下載"
+ },
+ "1年の気分の帯": {
+  "en": "A year of moods as one strip",
+  "es": "Un año de emociones en una franja",
+  "ko": "1년 기분의 띠",
+  "zh-hant": "一整年的心情色帶"
+ },
+ "ホーム画面のFeelboardのウィジェット": {
+  "en": "Feelboard widgets on the Home Screen",
+  "es": "Widgets de Feelboard en la pantalla de inicio",
+  "ko": "홈 화면의 Feelboard 위젯",
+  "zh-hant": "主畫面上的 Feelboard 小工具"
+ },
+ "Feelboardの今日の画面と今月のカレンダー": {
+  "en": "Feelboard’s Today screen and this month’s calendar",
+  "es": "La pantalla de hoy de Feelboard y el calendario del mes",
+  "ko": "Feelboard의 오늘 화면과 이번 달 캘린더",
+  "zh-hant": "Feelboard 的今天畫面與本月月曆"
+ }
+}

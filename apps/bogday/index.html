@@ -22,89 +22,161 @@
 <link rel="alternate" hreflang="en" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/bogday/">
 <link rel="alternate" hreflang="ja" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/bogday/ja/">
 <link rel="alternate" hreflang="x-default" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/bogday/">
+<meta name="theme-color" content="#EEF1E8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
-  :root { --bezel:#2A3A30; --bg:#EEF1E8; --surface:#F8F6EF; --ink:#2A3A30; --dim:#5F6B63; --track:#DDE3D3; --accent:#C0675A; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bezel:#2A3A30; --bg:#EEF1E8; --surface:#F8F6EF; --ink:#2A3A30; --dim:#5F6B63; --track:#DDE3D3; --accent:#C0675A; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink);
-         font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", sans-serif;
-         -webkit-font-smoothing: antialiased; line-height:1.6; }
-  a { color:var(--accent); }
-  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
-  .nav { position:sticky; top:12px; z-index:2; display:flex; justify-content:center; padding:0 16px; }
-  .nav-inner { display:flex; align-items:center; gap:10px; padding:8px 18px 8px 10px; border-radius:999px;
-               background:color-mix(in srgb, var(--surface) 80%, transparent); backdrop-filter:blur(12px);
-               box-shadow:0 1px 8px rgba(0,0,0,.06); font-weight:600; font-size:15px; }
-  .nav img { width:28px; height:28px; border-radius:7px; }
-  .nav .lang { font-weight:400; font-size:14px; color:var(--dim); text-decoration:none; margin-left:8px; }
-  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center; padding-top:56px; padding-bottom:80px; }
-  h1 { font-size:52px; line-height:1.15; font-weight:700; letter-spacing:-0.03em; margin:0 0 24px; }
-  .lead { color:var(--accent); }
-  .sub { font-size:18px; color:var(--dim); margin:0 0 32px; max-width:30em; }
-  .badge { display:inline-block; }
-  .badge img { height:54px; display:block; }
-  .facts { display:flex; flex-wrap:wrap; gap:8px; margin:28px 0 0; padding:0; list-style:none; }
-  .facts li { font-size:14px; padding:6px 12px; border-radius:999px; background:var(--track); }
-  .device { width:100%; max-width:300px; aspect-ratio:1320/2868; border:10px solid var(--bezel); border-radius:52px;
-            overflow:hidden; box-shadow:0 30px 60px -20px rgba(43,36,39,.35); background:#000; justify-self:center; }
-  .device img { width:100%; height:100%; object-fit:cover; display:block; }
-  .statement { text-align:center; padding:96px 24px; }
-  .statement p { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 auto; max-width:22em; }
-  .split { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; padding-bottom:96px; }
-  .split.rev .text { order:2; }
-  h2 { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 0 20px; }
-  .split .text p { font-size:18px; color:var(--dim); margin:0; max-width:28em; }
-  .pricing { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding-bottom:96px; }
-  .pricing h2 { grid-column:1/-1; text-align:center; margin-bottom:12px; }
-  .plan { background:var(--surface); border-radius:32px; padding:32px; }
-  .plan h3 { font-size:22px; letter-spacing:-0.02em; margin:0 0 4px; }
-  .plan h3 .price { font-weight:400; color:var(--dim); margin-left:8px; }
-  .plan .note { color:var(--dim); margin:0 0 16px; font-size:15px; }
-  .plan ul { margin:0; padding-left:1.1em; }
-  .plan li { margin:.35em 0; }
-  .pricing.three { grid-template-columns:repeat(3, 1fr); }
-  .pricing .extra { grid-column:1/-1; background:var(--surface); border-radius:32px; padding:24px 32px; }
-  .pricing .extra h3 { font-size:18px; margin:0 0 8px; }
-  .pricing .extra ul { margin:0; padding-left:1.1em; }
-  .pricing .terms { grid-column:1/-1; text-align:center; color:var(--dim); font-size:14px; margin:8px auto 0; max-width:44em; }
-  .faq { max-width:760px; padding-bottom:96px; }
-  .faq h2 { text-align:center; margin-bottom:32px; }
-  .faq .q { border-top:1px solid var(--track); padding:20px 0; }
-  .faq .q:last-child { border-bottom:1px solid var(--track); }
-  .faq .q b { display:block; font-weight:600; margin-bottom:4px; }
-  .faq .q span { color:var(--dim); }
-  .xapps { padding-bottom:72px; }
-  .xapps h2 { text-align:center; margin:0 0 24px; }
-  .xapps ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px; }
-  .xapps li a { display:flex; gap:16px; align-items:center; background:var(--surface); border-radius:24px;
-                padding:16px 20px 16px 16px; text-decoration:none; color:var(--ink); }
-  .xapps img { width:56px; height:56px; border-radius:13px; flex:none; box-shadow:0 0 0 0.5px rgba(0,0,0,.08); }
-  .xapps li a > span { color:var(--dim); font-size:15px; line-height:1.4; }
-  .xapps b { display:block; font-weight:600; font-size:17px; color:var(--ink); }
-  .xapps .all { text-align:center; margin:24px 0 0; font-size:15px; }
-  .closing { text-align:center; padding:32px 24px 96px; }
-  .closing p { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 auto 32px; max-width:18em; }
-  footer { text-align:center; color:var(--dim); font-size:14px; padding:0 24px 16px; }
-  .langs-row { text-align:center; font-size:13px; line-height:2; color:var(--dim); margin:0 16px 32px; }
-  .nb { display:inline-block; }
-  @media (max-width: 820px) {
-    .wrap { padding:0 16px; }
-    .hero, .split, .pricing, .pricing.three { grid-template-columns:1fr; gap:40px; }
-    .hero { padding-top:48px; padding-bottom:64px; }
-    .split.rev .text { order:0; }
-    h1 { font-size:40px; }
-    h2, .statement p, .closing p { font-size:30px; }
-    .statement { padding:64px 16px; }
-    .split, .pricing, .faq { padding-bottom:64px; }
-    .device { max-width:260px; }
-  }
-  :lang(ja) h1, :lang(ja) h2, :lang(ja) .statement p, :lang(ja) .closing p { letter-spacing:0.01em; line-height:1.35; }
-  :lang(ja) h1 { font-size:46px; }
-  @media (max-width: 820px) { :lang(ja) h1 { font-size:34px; } :lang(ja) h2, :lang(ja) .statement p, :lang(ja) .closing p { font-size:26px; } }
-  :lang(ja) body { word-break:auto-phrase; }
-</style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;
+ font-weight:500;line-height:1.75;-webkit-font-smoothing:antialiased;word-break:auto-phrase;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.sf{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;letter-spacing:-.01em}
+.w{max-width:1248px;margin:0 auto;padding:0 24px;position:relative}
+h1,h2,.h1,.h2,.h3{font-weight:700;margin:0;letter-spacing:.04em;line-height:1.4}
+h1,.h1{font-size:clamp(34px,4.6vw,66px)}
+h2,.h2{font-size:clamp(25px,3.6vw,52px)}
+.h3{font-size:clamp(24px,2.8vw,40px)}
+.lead{font-size:clamp(16px,1.4vw,20px);opacity:.82;margin:24px 0 0;max-width:34em}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:28px 48px;position:relative;z-index:3}
+.nav-app{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:18px}
+.nav-app img{width:36px;height:36px;border-radius:8px}
+.nav-lang{font-size:15px;text-decoration:none;opacity:.8}
+.badge{display:inline-block;margin-top:36px}
+.badge img{height:54px;width:auto}
+.ph{margin:0;aspect-ratio:600/1304;border-radius:12.5%/5.752%;overflow:hidden;
+ box-shadow:0 24px 60px -20px rgba(0,0,0,.28);background:#000}
+.ph img{width:100%;height:100%;object-fit:cover}
+.crop{background-repeat:no-repeat;border-radius:28px}
+.sec{position:relative;padding:clamp(80px,10vw,150px) 0}
+.row{display:grid;grid-template-columns:1fr minmax(240px,380px);gap:clamp(40px,6vw,120px);align-items:center}
+.row.rev{grid-template-columns:minmax(240px,380px) 1fr}
+.row.rev>.ph,.row.rev>.vis{order:-1}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.pcard{border-radius:28px;padding:36px 40px 40px;background:var(--p-free,#fff);color:var(--p-free-ink,var(--ink))}
+.pcard.pro{background:var(--p-pro,#333);color:var(--p-pro-ink,#fff)}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:20px}
+.phead .pp{font-size:26px}
+.pcard ul{list-style:none;padding:0;margin:20px 0 0;font-size:16px;line-height:1.9;opacity:.88}
+.pnote{font-size:13px;opacity:.65;margin:14px 0 0}
+.terms{font-size:13px;opacity:.7;margin:20px 0 0;line-height:1.8}
+.xa{list-style:none;margin:40px 0 0;padding:0}
+.xa a{text-decoration:none}
+.xa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:28px 12px}
+.xa-grid a{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;text-align:center}
+.xa-grid img{width:64px;height:64px;border-radius:14px;box-shadow:0 0 0 .5px rgba(0,0,0,.1)}
+.xa-chips{display:flex;flex-wrap:wrap;gap:12px}
+.xa-chips a{display:flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--chip,#fff);font-size:14px;font-weight:600}
+.xa-chips img{width:28px;height:28px;border-radius:7px}
+.xa-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 32px}
+.xa-list a{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule,rgba(0,0,0,.1));font-size:14px}
+.xa-list img{width:44px;height:44px;border-radius:10px}
+.xa-list b{display:block;font-size:16px}
+.xa-list span{opacity:.75}
+.xa-list b{opacity:1}
+.faq{max-width:860px;margin:0 auto}
+.faq .q{border-top:1px solid var(--rule,rgba(0,0,0,.12));padding:20px 0}
+.faq .q:last-of-type{border-bottom:1px solid var(--rule,rgba(0,0,0,.12))}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;position:relative;padding-right:32px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:-2px;font-size:22px;font-weight:400;opacity:.6}
+.faq details[open] summary::after{content:"−"}
+.faq .q p{margin:10px 0 0;opacity:.8;font-size:16px}
+.faq h2{margin-bottom:32px}
+.faq .guides{margin:24px 0 0;font-size:15px}
+.foot{text-align:center;font-size:13px;padding:40px 24px 24px;opacity:.8}
+.foot p{margin:0 0 8px}
+.foot a{text-decoration:none}
+.foot .langs-row{opacity:.8}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+/* 出てくる動き（JS が html に .js を付けたときだけ） */
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js [data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none;transition:none}}
+@media (max-width:820px){
+ .nav{padding:20px 20px}
+ .row,.row.rev{grid-template-columns:1fr;gap:48px}
+ .row>.ph,.row.rev>.ph{width:min(72vw,320px);justify-self:center}
+ .row.rev>.ph,.row.rev>.vis{order:0}
+ .price{grid-template-columns:1fr}
+ .pcard{padding:28px 24px 32px}
+ .xa-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:22px 8px}
+ .xa-grid img{width:56px;height:56px;border-radius:12px}
+ .xa-grid a{font-size:11px}
+ .badge img{height:48px}
+ p br{display:none}
+}
+
+:root{--bg:#EEF1E8;--ink:#2A3A30;--p-free:#E2E8D8;--p-pro:#33463A;--chip:#fff}
+.l{background:#EEF1E8}.d{background:#E5EAdd}
+.shelf{position:relative;padding-bottom:90px}
+.shelf::before{content:"";position:absolute;left:0;right:0;bottom:72px;height:18px;background:#C8B79C;z-index:1}
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:26px;height:46px;background:#DCD6C6}
+.shelf .ph{position:relative;z-index:2;align-self:end;margin-bottom:0;box-shadow:0 18px 40px -24px rgba(42,58,48,.45)}
+.hero{padding-top:0}
+.hero .w{display:grid;grid-template-columns:1fr 400px;gap:80px;align-items:end;min-height:940px}
+.hero .txt{align-self:center;padding-bottom:120px}
+.hero h1{font-size:clamp(34px,4.4vw,64px)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
+.tags li{background:#DFE5D5;border-radius:19px;padding:5px 16px;font-size:15px}
+.hero .badge{margin-top:42px}
+.care{display:flex;gap:38px;margin-top:64px}
+.care div{text-align:center;font-weight:700;font-size:20px}
+.care i{display:grid;place-items:center;width:132px;height:132px;border-radius:50%;margin-bottom:20px;position:relative}
+.care i::after{content:"";width:40px;height:40px;border-radius:50%;background:var(--c)}
+.care i::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--c);opacity:.28}
+.js .care i::before{transform:scale(.3);opacity:0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity 1s}
+.js .care.in i::before{transform:none;opacity:.28}
+.r460{grid-template-columns:1fr 460px}
+.care2{max-width:460px;justify-self:end;width:100%}
+.care2 .crop{border-radius:36px;box-shadow:0 24px 60px -24px rgba(42,58,48,.35)}
+.s3 .w{display:grid;grid-template-columns:1fr 400px;gap:80px;align-items:end;min-height:920px}
+.s3 .txt{align-self:center;padding-bottom:120px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:52px}
+.three h2{font-size:clamp(26px,2.5vw,36px)}
+.three .lead{font-size:17px;margin-top:20px}
+.three .col{display:flex;flex-direction:column}
+.three .ph{width:380px;max-width:100%;margin:auto auto 0;padding:0}
+.three .lead{min-height:7.5em}
+.three .phw{margin-top:auto;padding-top:60px;display:flex;justify-content:center}
+.price .pcard.free .phead .pp,.price .pcard.pro .phead .pp{font-size:22px}
+.once{display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center;background:#E2E8D8;border-radius:28px;padding:28px 40px;margin-top:24px}
+.once b{font-size:20px}.once span{font-size:18px;opacity:.85}.once em{font-style:normal;font-weight:700;font-size:26px}
+.terms a{color:inherit}
+.closing{text-align:center;padding-top:220px}
+.closing .badge{margin-top:40px}
+.closing .w{padding-bottom:240px}
+.ledge{height:64px;background:linear-gradient(#C8B79C 0 18px,#DCD6C6 18px 64px)}
+.closing .foot{padding-top:20px}
+.xsec{padding-top:40px;padding-bottom:110px}
+@media (prefers-reduced-motion:reduce){.js .care i::before{transition:none;transform:none;opacity:.28}}
+@media (max-width:820px){
+ .hero .w,.s3 .w{grid-template-columns:1fr;gap:40px;min-height:0;padding-top:20px}
+ .hero .txt,.s3 .txt{padding-bottom:0}
+ .shelf .ph{width:min(72vw,320px);justify-self:center}
+ .care{gap:16px}.care i{width:92px;height:92px}.care div{font-size:16px}
+ .care2{justify-self:center}
+ .three{grid-template-columns:1fr;gap:96px}
+ .three .lead{min-height:0}
+ .three .phw{margin-top:32px;position:relative;padding-bottom:64px}
+ .three .phw::before{content:"";position:absolute;left:-24px;right:-24px;bottom:46px;height:18px;background:#C8B79C;z-index:1}
+ .three .phw::after{content:"";position:absolute;left:-24px;right:-24px;bottom:0;height:46px;background:#DCD6C6}
+ .three .ph{width:min(72vw,320px);position:relative;z-index:2}
+ .s4.shelf::before,.s4.shelf::after{display:none}
+ .s4.shelf{padding-bottom:40px}
+ .once{grid-template-columns:1fr;gap:6px;padding:24px}
+ .r460{grid-template-columns:1fr}
+ .phead{flex-direction:column;align-items:flex-start;gap:6px}
+}
+h1,h2,h3,.h1,.h2,.h3{letter-spacing:0}body{word-break:normal;overflow-wrap:break-word}</style>
+<script>
+if(!/still/.test(location.search))document.documentElement.classList.add('js');
+addEventListener('DOMContentLoaded',()=>{
+ const io=new IntersectionObserver(es=>{for(const x of es){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}},{rootMargin:'0px 0px -12% 0px'});
+ document.querySelectorAll('[data-r],[data-in]').forEach(el=>io.observe(el));
+});
+</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -253,88 +325,70 @@
  ]
 }
 </script>
+<body class="lp-bogday">
 
-<nav class="nav"><div class="nav-inner"><img src="img/icon.png" alt="">Bogday<a class="lang" href="ja/">日本語</a></div></nav>
-
-<section class="wrap hero">
-  <div>
-    <h1><span class="lead">Grow flytraps</span> <span class="nb">by your window.</span></h1>
-    <p class="sub">A Venus flytrap, pitcher plants and butterworts on a windowsill. Care for them once a day, and the bugs come on their own.</p>
-    <a class="badge" href="https://apps.apple.com/app/id6843998904?pt=129250766&ct=lp-bogday-en&mt=8"><img src="img/badge_en.svg" alt="Download on the App Store"></a>
-    <ul class="facts"><li>No ads</li><li>Plants never die</li><li>Real seasons</li></ul>
+<header class="l hero shelf">
+ <nav class="nav "><a class="nav-app" href="./"><img src="../../icons/bogday.png" alt="" width="36" height="36"><span class="sf">Bogday</span></a><a class="nav-lang sf" href="ja/" hreflang="ja">日本語</a></nav>
+ <div class="w">
+  <div class="txt" data-r>
+   <h1>Grow flytraps<br>by your window.</h1>
+   <p class="lead">A Venus flytrap, pitcher plants and butterworts on your windowsill. Care for them once a day, and the bugs come on their own.</p>
+   <ul class="tags"><li>No ads</li><li>Plants never die</li><li>Real seasons</li></ul>
+   <a class="badge " href="https://apps.apple.com/app/id6843998904?pt=129250766&ct=lp-bogday-en&mt=8"><img src="img/badge_en.svg" alt="Download on the App Store" width="163" height="54"></a>
   </div>
-  <div class="device"><img src="img/s2_en.jpg" alt="A windowsill of carnivorous plants in Bogday, summer"></div>
-</section>
+  <figure class="ph "><img src="img/lp2/s2_en.jpg" alt="The Bogday windowsill screen" loading="lazy" decoding="async"></figure>
+ </div>
+</header>
 
-<section class="statement">
-  <p><span class="lead">Water, sun and the tray.</span> Once a day.</p>
-</section>
-
-<section class="wrap split">
-  <div class="text">
-    <h2><span class="lead">The bugs come</span> <span class="nb">on their own.</span></h2>
-    <p>Watch each plant catch ants, flies, spiders and gnats. Start with one pot; a new one arrives every 7 days.</p>
+<section class="sec d">
+ <div class="w row r460">
+  <div data-r>
+   <h2>Water, sun and the tray.<br>Once a day.</h2>
+   <div class="care" data-in><div><i style="--c:#8FB3C4;"></i>Water</div><div><i style="--c:#D9B860;"></i>Sun</div><div><i style="--c:#B5704F;"></i>Tray</div></div>
   </div>
-  <div class="device"><img src="img/s1_en.jpg" alt="" loading="lazy"></div>
+  <div class="care2"><div class="crop " style="aspect-ratio:600/861;background-image:url(img/lp2/s2_en.jpg);background-size:100.000% auto;background-position:0.000% 176.749%;" role="img" aria-label=""></div></div>
+ </div>
 </section>
-<section class="wrap split rev">
-  <div class="text">
-    <h2><span class="lead">Your plants</span> <span class="nb">keep a diary.</span></h2>
-    <p>Five personalities, each with its own voice. Read what each plant writes about its day.</p>
+
+<section class="l s3 shelf">
+ <div class="w">
+  <div class="txt" data-r>
+   <h2>The bugs come<br>on their own.</h2>
+   <p class="lead">Watch your plants catch ants, flies, spiders and gnats.<br>Start with one pot; a new one arrives every 7 days.</p>
   </div>
-  <div class="device"><img src="img/s3_en.jpg" alt="" loading="lazy"></div>
-</section>
-<section class="wrap split">
-  <div class="text">
-    <h2><span class="lead">In winter,</span> <span class="nb">they really sleep.</span></h2>
-    <p>The plants follow the real seasons of your hemisphere. Flytraps and Sarracenia sleep through winter, and butterworts switch to winter leaves.</p>
-  </div>
-  <div class="device"><img src="img/s4_en.jpg" alt="" loading="lazy"></div>
-</section>
-<section class="wrap split rev">
-  <div class="text">
-    <h2><span class="lead">Cross them.</span> <span class="nb">Raise your own.</span></h2>
-    <p>Cross two plants and raise the seedlings. Fill a field guide of plants and the creatures that visit them.</p>
-  </div>
-  <div class="device"><img src="img/s5_en.jpg" alt="" loading="lazy"></div>
+  <figure class="ph "><img src="img/lp2/s1_en.jpg" alt="A Venus flytrap catching a bug" loading="lazy" decoding="async"></figure>
+ </div>
 </section>
 
-<section class="wrap pricing three">
-  <h2>Pricing, plainly</h2>
-  <div class="plan"><h3>Free</h3><p class="note">No ads.</p><ul><li>One pot to start, and a new one every 7 days</li><li>Care once a day: water, sun and the tray</li><li>Bugs to watch, and a diary for every plant</li><li>Cross two plants and raise the seedlings</li><li>A field guide of plants and visiting creatures</li></ul></div>
-  <div class="plan"><h3>Grower<span class="price">$3.99/mo · $24.99/yr</span></h3><p class="note">Monthly or yearly.</p><ul><li>More tools and more kinds of bugs</li><li>2 cross slots</li><li>A rare visitor every week</li><li>Medium and Lock Screen widgets</li><li>Export the diary and plant cards</li></ul></div>
-  <div class="plan"><h3>Greenhouse Keeper<span class="price">$4.99/mo · $29.99/yr</span></h3><p class="note">Monthly or yearly.</p><ul><li>Everything in Grower</li><li>A Nepenthes greenhouse</li><li>3 cross slots</li><li>Pick one cultivar seedling every month</li><li>Redecorate the windowsill: 10 windows, summer and winter</li></ul></div>
-  <div class="extra"><h3>One-time purchase</h3><ul><li>Flytrap cultivar shelf: 6 named cultivars ($3.99)</li></ul></div>
-  <p class="terms">Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Payment is charged to your Apple Account. Manage or cancel anytime in your Apple Account settings. <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a> · <a href="../../privacy/bogday/">Privacy Policy</a></p>
+<section class="d s4 shelf" style="padding-top:120px">
+ <div class="w three"><div class="col" data-r style="transition-delay:0.00s"><h2>Your plants<br>keep a diary.</h2><p class="lead">Five personalities, each with its own voice. Read what each plant writes about its day.</p><div class="phw"><figure class="ph "><img src="img/lp2/s3_en.jpg" alt="A plant's diary screen" loading="lazy" decoding="async"></figure></div></div><div class="col" data-r style="transition-delay:0.15s"><h2>In winter,<br>they really sleep.</h2><p class="lead">The seasons follow the real calendar of your hemisphere. Flytraps and Sarracenia sleep through winter, and butterworts switch to winter leaves.</p><div class="phw"><figure class="ph "><img src="img/lp2/s4_en.jpg" alt="The windowsill in winter" loading="lazy" decoding="async"></figure></div></div><div class="col" data-r style="transition-delay:0.30s"><h2>Cross them.<br>Raise your own.</h2><p class="lead">Cross two plants and raise the seedlings. Fill a field guide of plants and the creatures that visit them.</p><div class="phw"><figure class="ph "><img src="img/lp2/s5_en.jpg" alt="The cross-breeding screen" loading="lazy" decoding="async"></figure></div></div></div>
 </section>
 
-<section class="wrap faq">
-  <h2>Questions people ask</h2>
-  <div class="q"><b>Can my plant die if I forget?</b><span>No. Plants in Bogday never die. If you skip care, they are a little less lively for a few days.</span></div>
-  <div class="q"><b>Why is my plant asleep?</b><span>Flytraps and Sarracenia go dormant in winter, as they do in the wild. They wake up in spring.</span></div>
-  <div class="q"><b>Why can&#x27;t I cross two plants?</b><span>Only plants of the same kind can be crossed. Each cross uses a slot until you pick a seedling.</span></div>
-  <div class="q"><b>Is any of my data sent anywhere?</b><span>No. Your garden stays on your iPhone. See the <a href="../../privacy/bogday/">Privacy Policy</a>.</span></div>
-  <div class="q"><b>I subscribed on another iPhone.</b><span>Open the Shop in the app and tap Restore purchases.</span></div>
-  <div class="q"><b>How do I cancel my subscription?</b><span>Open the iPhone Settings app › your name › Subscriptions.</span></div>
-  <div class="q"><b>How can I contact you?</b><span>Email minariapps@gmail.com.</span></div>
+<section class="sec l">
+ <div class="w">
+  <h2 class="h3">Pricing, plainly</h2>
+  <div class="price "><div class="pcard free"><div class="phead"><b>Grower</b><b class="pp">$3.99/mo · $24.99/yr</b></div><ul><li>More tools and more kinds of bugs</li><li>2 cross slots</li><li>A rare visitor every week</li><li>Medium and Lock Screen widgets</li><li>Export the diary and plant cards</li></ul></div><div class="pcard pro"><div class="phead"><b>Greenhouse Keeper</b><b class="pp">$4.99/mo · $29.99/yr</b></div><ul><li>Everything in Grower</li><li>A Nepenthes greenhouse</li><li>3 cross slots</li><li>Pick one cultivar seedling every month</li><li>Redecorate the windowsill (10 windows, summer and winter)</li></ul></div></div><div class="once"><b>One-time purchase</b><span>Flytrap cultivar shelf: 6 named cultivars</span><em>$3.99</em></div><p class="terms">Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Payment is charged to your Apple Account. Manage or cancel anytime in your Apple Account settings.<br><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a> · <a href="../../privacy/bogday/">Privacy Policy</a></p>
+ </div>
 </section>
 
-<section class="wrap xapps">
-  <h2>More apps</h2>
-  <ul>
-    <li><a href="../../apps/shinkai/"><img src="../../icons/shinkai.png" alt="" loading="lazy"><span><b>Stilldeep</b>Keep animals of the deep sea</span></a></li>
-    <li><a href="../../apps/dinosaur/"><img src="../../icons/dinosaur.png" alt="" loading="lazy"><span><b>Bonewalk</b>Walk, and fossils turn up</span></a></li>
-    <li><a href="../../apps/leafday/"><img src="../../icons/leafday.png" alt="" loading="lazy"><span><b>Leafday</b>Which plants need water today</span></a></li>
-    <li><a href="../../apps/whichbloom/"><img src="../../icons/whichbloom.png" alt="" loading="lazy"><span><b>Whichbloom</b>Pollen, plant by plant</span></a></li>
-    <li><a href="../../apps/petalbook/"><img src="../../icons/petalbook.png" alt="" loading="lazy"><span><b>Petalbook</b>Fold a flower into the book</span></a></li>
-  </ul>
-  <p class="all"><a href="../../">All apps</a></p>
+<section class="sec l" style="padding-top:0">
+ <div class="w"><div class="faq "><h2 class="h3">Questions people ask</h2><details class="q"><summary>Can my plant die if I forget?</summary><p>No. Plants in Bogday never die. If you skip care, they are a little less lively for a few days.</p></details><details class="q"><summary>Why is my plant asleep?</summary><p>Flytraps and Sarracenia go dormant in winter, as they do in the wild. They wake up in spring.</p></details><details class="q"><summary>Why can&#x27;t I cross two plants?</summary><p>Only plants of the same kind can be crossed. Each cross uses a slot until you pick a seedling.</p></details><details class="q"><summary>Is any of my data sent anywhere?</summary><p>No. Your garden stays on your iPhone. See the Privacy Policy.</p></details><details class="q"><summary>I subscribed on another iPhone.</summary><p>Open the Shop in the app and tap Restore purchases.</p></details><details class="q"><summary>How do I cancel my subscription?</summary><p>Open the iPhone Settings app › your name › Subscriptions.</p></details><details class="q"><summary>How can I contact you?</summary><p>Email minariapps@gmail.com.</p></details></div></div>
 </section>
 
-<section class="closing">
-  <p><span class="lead">A quiet garden</span> on your windowsill.</p>
-  <a class="badge" href="https://apps.apple.com/app/id6843998904?pt=129250766&ct=lp-bogday-en&mt=8"><img src="img/badge_en.svg" alt="Download on the App Store"></a>
+<section class="l xsec">
+ <div class="w">
+  <h2 class="h3" style="font-size:28px">More apps</h2>
+  <ul class="xa xa-chips "><li><a href="../savebar/"><img src="../../icons/savebar.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Savebar</span></a></li><li><a href="../datto/"><img src="../../icons/datto.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Datto</span></a></li><li><a href="../kotoba/"><img src="../../icons/kotoba.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Kotoba</span></a></li><li><a href="../mantel/"><img src="../../icons/mantel.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Mantel</span></a></li><li><a href="../bookspine/"><img src="../../icons/bookspine.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Bookspine</span></a></li><li><a href="../museday/"><img src="../../icons/museday.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Museday</span></a></li><li><a href="../todayboard/"><img src="../../icons/todayboard.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Todayboard</span></a></li><li><a href="../threeline/"><img src="../../icons/threeline.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Threeline</span></a></li><li><a href="../leafday/"><img src="../../icons/leafday.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Leafday</span></a></li><li><a href="../feelboard/"><img src="../../icons/feelboard.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Feelboard</span></a></li><li><a href="../weeklybump/"><img src="../../icons/weeklybump.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Petalweek</span></a></li><li><a href="../rowmark/"><img src="../../icons/rowmark.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Rowmark</span></a></li><li><a href="../nightwick/"><img src="../../icons/nightwick.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Nightwick</span></a></li><li><a href="../driftfall/"><img src="../../icons/driftfall.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Driftfall</span></a></li><li><a href="../classicallog/"><img src="../../icons/classicallog.png" alt="" loading="lazy" width="28" height="28"><span class="sf">ClassicalLog</span></a></li><li><a href="../slowdial/"><img src="../../icons/slowdial.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Slowdial</span></a></li><li><a href="../farwalk/"><img src="../../icons/farwalk.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Farwalk</span></a></li><li><a href="../ukiyobook/"><img src="../../icons/ukiyobook.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Ukiyobook</span></a></li><li><a href="../backlabel/"><img src="../../icons/backlabel.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Backlabel</span></a></li><li><a href="../petalbook/"><img src="../../icons/petalbook.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Petalbook</span></a></li><li><a href="../awayglass/"><img src="../../icons/awayglass.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Awayglass</span></a></li><li><a href="../star/"><img src="../../icons/star.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Star</span></a></li><li><a href="../aurora/"><img src="../../icons/aurora.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Northwatch</span></a></li><li><a href="../shinkai/"><img src="../../icons/shinkai.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Stilldeep</span></a></li><li><a href="../noodlepass/"><img src="../../icons/noodlepass.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Noodlepass</span></a></li><li><a href="../whichbloom/"><img src="../../icons/whichbloom.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Whichbloom</span></a></li><li><a href="../dinosaur/"><img src="../../icons/dinosaur.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Bonewalk</span></a></li><li><a href="../giftline/"><img src="../../icons/giftline.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Giftline</span></a></li><li><a href="../saypost/"><img src="../../icons/saypost.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Saypost</span></a></li></ul>
+ </div>
 </section>
 
-<footer>iOS 17 or later · Made by minari · <a href="../../privacy/bogday/">Privacy Policy</a></footer>
-<p class="langs-row"><b>English</b> · <a href="ja/" hreflang="ja">日本語</a></p>
+<section class="d closing">
+ <div class="w" data-r>
+  <h2>Care once a day.<br>One pot by the window.</h2>
+  <a class="badge " href="https://apps.apple.com/app/id6843998904?pt=129250766&ct=lp-bogday-en&mt=8"><img src="img/badge_en.svg" alt="Download on the App Store" width="163" height="54"></a>
+ </div>
+ <div class="ledge"></div>
+ <footer class="foot "><p>Made by minari · <a href="../../privacy/bogday/">Privacy Policy</a> · <a href="mailto:minariapps@gmail.com">Contact</a> · <a href="../../">All apps</a></p><p class="langs-row"><b>English</b> · <a href="ja/" hreflang="ja">日本語</a></p></footer>
+</section>
+
+</body>

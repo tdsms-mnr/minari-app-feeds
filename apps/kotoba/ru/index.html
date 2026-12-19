@@ -38,108 +38,153 @@
 <link rel="alternate" hreflang="vi" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/kotoba/vi/">
 <link rel="alternate" hreflang="id" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/kotoba/id/">
 <link rel="alternate" hreflang="x-default" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/kotoba/">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
-  :root { --bezel:#332B24; --bg:#FAF7F2; --surface:#FFFFFF; --ink:#332B24; --dim:#6B6B6B; --track:#EFE7DB; --accent:#B0735C; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bezel:#3A3A3C; --bg:#171513; --surface:#332F2C; --ink:#EFEAE4; --dim:#A09A94; --track:#3A3A3C; --accent:#D3987E; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink);
-         font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", sans-serif;
-         -webkit-font-smoothing: antialiased; line-height:1.6; }
-  a { color:var(--accent); }
-  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
-  .nav { position:sticky; top:12px; z-index:2; display:flex; justify-content:center; padding:0 16px; }
-  .nav-inner { display:flex; align-items:center; gap:10px; padding:8px 18px 8px 10px; border-radius:999px;
-               background:color-mix(in srgb, var(--surface) 80%, transparent); backdrop-filter:blur(12px);
-               box-shadow:0 1px 8px rgba(0,0,0,.06); font-weight:600; font-size:15px; }
-  .nav img { width:28px; height:28px; border-radius:7px; }
-  .nav .lang { font-weight:400; font-size:14px; color:var(--dim); text-decoration:none; margin-left:8px; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;
+ font-weight:500;line-height:1.75;-webkit-font-smoothing:antialiased;word-break:auto-phrase;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.sf{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;letter-spacing:-.01em}
+.w{max-width:1248px;margin:0 auto;padding:0 24px;position:relative}
+h1,h2,.h1,.h2,.h3{font-weight:700;margin:0;letter-spacing:.04em;line-height:1.4}
+h1,.h1{font-size:clamp(34px,4.6vw,66px)}
+h2,.h2{font-size:clamp(25px,3.6vw,52px)}
+.h3{font-size:clamp(24px,2.8vw,40px)}
+.lead{font-size:clamp(16px,1.4vw,20px);opacity:.82;margin:24px 0 0;max-width:34em}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:28px 48px;position:relative;z-index:3}
+.nav-app{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:18px}
+.nav-app img{width:36px;height:36px;border-radius:8px}
+.nav-lang{font-size:15px;text-decoration:none;opacity:.8}
+.badge{display:inline-block;margin-top:36px}
+.badge img{height:54px;width:auto}
+.ph{margin:0;aspect-ratio:600/1304;border-radius:12.5%/5.752%;overflow:hidden;
+ box-shadow:0 24px 60px -20px rgba(0,0,0,.28);background:#000}
+.ph img{width:100%;height:100%;object-fit:cover}
+.crop{background-repeat:no-repeat;border-radius:28px}
+.sec{position:relative;padding:clamp(80px,10vw,150px) 0}
+.row{display:grid;grid-template-columns:1fr minmax(240px,380px);gap:clamp(40px,6vw,120px);align-items:center}
+.row.rev{grid-template-columns:minmax(240px,380px) 1fr}
+.row.rev>.ph,.row.rev>.vis{order:-1}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.pcard{border-radius:28px;padding:36px 40px 40px;background:var(--p-free,#fff);color:var(--p-free-ink,var(--ink))}
+.pcard.pro{background:var(--p-pro,#333);color:var(--p-pro-ink,#fff)}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:20px}
+.phead .pp{font-size:26px}
+.pcard ul{list-style:none;padding:0;margin:20px 0 0;font-size:16px;line-height:1.9;opacity:.88}
+.pnote{font-size:13px;opacity:.65;margin:14px 0 0}
+.terms{font-size:13px;opacity:.7;margin:20px 0 0;line-height:1.8}
+.xa{list-style:none;margin:40px 0 0;padding:0}
+.xa a{text-decoration:none}
+.xa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:28px 12px}
+.xa-grid a{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;text-align:center}
+.xa-grid img{width:64px;height:64px;border-radius:14px;box-shadow:0 0 0 .5px rgba(0,0,0,.1)}
+.xa-chips{display:flex;flex-wrap:wrap;gap:12px}
+.xa-chips a{display:flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--chip,#fff);font-size:14px;font-weight:600}
+.xa-chips img{width:28px;height:28px;border-radius:7px}
+.xa-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 32px}
+.xa-list a{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule,rgba(0,0,0,.1));font-size:14px}
+.xa-list img{width:44px;height:44px;border-radius:10px}
+.xa-list b{display:block;font-size:16px}
+.xa-list span{opacity:.75}
+.xa-list b{opacity:1}
+.faq{max-width:860px;margin:0 auto}
+.faq .q{border-top:1px solid var(--rule,rgba(0,0,0,.12));padding:20px 0}
+.faq .q:last-of-type{border-bottom:1px solid var(--rule,rgba(0,0,0,.12))}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;position:relative;padding-right:32px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:-2px;font-size:22px;font-weight:400;opacity:.6}
+.faq details[open] summary::after{content:"−"}
+.faq .q p{margin:10px 0 0;opacity:.8;font-size:16px}
+.faq h2{margin-bottom:32px}
+.faq .guides{margin:24px 0 0;font-size:15px}
+.foot{text-align:center;font-size:13px;padding:40px 24px 24px;opacity:.8}
+.foot p{margin:0 0 8px}
+.foot a{text-decoration:none}
+.foot .langs-row{opacity:.8}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+/* 出てくる動き（JS が html に .js を付けたときだけ） */
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js [data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none;transition:none}}
+@media (max-width:820px){
+ .nav{padding:20px 20px}
+ .row,.row.rev{grid-template-columns:1fr;gap:48px}
+ .row>.ph,.row.rev>.ph{width:min(72vw,320px);justify-self:center}
+ .row.rev>.ph,.row.rev>.vis{order:0}
+ .price{grid-template-columns:1fr}
+ .pcard{padding:28px 24px 32px}
+ .xa-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:22px 8px}
+ .xa-grid img{width:56px;height:56px;border-radius:12px}
+ .xa-grid a{font-size:11px}
+ .badge img{height:48px}
+ p br{display:none}
+}
 
-  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center; padding-top:56px; padding-bottom:80px; }
-  h1 { font-size:52px; line-height:1.15; font-weight:700; letter-spacing:-0.03em; margin:0 0 24px; }
-  .lead { color:var(--accent); }
-  .sub { font-size:18px; color:var(--dim); margin:0 0 32px; max-width:30em; }
-  .badge { display:inline-block; }
-  .badge img { height:54px; display:block; }
-  .facts { display:flex; flex-wrap:wrap; gap:8px; margin:28px 0 0; padding:0; list-style:none; }
-  .facts li { font-size:14px; padding:6px 12px; border-radius:999px; background:var(--track); }
-
-  .device { width:100%; max-width:300px; aspect-ratio:1206/2622; border:10px solid var(--bezel); border-radius:52px;
-            overflow:hidden; box-shadow:0 30px 60px -20px rgba(60,40,20,.35); background:#000; justify-self:center; }
-  .device img { width:100%; height:100%; object-fit:cover; display:block; }
-
-  .statement { text-align:center; padding:96px 24px; }
-  .statement p { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 auto; max-width:22em; }
-
-  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; padding-bottom:96px; }
-  .card { background:var(--surface); border-radius:32px; overflow:hidden; display:flex; flex-direction:column; }
-  .card .shot { background:var(--track); padding:32px 32px 0; display:flex; justify-content:center; align-items:flex-start;
-                height:380px; overflow:hidden; }
-  .card .shot.bottom { align-items:flex-end; padding:0 32px 32px; }
-  .card .shot .device { max-width:210px; border-width:7px; border-radius:36px; box-shadow:0 20px 40px -20px rgba(60,40,20,.35); }
-  .card .shot .watch { width:200px; aspect-ratio:416/496; border:10px solid var(--bezel); border-radius:48px; overflow:hidden;
-                       background:#000; margin-top:40px; box-shadow:0 20px 40px -20px rgba(60,40,20,.35); }
-  .card .shot .watch img { width:100%; display:block; }
-  .card p { margin:0; padding:24px 28px 28px; font-size:17px; color:var(--dim); }
-  .card p b { color:var(--ink); font-weight:600; }
-  .pro { display:inline-block; font-size:12px; font-weight:600; color:var(--accent); border:1px solid currentColor;
-         border-radius:999px; padding:1px 8px; margin-left:6px; vertical-align:2px; }
-
-  .split { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; padding-bottom:96px; }
-  .split.rev .text { order:2; }
-  h2 { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 0 20px; }
-  .split .text p { font-size:18px; color:var(--dim); margin:0; max-width:28em; }
-
-  .pricing { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding-bottom:96px; }
-  .pricing h2 { grid-column:1/-1; text-align:center; margin-bottom:12px; }
-  .plan { background:var(--surface); border-radius:32px; padding:32px; }
-  .plan h3 { font-size:22px; letter-spacing:-0.02em; margin:0 0 4px; }
-  .plan .note { color:var(--dim); margin:0 0 16px; font-size:15px; }
-  .plan ul { margin:0; padding-left:1.1em; }
-  .plan li { margin:.35em 0; }
-
-  .faq { max-width:760px; padding-bottom:96px; }
-  .faq h2 { text-align:center; margin-bottom:32px; }
-  .faq .q { border-top:1px solid var(--track); padding:20px 0; }
-  .faq .q:last-child { border-bottom:1px solid var(--track); }
-  .faq .q b { display:block; font-weight:600; margin-bottom:4px; }
-  .faq .q span { color:var(--dim); }
-
-  .closing { text-align:center; padding:32px 24px 96px; }
-  .closing p { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 auto 32px; max-width:18em; }
-  footer { text-align:center; color:var(--dim); font-size:14px; padding:0 24px 48px; }
-
-  @media (max-width: 820px) {
-    .wrap { padding:0 16px; }
-    .hero, .split, .pricing { grid-template-columns:1fr; gap:40px; }
-    .hero { padding-top:48px; padding-bottom:64px; }
-    .split.rev .text { order:0; }
-    h1 { font-size:40px; }
-    h2, .statement p, .closing p { font-size:30px; }
-    .statement { padding:64px 16px; }
-    .cards { grid-template-columns:1fr; padding-bottom:64px; }
-    .split, .pricing, .faq { padding-bottom:64px; }
-    .device { max-width:260px; }
-  }
-</style>
-<style>
-  :lang(ja) h1, :lang(ja) h2, :lang(ja) .statement p, :lang(ja) .closing p { letter-spacing:0.01em; line-height:1.35; }
-  :lang(ja) h1 { font-size:46px; }
-  @media (max-width: 820px) { :lang(ja) h1 { font-size:30px; } :lang(ja) h2, :lang(ja) .statement p, :lang(ja) .closing p { font-size:26px; } }
-  :lang(ja) body { word-break:auto-phrase; }
-  :lang(ko) body { word-break:keep-all; }
-  :lang(zh-Hans) .statement .nb { display:inline; }
-  :lang(zh-Hans) .statement p { text-wrap:balance; }
-  :lang(zh-Hans) body { font-family:-apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; }
-  :lang(zh-Hans) h1, :lang(zh-Hans) h2, :lang(zh-Hans) .statement p, :lang(zh-Hans) .closing p { letter-spacing:0.01em; line-height:1.35; }
-  .nb { display:inline-block; }
-  .plan h3 .price { font-weight:400; color:var(--dim); margin-left:8px; }
-  .tile { width:100%; max-width:360px; justify-self:center; border-radius:40px; overflow:hidden;
-          box-shadow:0 30px 60px -20px rgba(60,40,20,.35); }
-  .tile img { width:100%; display:block; }
-  .pricing .limit { grid-column:1/-1; text-align:center; color:var(--dim); margin:4px 0 0; font-size:15px; }
-</style>
+:root{--bg:#FAF7F2;--ink:#332B24;--iv:#EFE7DB}
+body{background:var(--bg)}
+.hero{text-align:center;padding:0 0 120px}
+.hero .nav{padding:44px 80px}
+.hero h1{margin-top:60px;font-size:clamp(32px,5vw,72px)}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:32px}
+.tags span{height:41px;padding:0 22px;border-radius:24px;background:var(--iv);font-weight:700;font-size:16px;display:flex;align-items:center}
+.tags span.on{background:#B0735C;color:#fff}
+.hero .badge{margin-top:40px}
+.cards{padding:0 40px 40px}
+.card{position:relative;border-radius:56px;padding:60px 72px 124px;margin-top:-64px;box-shadow:0 -12px 40px -16px rgba(0,0,0,.18);color:#fff}
+.card:first-child{margin-top:0}
+.card .src{font-size:20px;margin:0;opacity:.9}
+.card .q{font-size:clamp(28px,3.6vw,52px);font-weight:700;margin:8px 0 0;line-height:1.4;letter-spacing:.04em}
+.card.lt{color:var(--ink)}
+.card .lead{opacity:.9}
+.js .card{transform:translateY(60px);opacity:.0;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.js .card.in{transform:none;opacity:1}
+.card .row{grid-template-columns:1fr minmax(260px,500px);align-items:start}
+.card .ph{border-radius:12.5%/5.752%;box-shadow:0 30px 60px -24px rgba(0,0,0,.35)}
+.fan{position:relative;height:520px;max-width:700px;margin:-120px 0 0 auto}
+.fan i,.fan .top{position:absolute;left:50%;top:40px;width:520px;height:355px;margin-left:-260px;border-radius:43px;
+ box-shadow:0 10px 30px -12px rgba(0,0,0,.25);transform-origin:30% 100%;transition:transform 1.1s cubic-bezier(.3,1,.3,1)}
+.js .fan:not(.in) i{transform:none!important}
+.fan .top{background:var(--iv);color:var(--ink);padding:40px 44px;text-align:left}
+.fan .top small{font-size:17.7px;display:block}
+.fan .top b{font-size:42.5px;line-height:1.4;display:block;margin-top:10px}
+.price{margin-top:36px}
+.pcard{border-radius:36px}
+.pcard.free{background:#fff;color:var(--ink)}
+.pcard.free ul{color:#6B6B6B;opacity:1}
+.pcard.pro{background:var(--ink)}
+.pcard.pro ul{color:var(--iv);opacity:1}
+.phead b{font-size:24px}.phead .pp{font-size:32px}
+.xtags{list-style:none;padding:0;margin:44px 0 0;display:flex;flex-wrap:wrap;gap:14px}
+.xtags a{display:flex;align-items:center;gap:12px;height:60px;padding:0 22px 0 8px;border-radius:32px;background:#FAF7F2;color:var(--ink);text-decoration:none;font-weight:600;font-size:17px}
+.xtags img{width:44px;height:44px;border-radius:11px}
+.card.close{text-align:center;padding-bottom:80px}
+.card.close h2{font-size:clamp(30px,4.4vw,64px)}
+.card.close .badge{margin-top:40px}
+.after{padding:40px 24px 0}
+@media (max-width:820px){
+ .hero .nav{padding:20px}
+ .cards{padding:0 10px 20px}
+ .card{border-radius:32px;padding:36px 22px 90px;margin-top:-40px;overflow:hidden}
+ .card .src{font-size:15px}
+ .card .row{grid-template-columns:1fr}.card .row>.ph{width:min(72vw,300px);justify-self:center}
+ .fan{height:330px;margin:20px auto 0;max-width:300px}
+ .fan i,.fan .top{width:300px;height:205px;margin-left:-150px;border-radius:26px}
+ .fan .top{padding:22px 24px}.fan .top small{font-size:12px}.fan .top b{font-size:24px}
+ .xtags a{height:48px;font-size:15px}.xtags img{width:34px;height:34px}
+ .phead b{font-size:20px}.phead .pp{font-size:26px}
+}
+h1,h2,h3,.h1,.h2,.h3{letter-spacing:0}body{word-break:normal;overflow-wrap:break-word}</style>
+<script>
+if(!/still/.test(location.search))document.documentElement.classList.add('js');
+addEventListener('DOMContentLoaded',()=>{
+ const io=new IntersectionObserver(es=>{for(const x of es){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}},{rootMargin:'0px 0px -12% 0px'});
+ document.querySelectorAll('[data-r],[data-in]').forEach(el=>io.observe(el));
+});
+</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -261,87 +306,23 @@
  ]
 }
 </script>
+<body class="lp-kotoba">
 
-<nav class="nav"><div class="nav-inner"><img src="../img/icon.png" alt="">Kotoba<a class="lang" href="../ja/">日本語</a></div></nav>
+<header class="hero">
+ <nav class="nav "><a class="nav-app" href="./"><img src="../../../icons/kotoba.png" alt="" width="36" height="36"><span class="sf">Kotoba</span></a><a class="nav-lang sf" href="../" hreflang="en">English</a></nav>
+ <div class="w">
+  <h1>Слова, которые хочется помнить, —<br>всегда на виду.</h1>
+  <div class="tags"><span class="on">Все</span><span>#Девиз</span><span>#Работа</span><span>#Привычки</span><span>#Отдых</span></div>
+  <a class="badge " href="https://apps.apple.com/app/id6796988697?pt=129250766&ct=lp-kotoba-ru&mt=8"><img src="../img/badge_en.svg" alt="Загрузите в App Store" width="163" height="54"></a>
+ </div>
+</header>
+<div class="cards"><section class="card " data-in style="background:#6F5B4E;z-index:1"><p class="src">Девиз · Пословица</p><p class="q">Где хотенье, там и уменье</p></section><section class="card " data-in style="background:#C0775C;z-index:2"><p class="src">Работа · Пословица</p><p class="q">Тише едешь — дальше будешь</p></section><section class="card " data-in style="background:#7C8C6E;z-index:3"><div class="row"><div><p class="src">Экран «Домой» · Экран блокировки</p><h2 class="q">Фраза, которая поддержит, —<br>там, куда вы смотрите каждый день.</h2>
+          <p class="lead" style="margin-top:56px">Закрепите любимую фразу в виджете.<br>Коснитесь, чтобы открыть её в приложении.</p></div>
+          <figure class="ph "><img src="../img/lp2/home_en.jpg" alt="Экран «Домой» с виджетом Kotoba" loading="lazy" decoding="async"></figure></div></section><section class="card lt" data-in style="background:#E8D5C8;z-index:4"><p class="src">Источник · Теги · Фон</p><h2 class="q">Источник, теги, цвет —<br>всё на ваш вкус.</h2>
+          <p class="lead" style="margin-top:56px">Сохраняйте фразы с источником или автором, тегами и цветом фона.<br>Фильтруйте по тегу, ищите по ключевому слову.</p>
+          <div class="fan" data-in><i style="background:#6F5B4E;transform:rotate(-46deg)"></i><i style="background:#C0775C;transform:rotate(-42deg)"></i><i style="background:#B98E8C;transform:rotate(-38deg)"></i><i style="background:#7C8C6E;transform:rotate(-34deg)"></i><i style="background:#6B6B47;transform:rotate(-29deg)"></i><i style="background:#A8998A;transform:rotate(-25deg)"></i><i style="background:#6E5566;transform:rotate(-21deg)"></i><i style="background:#3E4C5E;transform:rotate(-17deg)"></i><i style="background:#3A3A3C;transform:rotate(-13deg)"></i><i style="background:#E8D5C8;transform:rotate(-8deg)"></i><i style="background:#CAD2BE;transform:rotate(-4deg)"></i><div class="top"><small>Отдых · Пословица</small><b>Утро вечера<br>мудренее</b></div></div></section><section class="card lt" data-in style="background:#EFE7DB;z-index:5"><p class="src">Цены — просто и честно</p><h2 class="q">До 20 — бесплатно навсегда.</h2>
+          <div class="price "><div class="pcard free"><div class="phead"><b>Бесплатно</b><b class="pp">0 ₽</b></div><ul><li>До 20 фраз</li><li>Любимая фраза — в виджете</li><li>Фильтр по тегу, поиск по ключевому слову</li><li>Без рекламы, уведомлений и аккаунта</li></ul></div><div class="pcard pro"><div class="phead"><b>Kotoba Pro</b><b class="pp">449 ₽</b></div><ul><li>Сколько угодно фраз</li><li>Сколько угодно виджетов</li><li>Новая каждый час, день или неделю</li><li>Разовая покупка, без подписки</li></ul></div></div>
+          <div style="margin-top:56px"><div class="faq "><h2 class="h3">Частые вопросы</h2><details class="q"><summary>Есть ли виджет для iPhone, который показывает мои собственные слова или любой текст на экране «Домой»?</summary><p>Да. Kotoba — виджет с любым текстом: напишите что угодно — девиз, строку из книги, обещание самому себе — и закрепите на экране «Домой» или экране блокировки. Двадцать фраз бесплатно, одна из них — в ваших виджетах, а Pro — разовая покупка, а не подписка.</p></details><details class="q"><summary>Есть ли виджет с цитатами для iPhone без подписки?</summary><p>Да. Kotoba Pro — разовая покупка, а не подписка. Двадцать фраз бесплатны навсегда, одна из них — в ваших виджетах, без рекламы и без аккаунта.</p></details><details class="q"><summary>Как поместить свою цитату или любимые слова на экран «Домой» iPhone?</summary><p>Сохраните фразу в Kotoba, добавьте виджет Kotoba на экран «Домой» и выберите, какую фразу он показывает. Есть маленький, средний и большой виджеты для экрана «Домой» и три стиля для экрана блокировки.</p></details><details class="q"><summary>Есть ли приложение с цитатами без ленты и без уведомлений?</summary><p>Kotoba показывает одну фразу, которую вы выбрали сами, там, куда вы и так смотрите. Здесь нет ленты для прокрутки, и приложение никогда не присылает уведомлений. С Pro каждый час, каждый день или каждую неделю может появляться новая фраза из вашей собственной коллекции.</p></details><details class="q"><summary>Можно ли показать строку из книги или девиз на экране блокировки?</summary><p>Да. Любую сохранённую фразу — строку из книги или фильма, девиз, обещание самому себе — можно закрепить в виджете на экране блокировки так же, как на экране «Домой».</p></details><details class="q"><summary>Нужен ли аккаунт? Где хранятся мои фразы?</summary><p>Аккаунт не нужен. Ваши фразы остаются на устройстве и никуда не отправляются. При смене телефона их можно экспортировать как текст или как файл резервной копии.</p></details><p class="guides"><a href="../guide/home-screen-quote/">Пошаговая инструкция</a></p></div></div></section><section class="card " data-in style="background:#3E4C5E;z-index:6"><h2 class="q">Другие приложения</h2><ul class="xtags"><li><a href="../../savebar/ru/"><img src="../../../icons/savebar.png" alt="" loading="lazy"><span class="sf">Savebar</span></a></li><li><a href="../../datto/ru/"><img src="../../../icons/datto.png" alt="" loading="lazy"><span class="sf">Datto</span></a></li><li><a href="../../mantel/ru/"><img src="../../../icons/mantel.png" alt="" loading="lazy"><span class="sf">Mantel</span></a></li><li><a href="../../bookspine/"><img src="../../../icons/bookspine.png" alt="" loading="lazy"><span class="sf">Bookspine</span></a></li><li><a href="../../museday/ru/"><img src="../../../icons/museday.png" alt="" loading="lazy"><span class="sf">Museday</span></a></li><li><a href="../../todayboard/ru/"><img src="../../../icons/todayboard.png" alt="" loading="lazy"><span class="sf">Todayboard</span></a></li><li><a href="../../threeline/"><img src="../../../icons/threeline.png" alt="" loading="lazy"><span class="sf">Threeline</span></a></li><li><a href="../../leafday/ru/"><img src="../../../icons/leafday.png" alt="" loading="lazy"><span class="sf">Leafday</span></a></li><li><a href="../../feelboard/"><img src="../../../icons/feelboard.png" alt="" loading="lazy"><span class="sf">Feelboard</span></a></li><li><a href="../../weeklybump/"><img src="../../../icons/weeklybump.png" alt="" loading="lazy"><span class="sf">Petalweek</span></a></li><li><a href="../../rowmark/"><img src="../../../icons/rowmark.png" alt="" loading="lazy"><span class="sf">Rowmark</span></a></li><li><a href="../../nightwick/"><img src="../../../icons/nightwick.png" alt="" loading="lazy"><span class="sf">Nightwick</span></a></li><li><a href="../../driftfall/"><img src="../../../icons/driftfall.png" alt="" loading="lazy"><span class="sf">Driftfall</span></a></li><li><a href="../../classicallog/"><img src="../../../icons/classicallog.png" alt="" loading="lazy"><span class="sf">ClassicalLog</span></a></li><li><a href="../../slowdial/"><img src="../../../icons/slowdial.png" alt="" loading="lazy"><span class="sf">Slowdial</span></a></li><li><a href="../../farwalk/"><img src="../../../icons/farwalk.png" alt="" loading="lazy"><span class="sf">Farwalk</span></a></li><li><a href="../../ukiyobook/"><img src="../../../icons/ukiyobook.png" alt="" loading="lazy"><span class="sf">Ukiyobook</span></a></li><li><a href="../../backlabel/"><img src="../../../icons/backlabel.png" alt="" loading="lazy"><span class="sf">Backlabel</span></a></li><li><a href="../../petalbook/"><img src="../../../icons/petalbook.png" alt="" loading="lazy"><span class="sf">Petalbook</span></a></li><li><a href="../../awayglass/"><img src="../../../icons/awayglass.png" alt="" loading="lazy"><span class="sf">Awayglass</span></a></li><li><a href="../../star/"><img src="../../../icons/star.png" alt="" loading="lazy"><span class="sf">Star</span></a></li><li><a href="../../aurora/"><img src="../../../icons/aurora.png" alt="" loading="lazy"><span class="sf">Northwatch</span></a></li><li><a href="../../bogday/"><img src="../../../icons/bogday.png" alt="" loading="lazy"><span class="sf">Bogday</span></a></li><li><a href="../../shinkai/"><img src="../../../icons/shinkai.png" alt="" loading="lazy"><span class="sf">Stilldeep</span></a></li><li><a href="../../noodlepass/"><img src="../../../icons/noodlepass.png" alt="" loading="lazy"><span class="sf">Noodlepass</span></a></li><li><a href="../../whichbloom/"><img src="../../../icons/whichbloom.png" alt="" loading="lazy"><span class="sf">Whichbloom</span></a></li><li><a href="../../dinosaur/"><img src="../../../icons/dinosaur.png" alt="" loading="lazy"><span class="sf">Bonewalk</span></a></li><li><a href="../../giftline/"><img src="../../../icons/giftline.png" alt="" loading="lazy"><span class="sf">Giftline</span></a></li><li><a href="../../saypost/"><img src="../../../icons/saypost.png" alt="" loading="lazy"><span class="sf">Saypost</span></a></li></ul></section><section class="card close" data-in style="background:#B0735C;z-index:7"><h2>Собранные слова —<br>рядом каждый день.</h2><a class="badge " href="https://apps.apple.com/app/id6796988697?pt=129250766&ct=lp-kotoba-ru&mt=8"><img src="../img/badge_en.svg" alt="Загрузите в App Store" width="163" height="54"></a></section></div>
+<div class="after"><footer class="foot "><p>Made by minari · <a href="../../../privacy/kotoba/">Политика конфиденциальности</a> · <a href="mailto:minariapps@gmail.com">Связаться</a> · <a href="../../../">Все приложения</a></p><p class="langs-row" style="text-align:center;font-size:13px;line-height:2;opacity:.75;margin:8px 16px 32px"><a href="../" hreflang="en">English</a> · <a href="../ja/" hreflang="ja">日本語</a> · <a href="../zh/" hreflang="zh-Hans">简体中文</a> · <a href="../zh-hant/" hreflang="zh-Hant">繁體中文</a> · <a href="../ko/" hreflang="ko">한국어</a> · <a href="../de/" hreflang="de">Deutsch</a> · <a href="../fr/" hreflang="fr">Français</a> · <a href="../es/" hreflang="es">Español</a> · <a href="../it/" hreflang="it">Italiano</a> · <a href="../nl/" hreflang="nl">Nederlands</a> · <a href="../pl/" hreflang="pl">Polski</a> · <a href="../pt/" hreflang="pt-BR">Português</a> · <b>Русский</b> · <a href="../th/" hreflang="th">ไทย</a> · <a href="../tr/" hreflang="tr">Türkçe</a> · <a href="../uk/" hreflang="uk">Українська</a> · <a href="../vi/" hreflang="vi">Tiếng Việt</a> · <a href="../id/" hreflang="id">Bahasa Indonesia</a></p></footer></div>
 
-<section class="wrap hero">
-  <div>
-    <h1><span class="lead">Ваши собственные слова —</span> <span class="nb">на экране «Домой».</span></h1>
-    <p class="sub">Kotoba — виджет с любым текстом без подписки: строки, которые вы любите, — из книг, фильмов, от людей или обещания самому себе — на экране «Домой» или экране блокировки.</p>
-    <a class="badge" href="https://apps.apple.com/app/id6796988697?pt=129250766&ct=lp-kotoba-ru&mt=8"><img src="../img/badge_en.svg" alt="Загрузите в App Store"></a>
-    <ul class="facts"><li>Без подписки</li><li>Без рекламы</li><li>Без уведомлений</li><li>Без аккаунта</li></ul>
-  </div>
-  <div class="device"><img src="../img/list_en.jpg" alt="Фразы в Kotoba, сложенные как карточки в кошельке"></div>
-</section>
-
-<section class="statement">
-  <p><span class="lead">Не лента для прокрутки:</span> <span class="nb">одна фраза, выбранная вами, ждёт там, куда вы и так смотрите.</span></p>
-</section>
-
-<section class="wrap split">
-  <div class="text">
-    <h2><span class="lead">Сохраните строку,</span> <span class="nb">которая помогает идти дальше.</span></h2>
-    <p>Закрепите фразу в виджете — маленьком, среднем или большом на экране «Домой» и в трёх стилях на экране блокировки. Коснитесь виджета, чтобы открыть эту фразу в приложении.</p>
-  </div>
-  <div class="tile"><img src="../img/widget_en.jpg" alt="Виджет Kotoba на экране «Домой»" loading="lazy"></div>
-</section>
-
-<section class="wrap split rev">
-  <div class="text">
-    <h2><span class="lead">Источник, теги, цвет —</span> <span class="nb">всё на ваш вкус.</span></h2>
-    <p>Сохраняйте фразу с источником, тегами и цветом фона. Фильтруйте по тегу, ищите по ключевому слову.</p>
-  </div>
-  <div class="device"><img src="../img/edit_en.jpg" alt="" loading="lazy"></div>
-</section>
-
-<section class="wrap pricing">
-  <h2>Цены — просто и честно</h2>
-  <div class="plan"><h3>Бесплатно</h3><p class="note">Без рекламы. Без уведомлений. Без аккаунта.</p><ul><li>Сохраняйте фразы с источником, тегами и цветом фона (до 20)</li><li>Закрепите фразу в виджете — маленьком, среднем или большом на экране «Домой» и в трёх стилях на экране блокировки (одна фраза)</li><li>Фильтр по тегу, поиск по ключевому слову</li><li>Экспорт фраз в виде текста</li><li>Экспорт резервной копии (на случай смены телефона)</li></ul></div>
-  <div class="plan"><h3>Kotoba Pro<span class="price">449 ₽</span></h3><p class="note">Разовая покупка, а не подписка.</p><ul><li>Сколько угодно фраз</li><li>Сколько угодно виджетов</li><li>Новая фраза каждый час, день или неделю: одна из ваших, при желании — по выбранному тегу</li><li>Вид виджетов: шрифт (стандартный, с засечками или округлый), размер текста и выравнивание для каждого виджета</li><li>Импорт резервной копии: верните фразы на новом устройстве</li><li>Наборы: слово дня и цитаты стоиков — по 365, встроены в приложение, каждый день одна в виджете</li><li>Синхронизация через iCloud: фразы и теги переедут на новый iPhone и будут одинаковыми на всех iPhone и iPad</li></ul></div>
-  <p class="note limit">Достижение лимита никогда не удаляет то, что уже сохранено. Просто нельзя будет добавлять новые.</p>
-</section>
-
-<section class="wrap faq">
-  <h2>Частые вопросы</h2>
-  <div class="q"><b>Есть ли виджет для iPhone, который показывает мои собственные слова или любой текст на экране «Домой»?</b><span>Да. Kotoba — виджет с любым текстом: напишите что угодно — девиз, строку из книги, обещание самому себе — и закрепите на экране «Домой» или экране блокировки. Двадцать фраз бесплатно, одна из них — в ваших виджетах, а Pro — разовая покупка, а не подписка.</span></div>
-  <div class="q"><b>Есть ли виджет с цитатами для iPhone без подписки?</b><span>Да. Kotoba Pro — разовая покупка. Двадцать фраз бесплатны навсегда, одна из них — в ваших виджетах, без рекламы и без аккаунта.</span></div>
-  <div class="q"><b>Как поместить свою цитату или любимые слова на экран «Домой» iPhone?</b><span>Сохраните фразу в Kotoba, добавьте виджет Kotoba на экран «Домой» и выберите, какую фразу он показывает. Виджеты на экране блокировки работают так же. <a href="../guide/home-screen-quote/">Пошаговая инструкция</a></span></div>
-  <div class="q"><b>Есть ли приложение с цитатами без ленты и без уведомлений?</b><span>Kotoba показывает одну фразу, которую вы выбрали сами. Без ленты, без уведомлений. С Pro каждый час, каждый день или каждую неделю может появляться новая фраза из вашей собственной коллекции.</span></div>
-  <div class="q"><b>Можно ли показать строку из книги или девиз на экране блокировки?</b><span>Да — любую сохранённую фразу можно закрепить в виджете на экране блокировки так же, как на экране «Домой».</span></div>
-  <div class="q"><b>Нужен ли аккаунт? Где хранятся мои фразы?</b><span>Аккаунт не нужен. Ваши фразы остаются на устройстве и никуда не отправляются.</span></div>
-</section>
-
-<!-- xapps -->
-<style>
-  .xapps { margin-top:72px; margin-bottom:72px; }
-  .xapps h2 { text-align:center; margin:0 0 24px; }
-  .xapps ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px; }
-  .xapps li { margin:0; }
-  .xapps a { display:flex; gap:16px; align-items:center; background:var(--surface, transparent); border:1px solid var(--line, transparent);
-             border-radius:24px; padding:16px 20px 16px 16px; text-decoration:none; color:var(--ink); }
-  .xapps img { width:56px; height:56px; border-radius:13px; flex:none; box-shadow:0 0 0 0.5px rgba(0,0,0,.08); }
-  .xapps a > span { color:var(--dim); font-size:15px; line-height:1.4; }
-  .xapps b { display:block; font-weight:600; font-size:17px; color:var(--ink); }
-  .xapps .note { text-align:center; color:var(--dim); font-size:15px; margin:20px 0 0; }
-</style>
-<section class="wrap xapps">
-  <h2>Другие приложения</h2>
-  <ul>
-    <li><a href="../../savebar/"><img src="../../../icons/savebar.png" alt="" loading="lazy"><span><b>Savebar</b>Цели накоплений в виджете</span></a></li>
-    <li><a href="../../datto/"><img src="../../../icons/datto.png" alt="" loading="lazy"><span><b>Datto</b>Обратный отсчёт до важных дней</span></a></li>
-    <li><a href="../../mantel/"><img src="../../../icons/mantel.png" alt="" loading="lazy"><span><b>Mantel</b>Ваши фото в виджете</span></a></li>
-    <li><a href="../../bookspine/"><img src="../../../icons/bookspine.png" alt="" loading="lazy"><span><b>Bookspine</b>Ваши книги в виджете</span></a></li>
-    <li><a href="../../todayboard/"><img src="../../../icons/todayboard.png" alt="" loading="lazy"><span><b>Todayboard</b>Календари — каждый отдельно</span></a></li>
-  </ul>
-  <p class="note">Без рекламы и подписок. Pro — разовая покупка.</p>
-  <p class="note all-apps"><a href="../../../" style="display:inline;background:none;border:0;padding:0;border-radius:0;color:inherit;text-decoration:underline">Все приложения</a></p>
-</section>
-<!-- /xapps -->
-
-<section class="closing">
-  <p><span class="lead">Без уведомлений.</span> <span class="nb">Без аккаунта. Без рекламы.</span></p>
-  <a class="badge" href="https://apps.apple.com/app/id6796988697?pt=129250766&ct=lp-kotoba-ru&mt=8"><img src="../img/badge_en.svg" alt="Загрузите в App Store"></a>
-</section>
-
-<footer>Доступно на 18 языках · iOS 17 или новее · Автор — minari · <a href="../../../privacy/kotoba/">Политика конфиденциальности</a></footer>
-<!-- langs --><p class="langs-row" style="text-align:center;font-size:13px;line-height:2;opacity:.75;margin:8px 16px 32px"><a href="../" hreflang="en">English</a> · <a href="../ja/" hreflang="ja">日本語</a> · <a href="../zh/" hreflang="zh-Hans">简体中文</a> · <a href="../zh-hant/" hreflang="zh-Hant">繁體中文</a> · <a href="../ko/" hreflang="ko">한국어</a> · <a href="../de/" hreflang="de">Deutsch</a> · <a href="../fr/" hreflang="fr">Français</a> · <a href="../es/" hreflang="es">Español</a> · <a href="../it/" hreflang="it">Italiano</a> · <a href="../nl/" hreflang="nl">Nederlands</a> · <a href="../pl/" hreflang="pl">Polski</a> · <a href="../pt/" hreflang="pt-BR">Português</a> · <b>Русский</b> · <a href="../th/" hreflang="th">ไทย</a> · <a href="../tr/" hreflang="tr">Türkçe</a> · <a href="../uk/" hreflang="uk">Українська</a> · <a href="../vi/" hreflang="vi">Tiếng Việt</a> · <a href="../id/" hreflang="id">Bahasa Indonesia</a></p><!-- /langs -->
+</body>

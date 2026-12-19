@@ -1,0 +1,261 @@
+{
+ "妊娠週数を、<br>ひと月1枚の花びらで。": {
+  "en": "Your pregnancy week,<br>one petal a month.",
+  "es": "Tu semana de embarazo,<br>un pétalo al mes.",
+  "ko": "임신 주수를,<br>한 달에 꽃잎 한 장으로.",
+  "pt": "Sua semana de gravidez,<br>uma pétala por mês.",
+  "th": "อายุครรภ์ของคุณ<br>เดือนละหนึ่งกลีบ"
+ },
+ "予定日を一度入れれば、いま何週何日か、予定日まであと何日かが<br>毎日0時に更新されます。": {
+  "en": "Add your due date once, and how far along you are and how many days are left<br>update every midnight.",
+  "es": "Escribe tu fecha probable de parto una vez: tus semanas y días, y cuántos días faltan,<br>se actualizan cada medianoche.",
+  "ko": "예정일을 한 번 넣으면, 지금 몇 주 며칠인지, 예정일까지 며칠 남았는지가<br>매일 0시에 업데이트돼요.",
+  "pt": "Informe a data prevista uma vez: de quantas semanas e dias você está e quantos dias faltam<br>são atualizados toda meia-noite.",
+  "th": "ใส่วันกำหนดคลอดครั้งเดียว อายุครรภ์กี่สัปดาห์กี่วัน และเหลืออีกกี่วันถึงกำหนดคลอด<br>จะอัปเดตทุกเที่ยงคืน"
+ },
+ "週3日": {
+  "en": "wk 3 d",
+  "es": "sem 3 d",
+  "ko": "주 3일",
+  "pt": "sem 3 d",
+  "th": "สป. 3 วัน"
+ },
+ "10枚のうち6枚目の花びら": {
+  "en": "Petal 6 of 10",
+  "es": "Pétalo 6 de 10",
+  "ko": "꽃잎 10장 중 6번째",
+  "pt": "Pétala 6 de 10",
+  "th": "กลีบที่ 6 จาก 10"
+ },
+ "毎日0時に、<br>ひとりでに進む。": {
+  "en": "Every midnight,<br>it moves on by itself.",
+  "es": "Cada medianoche,<br>avanza sola.",
+  "ko": "매일 0시에,<br>저절로 넘어가요.",
+  "pt": "Toda meia-noite,<br>avança sozinho.",
+  "th": "ทุกเที่ยงคืน<br>เดินหน้าไปเอง"
+ },
+ "ウィジェットは毎日0時に更新されます。花びらは、今月の1枚が週ごとに少しずつ色づいていきます。<br>ふたご・みつごのときは人数を選び、呼び名を人数ぶん入れられます。": {
+  "en": "The widget updates every midnight. This month’s petal fills in a little more each week.<br>For twins or triplets, choose the number of babies and add a nickname for each.",
+  "es": "El widget se actualiza cada medianoche. El pétalo del mes se llena un poco más de color cada semana.<br>Para gemelos o trillizos, elige el número de bebés y pon un apodo a cada uno.",
+  "ko": "위젯은 매일 0시에 업데이트돼요. 이번 달 꽃잎은 주마다 조금씩 물들어 가요.<br>쌍둥이·세쌍둥이라면 아기 수를 고르고 태명을 아기 수만큼 넣을 수 있어요.",
+  "pt": "O widget é atualizado toda meia-noite. A pétala do mês ganha um pouco mais de cor a cada semana.<br>Para gêmeos ou trigêmeos, escolha o número de bebês e dê um apelido para cada um.",
+  "th": "วิดเจ็ตอัปเดตทุกเที่ยงคืน กลีบของเดือนนี้จะเติมสีขึ้นทีละนิดทุกสัปดาห์<br>ถ้าเป็นแฝด เลือกจำนวนทารกและใส่ชื่อเล่นได้ครบทุกคน"
+ },
+ "あと109日": {
+  "en": "109 days to go",
+  "es": "Faltan 109 días",
+  "ko": "출산 D-109",
+  "pt": "Faltam 109 dias",
+  "th": "อีก 109 วัน"
+ },
+ "予定日 2027年4月4日": {
+  "en": "Due April 4, 2027",
+  "es": "Parto: 4 de abril de 2027",
+  "ko": "예정일 2027년 4월 4일",
+  "pt": "DPP 4 de abril de 2027",
+  "th": "กำหนดคลอด 4 เม.ย. 2570"
+ },
+ "0週": {
+  "en": "0 wk",
+  "es": "0 sem",
+  "ko": "0주",
+  "pt": "0 sem",
+  "th": "0 สป."
+ },
+ "40週": {
+  "en": "40 wk",
+  "es": "40 sem",
+  "ko": "40주",
+  "pt": "40 sem",
+  "th": "40 สป."
+ },
+ "花の色を選ぶ。": {
+  "en": "Choose a flower color.",
+  "es": "Elige el color de la flor.",
+  "ko": "꽃 색을 골라요.",
+  "pt": "Escolha a cor da flor.",
+  "th": "เลือกสีดอกไม้"
+ },
+ "設定の「外観」で、ローズとピオニーから選べます。<br>ウィジェットも同じ色になります。": {
+  "en": "In Settings → Appearance, choose Rose or Peony.<br>Your widgets follow.",
+  "es": "En Ajustes → Apariencia, elige Rosa o Peonía.<br>Tus widgets usan el mismo color.",
+  "ko": "설정 → 화면 스타일에서 장미와 작약 중에 고를 수 있어요.<br>위젯도 같은 색이 돼요.",
+  "pt": "Em Ajustes → Aparência, escolha Rosa ou Peônia.<br>Os widgets seguem a mesma cor.",
+  "th": "ในการตั้งค่า → รูปลักษณ์ เลือกกุหลาบหรือโบตั๋นได้<br>วิดเจ็ตจะใช้สีเดียวกัน"
+ },
+ "ローズ": {
+  "en": "Rose",
+  "es": "Rosa",
+  "ko": "장미",
+  "pt": "Rosa",
+  "th": "กุหลาบ"
+ },
+ "ピオニー": {
+  "en": "Peony",
+  "es": "Peonía",
+  "ko": "작약",
+  "pt": "Peônia",
+  "th": "โบตั๋น"
+ },
+ "40週を、1か所に。": {
+  "en": "Forty weeks, in one place.",
+  "es": "Cuarenta semanas, en un solo lugar.",
+  "ko": "40주를, 한곳에.",
+  "pt": "Quarenta semanas, num só lugar.",
+  "th": "40 สัปดาห์ ในที่เดียว"
+ },
+ "おなかの写真アルバム": {
+  "en": "Bump album",
+  "es": "Álbum de la barriga",
+  "ko": "배 사진 앨범",
+  "pt": "Álbum da barriga",
+  "th": "อัลบั้มรูปท้อง"
+ },
+ "1週に1枚、40週を1か所に。<br>スライドショーで見返せます。": {
+  "en": "One photo a week, all forty in one place.<br>Look back with a slideshow.",
+  "es": "Una foto por semana, las cuarenta en un solo lugar.<br>Vuelve a verlas en una presentación.",
+  "ko": "매주 한 장, 40주를 한곳에.<br>슬라이드쇼로 돌아볼 수 있어요.",
+  "pt": "Uma foto por semana, as quarenta num só lugar.<br>Reveja tudo em apresentação de slides.",
+  "th": "สัปดาห์ละหนึ่งรูป ครบ 40 สัปดาห์ในที่เดียว<br>ดูย้อนหลังได้ด้วยสไลด์โชว์"
+ },
+ "大切な日までのカウントダウン": {
+  "en": "Milestone countdowns",
+  "es": "Cuentas regresivas para fechas importantes",
+  "ko": "기념일 D-day",
+  "pt": "Contagem para datas importantes",
+  "th": "นับถอยหลังวันสำคัญ"
+ },
+ "産休やベビーシャワーなど、大切な日まで<br>あと何日かをウィジェットに出せます。": {
+  "en": "Show days to go until maternity leave, a baby shower<br>or another milestone on your widget.",
+  "es": "Muestra en el widget cuántos días faltan para la licencia de maternidad,<br>el baby shower u otras fechas importantes.",
+  "ko": "출산휴가나 베이비 샤워 등 소중한 날까지<br>남은 날을 위젯에 띄울 수 있어요.",
+  "pt": "Mostre no widget quantos dias faltam para a licença-maternidade,<br>o chá de bebê ou outras datas importantes.",
+  "th": "แสดงจำนวนวันที่เหลือถึงวันลาคลอด งานเบบี้ชาวเวอร์<br>หรือวันสำคัญอื่น ๆ บนวิดเจ็ต"
+ },
+ "料金": {
+  "en": "Pricing",
+  "es": "Precio",
+  "ko": "요금",
+  "pt": "Preço",
+  "th": "ราคา"
+ },
+ "無料": {
+  "en": "Free",
+  "es": "Gratis",
+  "ko": "무료",
+  "pt": "Grátis",
+  "th": "ฟรี"
+ },
+ "¥0": {
+  "en": "$0",
+  "es": "0 €",
+  "ko": "₩0",
+  "pt": "R$ 0",
+  "th": "฿0"
+ },
+ "アプリの中の週数・あと何日・花びら": {
+  "en": "Your week, days to go and petals in the app",
+  "es": "Tu semana, los días que faltan y los pétalos en la app",
+  "ko": "앱 안의 주수·남은 날·꽃잎",
+  "pt": "Sua semana, os dias que faltam e as pétalas no app",
+  "th": "สัปดาห์ วันที่เหลือ และกลีบดอกในแอป"
+ },
+ "Smallウィジェット": {
+  "en": "Small widget",
+  "es": "Widget Small",
+  "ko": "Small 위젯",
+  "pt": "Widget Small",
+  "th": "วิดเจ็ต Small"
+ },
+ "花の色（ローズ・ピオニー）": {
+  "en": "Flower colors (Rose, Peony)",
+  "es": "Colores de la flor (Rosa, Peonía)",
+  "ko": "꽃 색 (장미·작약)",
+  "pt": "Cores da flor (Rosa, Peônia)",
+  "th": "สีดอกไม้ (กุหลาบ โบตั๋น)"
+ },
+ "期限はありません": {
+  "en": "No time limit",
+  "es": "Sin límite de tiempo",
+  "ko": "기한 없음",
+  "pt": "Sem prazo",
+  "th": "ไม่มีกำหนดเวลา"
+ },
+ "広告なし・アカウント不要": {
+  "en": "No ads, no account",
+  "es": "Sin anuncios ni cuenta",
+  "ko": "광고 없음 · 계정 불필요",
+  "pt": "Sem anúncios, sem conta",
+  "th": "ไม่มีโฆษณา ไม่ต้องมีบัญชี"
+ },
+ "¥1,500": {
+  "en": "One-time",
+  "es": "Pago único",
+  "ko": "한 번 구매",
+  "pt": "Compra única",
+  "th": "ซื้อครั้งเดียว"
+ },
+ "Medium・Large・ロック画面のウィジェット": {
+  "en": "Medium, Large and Lock Screen widgets",
+  "es": "Widgets Medium, Large y de pantalla bloqueada",
+  "ko": "Medium·Large·잠금 화면 위젯",
+  "pt": "Widgets Medium, Large e da Tela Bloqueada",
+  "th": "วิดเจ็ต Medium, Large และหน้าจอล็อก"
+ },
+ "大切な日のカウントダウン": {
+  "en": "Milestone countdowns",
+  "es": "Cuentas regresivas para fechas importantes",
+  "ko": "기념일 D-day",
+  "pt": "Contagem para datas importantes",
+  "th": "นับถอยหลังวันสำคัญ"
+ },
+ "週替わりのお知らせ": {
+  "en": "Weekly note",
+  "es": "Aviso semanal",
+  "ko": "새로운 주 알림",
+  "pt": "Aviso de nova semana",
+  "th": "แจ้งเตือนสัปดาห์ใหม่"
+ },
+ "買い切り。サブスクではありません。": {
+  "en": "One-time purchase. Not a subscription.",
+  "es": "Pago único. No es una suscripción.",
+  "ko": "한 번만 구매해요. 구독이 아니에요.",
+  "pt": "Compra única. Não é assinatura.",
+  "th": "ซื้อครั้งเดียว ไม่ใช่การสมัครสมาชิก"
+ },
+ "ほかのアプリ": {
+  "en": "More apps",
+  "es": "Más apps",
+  "ko": "다른 앱",
+  "pt": "Mais apps",
+  "th": "แอปอื่น ๆ"
+ },
+ "10枚そろうと、40週。": {
+  "en": "Ten petals make forty weeks.",
+  "es": "Diez pétalos son cuarenta semanas.",
+  "ko": "열 장이 모이면, 40주.",
+  "pt": "Dez pétalas são quarenta semanas.",
+  "th": "ครบสิบกลีบ คือ 40 สัปดาห์"
+ },
+ "App Storeからダウンロード": {
+  "en": "Download on the App Store",
+  "es": "Descargar en el App Store",
+  "ko": "App Store에서 다운로드",
+  "pt": "Baixar na App Store",
+  "th": "ดาวน์โหลดบน App Store"
+ },
+ "Petalweekの画面": {
+  "en": "Petalweek screen",
+  "es": "Pantalla de Petalweek",
+  "ko": "Petalweek 화면",
+  "pt": "Tela do Petalweek",
+  "th": "หน้าจอ Petalweek"
+ },
+ "10枚そろった花": {
+  "en": "A flower with all ten petals",
+  "es": "Una flor con los diez pétalos",
+  "ko": "꽃잎 열 장이 다 모인 꽃",
+  "pt": "Uma flor com as dez pétalas",
+  "th": "ดอกไม้ที่ครบสิบกลีบ"
+ }
+}

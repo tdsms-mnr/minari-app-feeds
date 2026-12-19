@@ -1,0 +1,114 @@
+{
+ "残り時間が、<br>量で見える。": {
+  "en": "Time left,<br>as an amount.",
+  "es": "El tiempo que queda,<br>a la vista como cantidad."
+ },
+ "広告は<br>一切出ません。": {
+  "en": "No ads.<br>Ever.",
+  "es": "Sin anuncios.<br>Nunca."
+ },
+ "タイマーの前にも後にも。子どもに渡しても、<br>教室の前に置いても安心です。": {
+  "en": "Not before the timer, not after it. Safe to hand to a child<br>or to put in front of a class.",
+  "es": "Ni antes del temporizador ni después. Puedes dárselo a un niño<br>o ponerlo frente a una clase sin problema."
+ },
+ "ロック画面でも<br>減り続ける。": {
+  "en": "Keeps shrinking<br>on the Lock Screen.",
+  "es": "Sigue encogiéndose<br>en la pantalla bloqueada."
+ },
+ "ダイナミックアイランドにも。時間になると、<br>画面がロックされていても音と振動でお知らせ。": {
+  "en": "In the Dynamic Island, too. When time is up,<br>a sound and a vibration, even with the screen locked.",
+  "es": "También en la Dynamic Island. Al terminar el tiempo,<br>suena y vibra, incluso con la pantalla bloqueada."
+ },
+ "教室モードは、<br>円盤だけ。": {
+  "en": "Classroom mode:<br>just the disc.",
+  "es": "Modo aula:<br>solo el disco."
+ },
+ "画面いっぱいに出し、触っても止まりません。<br>数字を消す・色を選ぶ（Pro）。": {
+  "en": "Full screen, and taps don't stop it.<br>Hide the numbers, pick the color (Pro).",
+  "es": "A pantalla completa, y los toques no lo detienen.<br>Oculta los números y elige el color (Pro)."
+ },
+ "終わったら、<br>次の円盤へ。": {
+  "en": "When one ends,<br>on to the next disc.",
+  "es": "Al terminar,<br>el siguiente disco."
+ },
+ "絵と文字でつなぐ、連続タイマー（Pro）。": {
+  "en": "Sequences, linked with pictures and words (Pro).",
+  "es": "Secuencias, unidas con imágenes y palabras (Pro)."
+ },
+ "お片付け": {
+  "en": "Clean up",
+  "es": "Recoger"
+ },
+ "5分": {
+  "en": "5 min",
+  "es": "5 min"
+ },
+ "手洗い": {
+  "en": "Wash hands",
+  "es": "Lavarse las manos"
+ },
+ "3分": {
+  "en": "3 min",
+  "es": "3 min"
+ },
+ "おやつ": {
+  "en": "Snack",
+  "es": "Merienda"
+ },
+ "円盤は、ずっと無料。": {
+  "en": "The disc is free, forever.",
+  "es": "El disco es gratis, para siempre."
+ },
+ "無料": {
+  "en": "Free",
+  "es": "Gratis"
+ },
+ "減っていく円盤": {
+  "en": "The shrinking disc",
+  "es": "El disco que se encoge"
+ },
+ "プリセットと好きな時間": {
+  "en": "Presets and any time you like",
+  "es": "Tiempos rápidos y el tiempo que quieras"
+ },
+ "終わりの音と振動": {
+  "en": "End sound and vibration",
+  "es": "Sonido y vibración al terminar"
+ },
+ "ロック画面の円盤": {
+  "en": "The disc on your Lock Screen",
+  "es": "El disco en la pantalla bloqueada"
+ },
+ "教室モード": {
+  "en": "Classroom mode",
+  "es": "Modo aula"
+ },
+ "連続タイマー": {
+  "en": "Sequences",
+  "es": "Secuencias"
+ },
+ "インターバル": {
+  "en": "Intervals",
+  "es": "Intervalos"
+ },
+ "ウィジェット": {
+  "en": "Widgets",
+  "es": "Widgets"
+ },
+ "Proは買い切り。サブスクではありません。": {
+  "en": "Pro is a one-time purchase, not a subscription.",
+  "es": "Pro es una compra única, no una suscripción."
+ },
+ "ほかのアプリ": {
+  "en": "More apps",
+  "es": "Más apps"
+ },
+ "広告なし。<br>サブスクなし。": {
+  "en": "No ads.<br>No subscription.",
+  "es": "Sin anuncios.<br>Sin suscripción."
+ },
+ "App Storeからダウンロード": {
+  "en": "Download on the App Store",
+  "es": "Descargar en el App Store"
+ }
+}

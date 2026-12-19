@@ -38,101 +38,181 @@
 <link rel="alternate" hreflang="vi" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/savebar/vi/">
 <link rel="alternate" hreflang="id" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/savebar/id/">
 <link rel="alternate" hreflang="x-default" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/savebar/">
+<meta name="theme-color" content="#C0582F">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
-  :root { --bezel:#1F1A15; --bg:#FAF6F0; --surface:#FFFFFF; --ink:#1F1A15; --dim:#6B6259; --track:#EDE5DA; --accent:#C0582F; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bezel:#3A322B; --bg:#15110D; --surface:#1E1914; --ink:#F1ECE5; --dim:#B3AAA0; --track:#2E2721; --accent:#F0A27A; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink);
-         font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", sans-serif;
-         -webkit-font-smoothing: antialiased; line-height:1.6; }
-  a { color:var(--accent); }
-  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
-  .nav { position:sticky; top:12px; z-index:2; display:flex; justify-content:center; padding:0 16px; }
-  .nav-inner { display:flex; align-items:center; gap:10px; padding:8px 18px 8px 10px; border-radius:999px;
-               background:color-mix(in srgb, var(--surface) 80%, transparent); backdrop-filter:blur(12px);
-               box-shadow:0 1px 8px rgba(0,0,0,.06); font-weight:600; font-size:15px; }
-  .nav img { width:28px; height:28px; border-radius:7px; }
-  .nav .lang { font-weight:400; font-size:14px; color:var(--dim); text-decoration:none; margin-left:8px; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;
+ font-weight:500;line-height:1.75;-webkit-font-smoothing:antialiased;word-break:auto-phrase;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.sf{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;letter-spacing:-.01em}
+.w{max-width:1248px;margin:0 auto;padding:0 24px;position:relative}
+h1,h2,.h1,.h2,.h3{font-weight:700;margin:0;letter-spacing:.04em;line-height:1.4}
+h1,.h1{font-size:clamp(34px,4.6vw,66px)}
+h2,.h2{font-size:clamp(25px,3.6vw,52px)}
+.h3{font-size:clamp(24px,2.8vw,40px)}
+.lead{font-size:clamp(16px,1.4vw,20px);opacity:.82;margin:24px 0 0;max-width:34em}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:28px 48px;position:relative;z-index:3}
+.nav-app{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:18px}
+.nav-app img{width:36px;height:36px;border-radius:8px}
+.nav-lang{font-size:15px;text-decoration:none;opacity:.8}
+.badge{display:inline-block;margin-top:36px}
+.badge img{height:54px;width:auto}
+.ph{margin:0;aspect-ratio:600/1304;border-radius:12.5%/5.752%;overflow:hidden;
+ box-shadow:0 24px 60px -20px rgba(0,0,0,.28);background:#000}
+.ph img{width:100%;height:100%;object-fit:cover}
+.crop{background-repeat:no-repeat;border-radius:28px}
+.sec{position:relative;padding:clamp(80px,10vw,150px) 0}
+.row{display:grid;grid-template-columns:1fr minmax(240px,380px);gap:clamp(40px,6vw,120px);align-items:center}
+.row.rev{grid-template-columns:minmax(240px,380px) 1fr}
+.row.rev>.ph,.row.rev>.vis{order:-1}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.pcard{border-radius:28px;padding:36px 40px 40px;background:var(--p-free,#fff);color:var(--p-free-ink,var(--ink))}
+.pcard.pro{background:var(--p-pro,#333);color:var(--p-pro-ink,#fff)}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:20px}
+.phead .pp{font-size:26px}
+.pcard ul{list-style:none;padding:0;margin:20px 0 0;font-size:16px;line-height:1.9;opacity:.88}
+.pnote{font-size:13px;opacity:.65;margin:14px 0 0}
+.terms{font-size:13px;opacity:.7;margin:20px 0 0;line-height:1.8}
+.xa{list-style:none;margin:40px 0 0;padding:0}
+.xa a{text-decoration:none}
+.xa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:28px 12px}
+.xa-grid a{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;text-align:center}
+.xa-grid img{width:64px;height:64px;border-radius:14px;box-shadow:0 0 0 .5px rgba(0,0,0,.1)}
+.xa-chips{display:flex;flex-wrap:wrap;gap:12px}
+.xa-chips a{display:flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--chip,#fff);font-size:14px;font-weight:600}
+.xa-chips img{width:28px;height:28px;border-radius:7px}
+.xa-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 32px}
+.xa-list a{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule,rgba(0,0,0,.1));font-size:14px}
+.xa-list img{width:44px;height:44px;border-radius:10px}
+.xa-list b{display:block;font-size:16px}
+.xa-list span{opacity:.75}
+.xa-list b{opacity:1}
+.faq{max-width:860px;margin:0 auto}
+.faq .q{border-top:1px solid var(--rule,rgba(0,0,0,.12));padding:20px 0}
+.faq .q:last-of-type{border-bottom:1px solid var(--rule,rgba(0,0,0,.12))}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;position:relative;padding-right:32px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:-2px;font-size:22px;font-weight:400;opacity:.6}
+.faq details[open] summary::after{content:"−"}
+.faq .q p{margin:10px 0 0;opacity:.8;font-size:16px}
+.faq h2{margin-bottom:32px}
+.faq .guides{margin:24px 0 0;font-size:15px}
+.foot{text-align:center;font-size:13px;padding:40px 24px 24px;opacity:.8}
+.foot p{margin:0 0 8px}
+.foot a{text-decoration:none}
+.foot .langs-row{opacity:.8}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+/* 出てくる動き（JS が html に .js を付けたときだけ） */
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js [data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none;transition:none}}
+@media (max-width:820px){
+ .nav{padding:20px 20px}
+ .row,.row.rev{grid-template-columns:1fr;gap:48px}
+ .row>.ph,.row.rev>.ph{width:min(72vw,320px);justify-self:center}
+ .row.rev>.ph,.row.rev>.vis{order:0}
+ .price{grid-template-columns:1fr}
+ .pcard{padding:28px 24px 32px}
+ .xa-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:22px 8px}
+ .xa-grid img{width:56px;height:56px;border-radius:12px}
+ .xa-grid a{font-size:11px}
+ .badge img{height:48px}
+ p br{display:none}
+}
 
-  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center; padding-top:56px; padding-bottom:80px; }
-  h1 { font-size:52px; line-height:1.15; font-weight:700; letter-spacing:-0.03em; margin:0 0 24px; }
-  .lead { color:var(--accent); }
-  .sub { font-size:18px; color:var(--dim); margin:0 0 32px; max-width:30em; }
-  .badge { display:inline-block; }
-  .badge img { height:54px; display:block; }
-  .facts { display:flex; flex-wrap:wrap; gap:8px; margin:28px 0 0; padding:0; list-style:none; }
-  .facts li { font-size:14px; padding:6px 12px; border-radius:999px; background:var(--track); }
+:root{--bg:#FAF6F0;--ink:#1F1A15;--o:#C0582F;--track:#EDE5DA;--dim:#6B6259}
+.photo{position:relative;background:url(../img/lp2/okinawa.jpg) center/cover;min-height:960px;padding:36px 56px 56px;display:flex;flex-direction:column}
+.photo .top{display:flex;justify-content:space-between;align-items:center}
+.pill{display:flex;align-items:center;gap:12px;height:60px;padding:0 24px 0 20px;border-radius:32px;background:var(--bg);text-decoration:none;font-weight:600;font-size:18px}
+.pill img{width:36px;height:36px;border-radius:9px}
+.pill.lang{height:55px;padding:0 24px;font-size:16px;font-weight:400}
+.wsurf{margin-top:auto;background:var(--bg);border-radius:56px;padding:52px 64px 52px}
+.wsurf h1,.wsurf h2{font-size:clamp(28px,4.2vw,60px)}
+.wsurf .hd{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.wsurf .badge{margin:0}
+.prog{display:flex;align-items:center;gap:32px;margin-top:36px}
+.prog .bw{flex:1}
+.amt{display:flex;justify-content:space-between;font-size:24px;font-weight:700}
+.bar{height:24px;border-radius:12px;background:var(--track);margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:12px;background:var(--o);width:var(--w);transition:width 1.2s cubic-bezier(.3,.8,.3,1)}
+.js .bar:not(.in) i{width:0}
+.plus{width:96px;height:96px;border-radius:50%;background:var(--o);border:0;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
+.plus svg{width:38px;height:38px;stroke:#fff;stroke-width:3;stroke-linecap:round}
+.plus:active{transform:scale(.95)}
+.done{font-size:64px;font-weight:700;color:var(--o);line-height:1;width:96px;text-align:center;flex:none}
+.orange{background:var(--o);color:#fff;position:relative}
+.orange .row{grid-template-columns:1fr minmax(260px,560px)}
+.orange .shot{width:100%;border-radius:76px;display:block}
+.orange{overflow:hidden}
+.orange .sec{padding:96px 0 0;height:820px}
+.orange .row{align-items:start}
+.orange .row>div{padding-top:180px}
+.run.abs{position:absolute;left:0;right:0;bottom:0}
+.run{height:12px;background:var(--rt);position:relative}
+.run i{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--rf);transition:width 1.4s cubic-bezier(.3,.8,.3,1)}
+.js .run:not(.in) i{width:0}
+.cream{background:var(--bg)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.duo>div{background:#fff;border-radius:48px;overflow:hidden;padding:60px 64px 0;height:824px;position:relative}
+.duo h3{font-size:38px;line-height:1.45;margin:0;font-weight:700}
+.duo p{font-size:18px;color:var(--dim);margin:12px 0 0}
+.duo img{width:400px;max-width:100%;margin:44px auto 0;border-radius:56px;border:1px solid var(--track)}
+.pricesec{background:var(--bg)}
+.pcard{border-radius:40px;padding:48px}
+.pcard.free{background:#fff}
+.pcard.free ul{color:var(--dim);opacity:1}
+.pcard.pro{background:var(--ink)}
+.pcard.pro ul{color:var(--track);opacity:1}
+.phead b{font-size:26px}.phead .pp{font-size:34px}
+.pcard ul{font-size:18px}
+.xsec{background:var(--bg)}
+.xsec .xa-grid img{width:72px;height:72px;border-radius:17px}
+.photo.close{min-height:900px}
+.foot{background:var(--bg);color:var(--dim);margin:0;padding:40px 24px}
+@media (max-width:820px){
+ .photo{min-height:auto;padding:16px 12px 12px}
+ .photo .top{margin-bottom:300px}
+ .photo.close .top{margin-bottom:260px}
+ .pill{height:48px;font-size:16px}.pill img{width:28px;height:28px}.pill.lang{height:44px}
+ .wsurf{border-radius:32px;padding:28px 22px}
+ .prog{gap:14px;margin-top:24px}
+ .amt{font-size:16px}.bar{height:16px}
+ .plus{width:56px;height:56px}.plus svg{width:24px;height:24px}
+ .done{font-size:40px;width:56px}
+ .wsurf .badge{margin-top:16px}
+ .orange .sec{height:auto;max-height:860px;padding-top:64px}.orange .row>div{padding-top:0}
+ .orange .row{grid-template-columns:1fr}.orange .shot{border-radius:44px;max-width:320px;justify-self:center}
+ .duo{grid-template-columns:1fr;gap:20px}
+ .duo>div{height:620px;padding:36px 24px 0;border-radius:32px}
+ .duo h3{font-size:26px}
+ .duo img{width:78%;border-radius:36px}
+ .pcard{padding:28px 24px}
+}
+h1,h2,h3,.h1,.h2,.h3{letter-spacing:0}body{word-break:normal;overflow-wrap:break-word}</style>
+<script>
+if(!/still/.test(location.search))document.documentElement.classList.add('js');
+addEventListener('DOMContentLoaded',()=>{
+ const io=new IntersectionObserver(es=>{for(const x of es){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}},{rootMargin:'0px 0px -12% 0px'});
+ document.querySelectorAll('[data-r],[data-in]').forEach(el=>io.observe(el));
+});
 
-  .device { width:100%; max-width:300px; aspect-ratio:1206/2622; border:10px solid var(--bezel); border-radius:52px;
-            overflow:hidden; box-shadow:0 30px 60px -20px rgba(60,40,20,.35); background:#000; justify-self:center; }
-  .device img { width:100%; height:100%; object-fit:cover; display:block; }
-
-  .statement { text-align:center; padding:96px 24px; }
-  .statement p { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 auto; max-width:22em; }
-
-  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; padding-bottom:96px; }
-  .card { background:var(--surface); border-radius:32px; overflow:hidden; display:flex; flex-direction:column; }
-  .card .shot { background:var(--track); padding:32px 32px 0; display:flex; justify-content:center; align-items:flex-start;
-                height:380px; overflow:hidden; }
-  .card .shot.bottom { align-items:flex-end; padding:0 32px 32px; }
-  .card .shot .device { max-width:210px; border-width:7px; border-radius:36px; box-shadow:0 20px 40px -20px rgba(60,40,20,.35); }
-  .card .shot .watch { width:200px; aspect-ratio:416/496; border:10px solid var(--bezel); border-radius:48px; overflow:hidden;
-                       background:#000; margin-top:40px; box-shadow:0 20px 40px -20px rgba(60,40,20,.35); }
-  .card .shot .watch img { width:100%; display:block; }
-  .card p { margin:0; padding:24px 28px 28px; font-size:17px; color:var(--dim); }
-  .card p b { color:var(--ink); font-weight:600; }
-  .pro { display:inline-block; font-size:12px; font-weight:600; color:var(--accent); border:1px solid currentColor;
-         border-radius:999px; padding:1px 8px; margin-left:6px; vertical-align:2px; }
-
-  .split { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; padding-bottom:96px; }
-  .split.rev .text { order:2; }
-  h2 { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 0 20px; }
-  .split .text p { font-size:18px; color:var(--dim); margin:0; max-width:28em; }
-
-  .pricing { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding-bottom:96px; }
-  .pricing h2 { grid-column:1/-1; text-align:center; margin-bottom:12px; }
-  .plan { background:var(--surface); border-radius:32px; padding:32px; }
-  .plan h3 { font-size:22px; letter-spacing:-0.02em; margin:0 0 4px; }
-  .plan .note { color:var(--dim); margin:0 0 16px; font-size:15px; }
-  .plan ul { margin:0; padding-left:1.1em; }
-  .plan li { margin:.35em 0; }
-
-  .faq { max-width:760px; padding-bottom:96px; }
-  .faq h2 { text-align:center; margin-bottom:32px; }
-  .faq .q { border-top:1px solid var(--track); padding:20px 0; }
-  .faq .q:last-child { border-bottom:1px solid var(--track); }
-  .faq .q b { display:block; font-weight:600; margin-bottom:4px; }
-  .faq .q span { color:var(--dim); }
-
-  .closing { text-align:center; padding:32px 24px 96px; }
-  .closing p { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 auto 32px; max-width:18em; }
-  footer { text-align:center; color:var(--dim); font-size:14px; padding:0 24px 48px; }
-
-  @media (max-width: 820px) {
-    .wrap { padding:0 16px; }
-    .hero, .split, .pricing { grid-template-columns:1fr; gap:40px; }
-    .hero { padding-top:48px; padding-bottom:64px; }
-    .split.rev .text { order:0; }
-    h1 { font-size:40px; }
-    h2, .statement p, .closing p { font-size:30px; }
-    .statement { padding:64px 16px; }
-    .cards { grid-template-columns:1fr; padding-bottom:64px; }
-    .split, .pricing, .faq { padding-bottom:64px; }
-    .device { max-width:260px; }
-  }
-</style>
-<style>
-  :lang(ja) h1, :lang(ja) h2, :lang(ja) .statement p, :lang(ja) .closing p { letter-spacing:0.01em; line-height:1.35; }
-  :lang(ja) h1 { font-size:46px; }
-  @media (max-width: 820px) { :lang(ja) h1 { font-size:34px; } :lang(ja) h2, :lang(ja) .statement p, :lang(ja) .closing p { font-size:26px; } }
-  :lang(ja) body { word-break:auto-phrase; }
-  .nb { display:inline-block; }
-  .plan h3 .price { font-weight:400; color:var(--dim); margin-left:8px; }
-  .card .shot.flush { padding:0; }
-  .card .shot.flush img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
-</style>
+addEventListener('DOMContentLoaded',()=>{
+ // ＋で金額を足す。数字は書かれている文（言語ごとの訳）から読む＝目標のおよそ1/30（1・2・5の切りのいい額）ずつ減らす
+ const b=document.querySelector('.plus'),left=document.querySelector('.left'),goalEl=document.querySelector('.goal'),bar=document.querySelector('.hero-bar i');
+ if(!b||!left||!goalEl)return;
+ const num=t=>{const m=t.match(/\d[\d.,\s\u00a0\u202f]*\d|\d/);return m?{s:m[0],n:+m[0].replace(/\D/g,'')}:null};
+ const g=num(goalEl.textContent),l0=num(left.textContent);if(!g||!l0)return;
+ const sep=(l0.s.match(/[.,\s\u00a0\u202f]/)||[''])[0];
+ const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,sep);
+ const tpl=left.textContent,step=(()=>{const r=g.n/30,p=Math.pow(10,Math.floor(Math.log10(r))),m=r/p;return Math.max(1,(m<1.5?1:m<3.5?2:m<7.5?5:10)*p)})();let rest=l0.n;
+ b.addEventListener('click',()=>{rest=Math.max(0,rest-step);bar.style.width=((g.n-rest)/g.n*100)+'%';
+  left.textContent=rest<=0?goalEl.textContent:tpl.replace(l0.s,fmt(rest));});
+});
+</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -249,104 +329,77 @@
  ]
 }
 </script>
+<body class="lp-savebar">
 
-<nav class="nav"><div class="nav-inner"><img src="../img/icon.png" alt="">Savebar<a class="lang" href="../ja/">日本語</a></div></nav>
-
-<section class="wrap hero">
-  <div>
-    <h1><span class="lead">Twoje postępy w oszczędzaniu</span> <span class="nb">za każdym razem, gdy bierzesz telefon do ręki.</span></h1>
-    <p class="sub">Stuknij + w widżecie, gdy coś odłożysz. Ustaw datę, aby zobaczyć, ile odkładać dziennie.</p>
-    <a class="badge" href="https://apps.apple.com/app/id6815409629?pt=129250766&ct=lp-savebar-pl&mt=8"><img src="../img/badge_en.svg" alt="Pobierz z App Store"></a>
-    <ul class="facts"><li>Bez subskrypcji</li><li>Bez reklam</li><li>Bez łączenia z bankiem</li><li>Bez konta</li></ul>
+<header class="photo">
+ <div class="top">
+  <a class="pill" href="./"><img src="../../../icons/savebar.png" alt=""><span class="sf">Savebar</span></a>
+  <a class="pill lang sf" href="../" hreflang="en">English</a>
+ </div>
+ <div class="wsurf">
+  <div class="hd"><h1>Twoje postępy w oszczędzaniu<br>za każdym razem, gdy bierzesz telefon do ręki.</h1><a class="badge " href="https://apps.apple.com/app/id6815409629?pt=129250766&ct=lp-savebar-pl&mt=8"><img src="../img/badge_en.svg" alt="Pobierz z App Store" width="163" height="54"></a></div>
+  <div class="prog">
+   <div class="bw"><div class="amt"><span>Wyjazd na Okinawę</span><span class="left">Brakuje 3 600 zł</span></div>
+    <div class="bar hero-bar" data-in style="--w:64%"><i></i></div></div>
+   <button class="plus" aria-label="Dodaj ustaloną kwotę"><svg viewBox="0 0 38 38"><path d="M19 6v26M6 19h26"/></svg></button>
   </div>
-  <div class="device"><img src="../img/home_pl.jpg" alt="Widżety Savebar na ekranie początkowym iPhone’a"></div>
-</section>
+ </div>
+</header>
 
-<section class="statement">
-  <p><span class="lead">Odłóż trochę pieniędzy,</span> stuknij w widżecie kwotę, np. +40 zł, i patrz, jak pasek rośnie.</p>
-</section>
-
-<section class="wrap cards">
-  <div class="card">
-    <div class="shot flush"><img src="../img/card_home_en.jpg" alt="" loading="lazy"></div>
-    <p><b>To, na co oszczędzasz, na ekranie początkowym.</b> Mały widżet jest darmowy: jeden cel, pasek postępu i przycisk, który dodaje ustawioną kwotę bez otwierania aplikacji.</p>
+<section class="orange">
+ <div class="sec">
+  <div class="w row">
+   <div data-r>
+    <h2 style="font-size:clamp(30px,4.4vw,64px)">To, czego chcesz,<br>na ekranie początkowym.</h2>
+    <p class="lead" style="opacity:1">Pasek i % jednego celu oraz przycisk,<br>który dodaje ustaloną kwotę bez otwierania aplikacji.</p>
+   </div>
+   <img class="shot" src="../img/lp2/home_pl.jpg" alt="Ekran początkowy z widżetem Savebar" loading="lazy">
   </div>
-  <div class="card">
-    <div class="shot bottom"><div class="device"><img src="../img/lock_pl.jpg" alt="" loading="lazy"></div></div>
-    <p><b>Patrz, jak cel z dnia na dzień jest coraz bliżej.</b><span class="pro">Pro</span> Widżety ekranu blokady: pierścień z procentem, kwota, której jeszcze brakuje, i widok w jednym wierszu.</p>
+ </div>
+ <div class="run abs" data-in style="--rt:#D9825E;--rf:#fff;--w:73%"><i></i></div>
+</section>
+
+<section class="cream">
+ <div class="sec" style="padding:80px 0 84px">
+  <div class="w duo">
+   <div data-r><h3>Wklej link.<br>Zdjęcie i nazwa uzupełnią się same.</h3><p>Dodaj do celu zdjęcie rzeczy, na którą oszczędzasz.</p>
+    <img src="../img/lp2/edit_pl.jpg" alt="Ekran edycji celu" loading="lazy"></div>
+   <div data-r><h3>Ile dni zostało<br>i ile na dzień.</h3><p>Z datą Savebar pokaże, ile dni zostało i ile odkładać dziennie.</p>
+    <img src="../img/lp2/detail_pl.jpg" alt="Ekran szczegółów celu" loading="lazy"></div>
   </div>
-  <div class="card">
-    <div class="shot"><div class="watch"><img src="../img/watch_en.png" alt="" loading="lazy"></div></div>
-    <p><b>Dodawaj do celu prosto z nadgarstka.</b><span class="pro">Pro</span> Te same przyciski kwot co w widżecie, a do tego komplikacje na tarczę zegarka.</p>
+ </div>
+ <div class="run" data-in style="--rt:#EDE5DA;--rf:#C0582F;--w:86%"><i></i></div>
+</section>
+
+<section class="sec pricesec">
+ <div class="w">
+  <h2 class="h3" style="font-size:44px">Ceny bez kruczków</h2>
+  <div class="price "><div class="pcard free"><div class="phead"><b>Za darmo</b><b class="pp">0 zł</b></div><ul><li>Mały widżet</li><li>Jeden cel</li><li>Zdjęcie i link do produktu dla celu</li><li>Z datą: ile dni zostało i ile na dzień</li><li>Bez reklam i bez konta</li></ul></div><div class="pcard pro"><div class="phead"><b>Savebar Pro</b><b class="pp">24,99 zł</b></div><ul><li>Dowolna liczba celów</li><li>Średni i duży widżet</li><li>Widżety na ekranie blokady</li><li>Aplikacja na Apple Watch</li><li>Jednorazowy zakup, bez subskrypcji</li></ul></div></div>
+ </div>
+</section>
+
+<section class="sec pricesec" style="padding-top:0">
+ <div class="w"><div class="faq "><h2 class="h3">Częste pytania</h2><details class="q"><summary>Czy jest aplikacja do celów oszczędnościowych bez subskrypcji?</summary><p>Tak. Mały widżet Savebar i jeden cel są za darmo, a Pro – więcej celów i większe widżety – to jednorazowy zakup.</p></details><details class="q"><summary>Ile celów mogę utworzyć za darmo?</summary><p>Jeden. Savebar Pro (jednorazowy zakup, bez subskrypcji) daje nieograniczoną liczbę celów.</p></details><details class="q"><summary>Czy mogę widzieć postępy na ekranie blokady?</summary><p>Tak. Widżety ekranu blokady (pierścień z procentem, kwota, której jeszcze brakuje, i widok w jednym wierszu) są częścią Savebar Pro. Wersja darmowa ma mały widżet na ekranie początkowym.</p></details><details class="q"><summary>Czy aplikacja łączy się z moim bankiem?</summary><p>Nie. Kwoty dodajesz samodzielnie, więc nie ma logowania ani niczego do połączenia.</p></details><details class="q"><summary>Czy mogę dodać pieniądze bez otwierania aplikacji?</summary><p>Tak. Stuknij przycisk kwoty (np. +40 zł) w widżecie na ekranie początkowym.</p></details><details class="q"><summary>Gdzie są przechowywane moje cele i kwoty?</summary><p>Na Twoim iPhonie. Nic nie jest wysyłane.</p></details><p class="guides"><a href="../guide/goal-widget/">Instrukcja krok po kroku</a></p></div></div>
+</section>
+
+<section class="sec xsec" style="padding-top:40px">
+ <div class="w">
+  <h2 class="h3" style="font-size:32px">Więcej aplikacji</h2>
+  <ul class="xa xa-grid "><li><a href="../../datto/pl/"><img src="../../../icons/datto.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Datto</span></a></li><li><a href="../../kotoba/pl/"><img src="../../../icons/kotoba.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Kotoba</span></a></li><li><a href="../../mantel/pl/"><img src="../../../icons/mantel.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Mantel</span></a></li><li><a href="../../bookspine/"><img src="../../../icons/bookspine.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Bookspine</span></a></li><li><a href="../../museday/pl/"><img src="../../../icons/museday.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Museday</span></a></li><li><a href="../../todayboard/pl/"><img src="../../../icons/todayboard.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Todayboard</span></a></li><li><a href="../../threeline/"><img src="../../../icons/threeline.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Threeline</span></a></li><li><a href="../../leafday/pl/"><img src="../../../icons/leafday.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Leafday</span></a></li><li><a href="../../feelboard/"><img src="../../../icons/feelboard.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Feelboard</span></a></li><li><a href="../../weeklybump/"><img src="../../../icons/weeklybump.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Petalweek</span></a></li><li><a href="../../rowmark/"><img src="../../../icons/rowmark.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Rowmark</span></a></li><li><a href="../../nightwick/"><img src="../../../icons/nightwick.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Nightwick</span></a></li><li><a href="../../driftfall/"><img src="../../../icons/driftfall.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Driftfall</span></a></li><li><a href="../../classicallog/"><img src="../../../icons/classicallog.png" alt="" loading="lazy" width="64" height="64"><span class="sf">ClassicalLog</span></a></li><li><a href="../../slowdial/"><img src="../../../icons/slowdial.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Slowdial</span></a></li><li><a href="../../farwalk/"><img src="../../../icons/farwalk.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Farwalk</span></a></li><li><a href="../../ukiyobook/"><img src="../../../icons/ukiyobook.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Ukiyobook</span></a></li><li><a href="../../backlabel/"><img src="../../../icons/backlabel.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Backlabel</span></a></li><li><a href="../../petalbook/"><img src="../../../icons/petalbook.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Petalbook</span></a></li><li><a href="../../awayglass/"><img src="../../../icons/awayglass.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Awayglass</span></a></li><li><a href="../../star/"><img src="../../../icons/star.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Star</span></a></li><li><a href="../../aurora/"><img src="../../../icons/aurora.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Northwatch</span></a></li><li><a href="../../bogday/"><img src="../../../icons/bogday.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Bogday</span></a></li><li><a href="../../shinkai/"><img src="../../../icons/shinkai.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Stilldeep</span></a></li><li><a href="../../noodlepass/"><img src="../../../icons/noodlepass.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Noodlepass</span></a></li><li><a href="../../whichbloom/"><img src="../../../icons/whichbloom.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Whichbloom</span></a></li><li><a href="../../dinosaur/"><img src="../../../icons/dinosaur.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Bonewalk</span></a></li><li><a href="../../giftline/"><img src="../../../icons/giftline.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Giftline</span></a></li><li><a href="../../saypost/"><img src="../../../icons/saypost.png" alt="" loading="lazy" width="64" height="64"><span class="sf">Saypost</span></a></li></ul>
+ </div>
+</section>
+
+<section class="photo close">
+ <div class="top" style="visibility:hidden" aria-hidden="true"><span class="pill">&nbsp;</span></div>
+ <div class="wsurf">
+  <div class="hd"><h2 style="font-size:clamp(26px,3.4vw,48px)">Bez łączenia z bankiem, bez konta,<br>bez subskrypcji.</h2><a class="badge " href="https://apps.apple.com/app/id6815409629?pt=129250766&ct=lp-savebar-pl&mt=8"><img src="../img/badge_en.svg" alt="Pobierz z App Store" width="163" height="54"></a></div>
+  <div class="prog">
+   <div class="bw"><div class="amt"><span>Wyjazd na Okinawę</span><span class="goal">10 000 zł</span></div>
+    <div class="bar" data-in style="--w:100%"><i></i></div></div>
+   <span class="done sf">✓</span>
   </div>
+ </div>
 </section>
+<footer class="foot "><p>Made by minari · <a href="../../../privacy/savebar/">Polityka prywatności</a> · <a href="mailto:minariapps@gmail.com">Kontakt</a> · <a href="../../../">Wszystkie aplikacje</a></p><p class="langs-row" style="text-align:center;font-size:13px;line-height:2;opacity:.75;margin:8px 16px 32px"><a href="../" hreflang="en">English</a> · <a href="../ja/" hreflang="ja">日本語</a> · <a href="../zh/" hreflang="zh-Hans">简体中文</a> · <a href="../zh-hant/" hreflang="zh-Hant">繁體中文</a> · <a href="../ko/" hreflang="ko">한국어</a> · <a href="../de/" hreflang="de">Deutsch</a> · <a href="../fr/" hreflang="fr">Français</a> · <a href="../es/" hreflang="es">Español</a> · <a href="../it/" hreflang="it">Italiano</a> · <a href="../nl/" hreflang="nl">Nederlands</a> · <b>Polski</b> · <a href="../pt/" hreflang="pt-BR">Português</a> · <a href="../ru/" hreflang="ru">Русский</a> · <a href="../th/" hreflang="th">ไทย</a> · <a href="../tr/" hreflang="tr">Türkçe</a> · <a href="../uk/" hreflang="uk">Українська</a> · <a href="../vi/" hreflang="vi">Tiếng Việt</a> · <a href="../id/" hreflang="id">Bahasa Indonesia</a></p></footer>
 
-<section class="wrap split">
-  <div class="text">
-    <h2><span class="lead">Wklej link.</span> <span class="nb">Zdjęcie i nazwa uzupełnią się same.</span></h2>
-    <p>Dodaj zdjęcie tego, na co oszczędzasz – mały widżet pokaże je w dużym formacie. Zapisz produkt ze strony sklepu w Safari – lub przyciskiem Udostępnij – jako cel, ze zdjęciem, nazwą i ceną.</p>
-  </div>
-  <div class="device"><img src="../img/edit_pl.jpg" alt="" loading="lazy"></div>
-</section>
-
-<section class="wrap split rev">
-  <div class="text">
-    <h2><span class="lead">Każdy cel.</span> <span class="nb">Ile dni zostało, ile na dzień.</span></h2>
-    <p>Z datą: ile dni zostało i ile odkładać dziennie. Każda wpłata trafia do historii, którą możesz edytować lub usuwać.</p>
-  </div>
-  <div class="device"><img src="../img/list_pl.jpg" alt="" loading="lazy"></div>
-</section>
-
-<section class="wrap pricing">
-  <h2>Ceny bez kruczków</h2>
-  <div class="plan"><h3>Za darmo</h3><p class="note">Bez reklam. Bez konta.</p><ul><li>Mały widżet z paskiem postępu i przyciskiem kwoty na jedno stuknięcie</li><li>Jeden cel – nazwa, kwota docelowa i opcjonalna data</li><li>Zdjęcie i link do produktu dla celu</li><li>Ile dni zostało i ile na dzień</li><li>Dowolna waluta, nawet inna dla każdego celu</li></ul></div>
-  <div class="plan"><h3>Savebar Pro<span class="price">24,99 zł</span></h3><p class="note">Jednorazowy zakup, bez subskrypcji.</p><ul><li>Nieograniczona liczba celów: oszczędzaj na kilka rzeczy naraz</li><li>Średnie i duże widżety z kilkoma celami i maksymalnie dwoma przyciskami kwot dla każdego</li><li>Widżety ekranu blokady</li><li>Aplikacja na Apple Watch i komplikacje na tarczę</li></ul></div>
-</section>
-
-<section class="wrap faq">
-  <h2>Częste pytania</h2>
-  <div class="q"><b>Czy jest aplikacja do celów oszczędnościowych bez subskrypcji?</b><span>Tak. Mały widżet Savebar i jeden cel są za darmo, a Pro – więcej celów i większe widżety – to jednorazowy zakup.</span></div>
-  <div class="q"><b>Ile celów mogę utworzyć za darmo?</b><span>Jeden. Savebar Pro (jednorazowy zakup, bez subskrypcji) daje nieograniczoną liczbę celów.</span></div>
-  <div class="q"><b>Czy mogę widzieć postępy na ekranie blokady?</b><span>Tak. Widżety ekranu blokady (pierścień z procentem, kwota, której jeszcze brakuje, i widok w jednym wierszu) są częścią Savebar Pro. Wersja darmowa ma mały widżet na ekranie początkowym.</span></div>
-  <div class="q"><b>Czy aplikacja łączy się z moim bankiem?</b><span>Nie. Kwoty dodajesz samodzielnie, więc nie ma logowania ani niczego do połączenia.</span></div>
-  <div class="q"><b>Czy mogę dodać pieniądze bez otwierania aplikacji?</b><span>Tak. Stuknij przycisk kwoty (np. +40 zł) w widżecie na ekranie początkowym. Aby dodać inną kwotę, otwórz aplikację i stuknij „+ Dodaj”. <a href="../guide/goal-widget/">Instrukcja krok po kroku</a></span></div>
-  <div class="q"><b>Gdzie są przechowywane moje cele i kwoty?</b><span>Na Twoim iPhonie. Nic nie jest wysyłane.</span></div>
-  <div class="q"><b>Jak zmienić kwotę na przycisku widżetu?</b><span>Otwórz cel, stuknij „…” › „Edytuj” i zmień „Kwoty w widżecie”. Średnie i duże widżety mogą pokazywać drugą kwotę.</span></div>
-  <div class="q"><b>Jak usunąć cel?</b><span>Dotknij celu na liście i przytrzymaj, a potem stuknij „Usuń”. Przez kilka sekund możesz to cofnąć.</span></div>
-  <div class="q"><b>Link ze sklepu nie uzupełnił zdjęcia.</b><span>Niektóre sklepy nie pozwalają aplikacjom odczytywać swoich stron. Wybierz wtedy zdjęcie z biblioteki.</span></div>
-</section>
-
-<!-- xapps -->
-<style>
-  .xapps { margin-top:72px; margin-bottom:72px; }
-  .xapps h2 { text-align:center; margin:0 0 24px; }
-  .xapps ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px; }
-  .xapps li { margin:0; }
-  .xapps a { display:flex; gap:16px; align-items:center; background:var(--surface, transparent); border:1px solid var(--line, transparent);
-             border-radius:24px; padding:16px 20px 16px 16px; text-decoration:none; color:var(--ink); }
-  .xapps img { width:56px; height:56px; border-radius:13px; flex:none; box-shadow:0 0 0 0.5px rgba(0,0,0,.08); }
-  .xapps a > span { color:var(--dim); font-size:15px; line-height:1.4; }
-  .xapps b { display:block; font-weight:600; font-size:17px; color:var(--ink); }
-  .xapps .note { text-align:center; color:var(--dim); font-size:15px; margin:20px 0 0; }
-</style>
-<section class="wrap xapps">
-  <h2>Więcej aplikacji</h2>
-  <ul>
-    <li><a href="../../datto/"><img src="../../../icons/datto.png" alt="" loading="lazy"><span><b>Datto</b>Odliczanie do ważnych dni</span></a></li>
-    <li><a href="../../kotoba/"><img src="../../../icons/kotoba.png" alt="" loading="lazy"><span><b>Kotoba</b>Twoje słowa jako widżet</span></a></li>
-    <li><a href="../../mantel/"><img src="../../../icons/mantel.png" alt="" loading="lazy"><span><b>Mantel</b>Twoje zdjęcia jako widżet</span></a></li>
-    <li><a href="../../bookspine/"><img src="../../../icons/bookspine.png" alt="" loading="lazy"><span><b>Bookspine</b>Twoje lektury jako widżet</span></a></li>
-    <li><a href="../../todayboard/"><img src="../../../icons/todayboard.png" alt="" loading="lazy"><span><b>Todayboard</b>Kalendarze, każdy osobno</span></a></li>
-  </ul>
-  <p class="note">Bez reklam, bez subskrypcji. Pro to jednorazowy zakup.</p>
-  <p class="note all-apps"><a href="../../../" style="display:inline;background:none;border:0;padding:0;border-radius:0;color:inherit;text-decoration:underline">Wszystkie aplikacje</a></p>
-</section>
-<!-- /xapps -->
-
-<section class="closing">
-  <p><span class="lead">Bez łączenia z bankiem,</span> bez konta, bez subskrypcji.</p>
-  <a class="badge" href="https://apps.apple.com/app/id6815409629?pt=129250766&ct=lp-savebar-pl&mt=8"><img src="../img/badge_en.svg" alt="Pobierz z App Store"></a>
-</section>
-
-<footer>Dostępne w 19 językach · iOS 17 lub nowszy · Autorka: minari · <a href="../../../privacy/savebar/">Polityka prywatności</a></footer>
-<!-- langs --><p class="langs-row" style="text-align:center;font-size:13px;line-height:2;opacity:.75;margin:8px 16px 32px"><a href="../" hreflang="en">English</a> · <a href="../ja/" hreflang="ja">日本語</a> · <a href="../zh/" hreflang="zh-Hans">简体中文</a> · <a href="../zh-hant/" hreflang="zh-Hant">繁體中文</a> · <a href="../ko/" hreflang="ko">한국어</a> · <a href="../de/" hreflang="de">Deutsch</a> · <a href="../fr/" hreflang="fr">Français</a> · <a href="../es/" hreflang="es">Español</a> · <a href="../it/" hreflang="it">Italiano</a> · <a href="../nl/" hreflang="nl">Nederlands</a> · <b>Polski</b> · <a href="../pt/" hreflang="pt-BR">Português</a> · <a href="../ru/" hreflang="ru">Русский</a> · <a href="../th/" hreflang="th">ไทย</a> · <a href="../tr/" hreflang="tr">Türkçe</a> · <a href="../uk/" hreflang="uk">Українська</a> · <a href="../vi/" hreflang="vi">Tiếng Việt</a> · <a href="../id/" hreflang="id">Bahasa Indonesia</a></p><!-- /langs -->
+</body>

@@ -1,0 +1,134 @@
+{
+ "自分の家から誰かの家まで。<br>その実際の距離を、歩いて。": {
+  "en": "From your home to someone else’s.<br>The real distance, walked.",
+  "es": "De tu casa a la de otra persona.<br>La distancia real, a pie."
+ },
+ "地球上の好きな2点を選びます。Farwalkは2点間の実際の直線距離を測り、<br>Appleのヘルスケアがすでに記録している歩行距離で、あなたをその線の上で進めます。": {
+  "en": "Pick any two places on Earth. Farwalk measures the real straight-line distance between them<br>and moves you along that line with the walking distance Apple Health already records.",
+  "es": "Elige dos lugares cualesquiera de la Tierra. Farwalk mide la distancia real en línea recta entre ellos<br>y te hace avanzar por esa línea con la distancia caminada que Salud de Apple ya registra."
+ },
+ "あと9,561km": {
+  "en": "9,561 km to go",
+  "es": "Faltan 9561 km"
+ },
+ "残りの距離が、<br>ひと目で分かる。": {
+  "en": "How far is left,<br>at a glance.",
+  "es": "Lo que falta,<br>de un vistazo."
+ },
+ "残りの距離は、ロック画面とホーム画面のウィジェットにも出ます。": {
+  "en": "The distance left also shows on your Lock Screen and Home Screen widgets.",
+  "es": "La distancia que falta también aparece en los widgets de la pantalla bloqueada y de la pantalla de inicio."
+ },
+ "あと6,400km": {
+  "en": "6,400 km to go",
+  "es": "Faltan 6400 km"
+ },
+ "出発地も目的地も、<br>自由に。": {
+  "en": "Start anywhere.<br>Go anywhere.",
+  "es": "Cualquier origen,<br>cualquier destino."
+ },
+ "住所、街、友だちの家。世界のランドマーク、自然の絶景、世界の大都市、テーマパーク、憧れのビーチも。あなたのペースで何日かかるかで分けて並びます。": {
+  "en": "An address, a city, a friend’s house. World landmarks, natural wonders, great cities, theme parks and dream beaches too — grouped by how many days they take at your pace.",
+  "es": "Una dirección, una ciudad, la casa de un amigo. También monumentos del mundo, maravillas naturales, grandes ciudades, parques temáticos y playas de ensueño, agrupados según cuántos días te llevan a tu ritmo."
+ },
+ "あと3,200km": {
+  "en": "3,200 km to go",
+  "es": "Faltan 3200 km"
+ },
+ "歩数から、<br>距離を推測しません。": {
+  "en": "No guessing distance<br>from your steps.",
+  "es": "No calcula la distancia<br>a partir de los pasos."
+ },
+ "Appleのヘルスケアの歩行＋走行の距離を、そのまま使います。Apple Watchがあると精度が上がりますが、なくても使えます。": {
+  "en": "Farwalk uses the walking + running distance in Apple Health as it is. An Apple Watch improves accuracy, but you don’t need one.",
+  "es": "Usa tal cual la distancia caminando + corriendo de Salud de Apple. Un Apple Watch mejora la precisión, pero no es necesario."
+ },
+ "あと1,000km": {
+  "en": "1,000 km to go",
+  "es": "Faltan 1000 km"
+ },
+ "歩き終えた旅路は、<br>バッジに。": {
+  "en": "Every finished journey<br>becomes a badge.",
+  "es": "Cada viaje terminado<br>se convierte en insignia."
+ },
+ "歩き終えた旅路は、すべてバッジになって残ります。無料でもProでも。": {
+  "en": "Every journey you finish stays as a badge. Free or Pro.",
+  "es": "Todos los viajes que terminas se quedan como insignias. Gratis o con Pro."
+ },
+ "両端から歩けば、<br>真ん中で出会える。": {
+  "en": "Walk from both ends,<br>and meet in the middle.",
+  "es": "Caminen desde los dos extremos<br>y encuéntrense a mitad de camino."
+ },
+ "旅路を共有して真ん中で出会う。ならんで歩く。ふたりで合算する。<br>共有には開発者のサーバーではなく、あなたのiCloudを使います。": {
+  "en": "Share a journey and meet in the middle. Walk side by side. Add up as a team.<br>Sharing uses your iCloud, not a developer server.",
+  "es": "Compartan un viaje y encuéntrense a mitad de camino. Caminen lado a lado. Sumen en equipo.<br>Para compartir se usa tu iCloud, no un servidor de la desarrolladora."
+ },
+ "お支払いについて": {
+  "en": "How it is paid for",
+  "es": "Cómo se paga"
+ },
+ "無料": {
+  "en": "Free",
+  "es": "Gratis"
+ },
+ "¥0": {
+  "en": "$0",
+  "es": "0 €"
+ },
+ "一度にひとつの旅路を、距離の制限なく": {
+  "en": "One journey at a time, any distance",
+  "es": "Un viaje a la vez, de cualquier distancia"
+ },
+ "歩き終えた旅路はすべて残る": {
+  "en": "Every finished journey is kept",
+  "es": "Todos los viajes terminados se conservan"
+ },
+ "ロック画面とホーム画面のウィジェット": {
+  "en": "Lock Screen and Home Screen widgets",
+  "es": "Widgets de la pantalla bloqueada y de la pantalla de inicio"
+ },
+ "広告なし・アカウント不要": {
+  "en": "No ads, no account",
+  "es": "Sin anuncios ni cuenta"
+ },
+ "¥1,500": {
+  "en": "$9.99",
+  "es": "9,99 €"
+ },
+ "3本を同時に": {
+  "en": "Three journeys at once",
+  "es": "Tres viajes a la vez"
+ },
+ "遠征（月・南極と北極・世界一周）とロケ地": {
+  "en": "Expeditions (the Moon, the Poles, around the world) and Film Locations",
+  "es": "Expediciones (la Luna, los Polos, la vuelta al mundo) y Lugares de rodaje"
+ },
+ "金色のバッジ": {
+  "en": "Gold badges",
+  "es": "Insignias doradas"
+ },
+ "到着予想": {
+  "en": "Arrival forecast",
+  "es": "Previsión de llegada"
+ },
+ "自分好みのテーマカラー": {
+  "en": "Your own theme colors",
+  "es": "Tus propios colores de tema"
+ },
+ "もう1本¥500（何本でも購入可）・ふたりでPro¥2,500。すべて買い切り・サブスクなし。": {
+  "en": "One more journey $2.99 (buy as many as you like) · Pro for two $14.99. All one-time purchases, no subscription.",
+  "es": "Un viaje más 2,99 € (compra todos los que quieras) · Pro para dos 17,99 €. Todo es compra única, sin suscripción."
+ },
+ "ほかのアプリ": {
+  "en": "More apps",
+  "es": "Más apps"
+ },
+ "誰かのところまで、<br>歩いてみる。": {
+  "en": "Walk all the way<br>to someone.",
+  "es": "Camina hasta<br>donde está alguien."
+ },
+ "App Storeからダウンロード": {
+  "en": "Download on the App Store",
+  "es": "Descargar en el App Store"
+ }
+}

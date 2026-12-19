@@ -1,0 +1,98 @@
+{
+ "シーズンの発売日は、<br>逃すと次が1年後です。": {
+  "en": "Miss the season’s on-sale date,<br>and the next one is a year away."
+ },
+ "ClassicalLogは、聴いた演奏会を貯めながら、次に買うべき日を知らせるアプリです。<br>チケットの発売日は公演の3〜5か月前に決まります。決まった時点で分かれば、十分に間に合います。": {
+  "en": "ClassicalLog keeps the concerts you have heard and tells you when to buy next.<br>Ticket on-sale dates are set three to five months before a concert. Know as soon as they are set, and you are in plenty of time."
+ },
+ "本日のプログラム": {
+  "en": "Tonight’s Programme"
+ },
+ "第1部": {
+  "en": "Part I"
+ },
+ "発売日を知らせる": {
+  "en": "On-sale date alerts"
+ },
+ "気になる団体を選んでおくと、チケットの発売日が決まったときにお知らせします。": {
+  "en": "Choose the ensembles you follow, and you will be told when their ticket on-sale dates are set."
+ },
+ "第2部": {
+  "en": "Part II"
+ },
+ "席は、<br>自分の記録から選ぶ": {
+  "en": "Choose your seat<br>from your own record"
+ },
+ "座った席と感想をホールのブロック単位で残せます。次に同じホールで買うとき、他人の評価ではなく自分の記録を見て決められます。まだ座っていないブロックも分かります。": {
+  "en": "Keep the seat you sat in and what you thought of it, block by block in each hall. Next time you buy for that hall, decide from your own notes, not other people’s ratings. You can also see the blocks you have not sat in yet."
+ },
+ "第3部": {
+  "en": "Part III"
+ },
+ "曲を数える": {
+  "en": "Count the music"
+ },
+ "同じ交響曲を何度聴いたか、ある作曲家の全曲まであと何曲か。曲目を構造化して持っているので、演奏会の一覧では出てこない見え方ができます。": {
+  "en": "How many times you have heard the same symphony, how many works are left in a composer’s cycle. The programme is stored piece by piece, so you see what a list of concerts cannot show."
+ },
+ "アンコール": {
+  "en": "Encore"
+ },
+ "書き出せる": {
+  "en": "Export"
+ },
+ "いつでもJSONとCSVで持ち出せます。": {
+  "en": "Take everything out as JSON and CSV, whenever you like."
+ },
+ "料金のこと": {
+  "en": "Pricing, plainly"
+ },
+ "無料": {
+  "en": "Free"
+ },
+ "¥0": {
+  "en": "$0"
+ },
+ "演奏会の記録・台帳・座席の記録・書き出し（件数の制限なし）": {
+  "en": "Concert log, ledger, seat notes and export (no limit)"
+ },
+ "通知は1団体まで（発売日を月に1回まとめてお知らせ）": {
+  "en": "Alerts for one ensemble (on-sale dates sent together once a month)"
+ },
+ "広告なし・アカウント不要": {
+  "en": "No ads, no account"
+ },
+ "Lifetime ¥4,000": {
+  "en": "Lifetime"
+ },
+ "通知を受け取る団体が無制限": {
+  "en": "Alerts for as many ensembles as you like"
+ },
+ "発売日の前日にお知らせ": {
+  "en": "A reminder the day before tickets go on sale"
+ },
+ "月額・年額の購読か、更新のない買い切りから選べます": {
+  "en": "Choose a monthly or yearly subscription, or a one-time Lifetime purchase that never renews"
+ },
+ "サブスクリプションは期間終了の24時間以上前に解約しない限り自動更新されます。解約と管理はAppleアカウントの設定から行えます。": {
+  "en": "Subscriptions renew automatically unless cancelled at least 24 hours before the period ends. Cancel and manage them in your Apple Account settings."
+ },
+ "利用規約": {
+  "en": "Terms of Use"
+ },
+ "・": {
+  "en": "·"
+ },
+ "プライバシーポリシー": {
+  "en": "Privacy Policy"
+ },
+ "ほかのアプリ": {
+  "en": "More apps"
+ },
+ "次の発売日を、逃さない。": {
+  "en": "Never miss the next on-sale date."
+ },
+ "App Storeからダウンロード": {
+  "en": "Download on the App Store"
+ }
+}

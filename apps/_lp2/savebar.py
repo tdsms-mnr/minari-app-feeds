@@ -73,11 +73,16 @@ CSS = """
 
 JS = """
 addEventListener('DOMContentLoaded',()=>{
- // ＋で決めた金額を足す（見本：1回¥10,000）
- const goal=300000;let saved=192000;
- const b=document.querySelector('.plus'),left=document.querySelector('.left'),bar=document.querySelector('.hero-bar i');
- b&&b.addEventListener('click',()=>{saved=Math.min(goal,saved+10000);bar.style.width=(saved/goal*100)+'%';
-  left.textContent=saved>=goal?'¥300,000':'あと¥'+(goal-saved).toLocaleString('ja-JP');});
+ // ＋で金額を足す。数字は書かれている文（言語ごとの訳）から読む＝目標のおよそ1/30（1・2・5の切りのいい額）ずつ減らす
+ const b=document.querySelector('.plus'),left=document.querySelector('.left'),goalEl=document.querySelector('.goal'),bar=document.querySelector('.hero-bar i');
+ if(!b||!left||!goalEl)return;
+ const num=t=>{const m=t.match(/\\d[\\d.,\\s\\u00a0\\u202f]*\\d|\\d/);return m?{s:m[0],n:+m[0].replace(/\\D/g,'')}:null};
+ const g=num(goalEl.textContent),l0=num(left.textContent);if(!g||!l0)return;
+ const sep=(l0.s.match(/[.,\\s\\u00a0\\u202f]/)||[''])[0];
+ const fmt=n=>String(n).replace(/\\B(?=(\\d{3})+(?!\\d))/g,sep);
+ const tpl=left.textContent,step=(()=>{const r=g.n/30,p=Math.pow(10,Math.floor(Math.log10(r))),m=r/p;return Math.max(1,(m<1.5?1:m<3.5?2:m<7.5?5:10)*p)})();let rest=l0.n;
+ b.addEventListener('click',()=>{rest=Math.max(0,rest-step);bar.style.width=((g.n-rest)/g.n*100)+'%';
+  left.textContent=rest<=0?goalEl.textContent:tpl.replace(l0.s,fmt(rest));});
 });
 """
 
@@ -150,7 +155,7 @@ def build(k, cur):
  <div class="wsurf">
   <div class="hd"><h2 style="font-size:clamp(26px,3.4vw,48px)">銀行連携なし・アカウント不要・<br>サブスクなし。</h2>{k.badge(cur['store'])}</div>
   <div class="prog">
-   <div class="bw"><div class="amt"><span>沖縄旅行</span><span>¥300,000</span></div>
+   <div class="bw"><div class="amt"><span>沖縄旅行</span><span class="goal">¥300,000</span></div>
     <div class="bar" data-in style="--w:100%"><i></i></div></div>
    <span class="done sf">✓</span>
   </div>

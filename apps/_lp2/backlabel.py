@@ -54,13 +54,18 @@ CSS = """
 """
 
 
+# 見本のラベル（ko のページは日本の化粧品を韓国語で読む＝元のラベルは日本語）
+LABEL_KO = '<div class="ko">전성분</div><div class="kol">정제수, 글리세린, 나이아신아마이드, 부틸렌글라이콜, 판테놀, …</div>'
+LABEL_JA = '<div class="ko">全成分</div><div class="kol">水、グリセリン、ナイアシンアミド、BG、パンテノール、…</div>'
+
+
 def build(k, cur):
-    rows = [("水", "溶かす・薄める"), ("グリセリン", "保湿"), ("ナイアシンアミド", "肌を整える"), ("BG", "保湿"), ("パンテノール", "肌を整える")]
+    rows = [("水", "溶かす・薄める"), ("グリセリン", "保湿"), ("ナイアシンアミド", "肌を整える"), ({"en": "Butylene Glycol", "ko": "부틸렌글라이콜"}.get(k.L, "BG"), "保湿"), ("パンテノール", "肌を整える")]
     lis = "".join('<li style="transition-delay:%.2fs"><span>%s</span><span class="dots"></span><span>%s</span></li>' % (0.15 * i, a, b)
                   for i, (a, b) in enumerate(rows))
     lis += '<li class="faint" style="transition-delay:.9s"><span>（かすれた文字）</span><span class="dots"></span><span class="tag">未確定</span></li>'
     label = f"""<div class="label" data-in role="img" aria-label="化粧品の裏のラベルと日本語の全成分">
-   <div class="ko">전성분</div><div class="kol">정제수, 글리세린, 나이아신아마이드, 부틸렌글라이콜, 판테놀, …</div>
+   {LABEL_KO if k.L != "ko" else LABEL_JA}
    <div class="thick"></div><div class="jah">全成分</div><ul>{lis}</ul></div>"""
     feats = [
         ("result", "成分ごとに、\n何のための成分かを一言で。", "韓国語・英語・日本語の全成分表を読めます。토너（化粧水）のような種類の名前も分かります。使い方と注意書きは、iPhoneの中で翻訳します。", True, ""),

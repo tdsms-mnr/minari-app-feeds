@@ -1,0 +1,134 @@
+{
+ "ロック画面で＋1段。<br>針を持ったまま。": {
+  "en": "+1 row from your Lock Screen.<br>Hands stay on the needles.",
+  "es": "+1 vuelta desde la pantalla bloqueada.<br>Sin soltar las agujas."
+ },
+ "アプリを開かずに、ロック画面・ダイナミックアイランド・アクションボタンから数えられます。<br>ホーム画面のウィジェットの＋1・−1は無料。": {
+  "en": "Count without opening the app — from the Lock Screen, the Dynamic Island or the Action Button.<br>+1 and −1 on the Home Screen widget are free.",
+  "es": "Cuenta sin abrir la app: desde la pantalla bloqueada, la Dynamic Island o el botón de acción.<br>El +1 y −1 del widget de la pantalla de inicio son gratis."
+ },
+ "段": {
+  "en": "rows",
+  "es": "vueltas"
+ },
+ "ホーム画面で、<br>そのまま＋1。": {
+  "en": "Tap +1 right on<br>your Home Screen.",
+  "es": "Toca +1 directo en<br>tu pantalla de inicio."
+ },
+ "Smallウィジェットは無料。＋1と−1を、アプリを開かずにそのまま押せます。<br>ProのMedium・Largeウィジェットには、繰り返しの中の位置と目標までの進み具合も。": {
+  "en": "The Small widget is free: tap +1 and −1 without opening the app.<br>With Pro, the Medium and Large widgets also show where you are in the repeat and progress to your target.",
+  "es": "El widget pequeño es gratis: toca +1 y −1 sin abrir la app.<br>Con Pro, los widgets mediano y grande también muestran en qué punto de la repetición vas y tu avance hacia la meta."
+ },
+ "編み図に、<br>今の段の印。": {
+  "en": "Your pattern,<br>with a row marker.",
+  "es": "Tu patrón,<br>con un marcador de vuelta."
+ },
+ "作品に編み図（PDFや紙の編み図の写真）を付けて、今の段に印を置いたまま数えられます。<br>＋1で印も1段進みます。無料です。": {
+  "en": "Attach a pattern (a PDF or a photo of a paper chart) to a project and keep a marker on your row while you count.<br>+1 moves the marker too. Free.",
+  "es": "Agrega un patrón (PDF o foto de un esquema en papel) a un proyecto y cuenta con un marcador en tu vuelta.<br>Con +1, el marcador también avanza. Gratis."
+ },
+ "作品ごとに、<br>段数と繰り返し。": {
+  "en": "Every project,<br>its own count and repeat.",
+  "es": "Cada proyecto,<br>con su cuenta y su repetición."
+ },
+ "作品は何個でも。目標段数（「あと78段」）と、繰り返し（「6段ごと」の中のいまの位置）を作品ごとに持てます。": {
+  "en": "As many projects as you like. Each one keeps its own target (“78 rows to go”) and repeat (where you are in “every 6 rows”).",
+  "es": "Todos los proyectos que quieras. Cada uno con su meta («faltan 78 vueltas») y su repetición (en qué punto de «cada 6 vueltas» vas)."
+ },
+ "あと78段": {
+  "en": "78 rows to go",
+  "es": "Faltan 78 vueltas"
+ },
+ "6段ごと": {
+  "en": "Every 6 rows",
+  "es": "Cada 6 vueltas"
+ },
+ "7回目 · 6/6段": {
+  "en": "Repeat 7 · 6/6",
+  "es": "Repetición 7 · 6/6"
+ },
+ "料金のこと": {
+  "en": "Pricing, plainly",
+  "es": "Precios, sin rodeos"
+ },
+ "無料": {
+  "en": "Free",
+  "es": "Gratis"
+ },
+ "¥0": {
+  "en": "$0",
+  "es": "0 €"
+ },
+ "ホーム画面のSmallウィジェット（＋1・−1）": {
+  "en": "Small Home Screen widget (+1 and −1)",
+  "es": "Widget pequeño de la pantalla de inicio (+1 y −1)"
+ },
+ "編み図に今の段の印": {
+  "en": "A row marker on your pattern",
+  "es": "Marcador de vuelta en tu patrón"
+ },
+ "作品は何個でも": {
+  "en": "As many projects as you like",
+  "es": "Todos los proyectos que quieras"
+ },
+ "広告なし・アカウント不要": {
+  "en": "No ads, no account",
+  "es": "Sin anuncios ni cuenta"
+ },
+ "¥1,300": {
+  "en": "$7.99",
+  "es": "8,99 €"
+ },
+ "ロック画面の段数カウンター（ロック画面・ダイナミックアイランド・StandBy）": {
+  "en": "Lock Screen counter (Lock Screen, Dynamic Island, StandBy)",
+  "es": "Contador en la pantalla bloqueada (pantalla bloqueada, Dynamic Island, StandBy)"
+ },
+ "コントロール「＋1段」（iOS 18以降）": {
+  "en": "“+1 row” control (iOS 18 or later)",
+  "es": "Control «+1 vuelta» (iOS 18 o posterior)"
+ },
+ "Medium・Largeウィジェット：繰り返しの位置と目標までの進み具合": {
+  "en": "Medium and Large widgets: where you are in the repeat and progress to your target",
+  "es": "Widgets mediano y grande: en qué punto de la repetición vas y tu avance hacia la meta"
+ },
+ "ロック画面ウィジェット：段数と目標までのゲージ": {
+  "en": "Lock Screen widgets: your count and a gauge to your target",
+  "es": "Widgets de pantalla bloqueada: tu cuenta y una barra hasta tu meta"
+ },
+ "買い切り・サブスクなし。ロック画面のカウンターは、iOSの仕様で1回につき最長8時間ほど表示されます。": {
+  "en": "One-time purchase, no subscription. iOS shows the Lock Screen counter for up to about 8 hours at a time.",
+  "es": "Compra única, sin suscripción. iOS muestra el contador de la pantalla bloqueada hasta unas 8 horas seguidas."
+ },
+ "ほかのアプリ": {
+  "en": "More apps",
+  "es": "Más apps"
+ },
+ "針を持ったまま、＋1段。": {
+  "en": "Hands on the needles. +1 row.",
+  "es": "Sin soltar las agujas, +1 vuelta."
+ },
+ "App Storeからダウンロード": {
+  "en": "Download on the App Store",
+  "es": "Descargar en el App Store"
+ },
+ "1段戻す": {
+  "en": "Undo a row",
+  "es": "Quitar una vuelta"
+ },
+ "1段進める": {
+  "en": "Add a row",
+  "es": "Sumar una vuelta"
+ },
+ "ロック画面の段数カウンター": {
+  "en": "Lock Screen counter",
+  "es": "Contador en la pantalla bloqueada"
+ },
+ "Rowmarkのホーム画面のウィジェット": {
+  "en": "Rowmark widgets on the Home Screen",
+  "es": "Widgets de Rowmark en la pantalla de inicio"
+ },
+ "Rowmarkの作品の画面": {
+  "en": "Rowmark’s project screen",
+  "es": "Pantalla de proyecto de Rowmark"
+ }
+}

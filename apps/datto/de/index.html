@@ -38,106 +38,143 @@
 <link rel="alternate" hreflang="vi" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/datto/vi/">
 <link rel="alternate" hreflang="id" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/datto/id/">
 <link rel="alternate" hreflang="x-default" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/datto/">
+<meta name="theme-color" content="#E9E4DF">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
-  :root { --bezel:#332B24; --bg:#FAF7F2; --surface:#FFFFFF; --ink:#332B24; --dim:#6B6B6B; --track:#EFE7DB; --accent:#B0735C; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bezel:#3A3A3C; --bg:#171513; --surface:#332F2C; --ink:#EFEAE4; --dim:#A09A94; --track:#3A3A3C; --accent:#D3987E; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink);
-         font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", sans-serif;
-         -webkit-font-smoothing: antialiased; line-height:1.6; }
-  a { color:var(--accent); }
-  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
-  .nav { position:sticky; top:12px; z-index:2; display:flex; justify-content:center; padding:0 16px; }
-  .nav-inner { display:flex; align-items:center; gap:10px; padding:8px 18px 8px 10px; border-radius:999px;
-               background:color-mix(in srgb, var(--surface) 80%, transparent); backdrop-filter:blur(12px);
-               box-shadow:0 1px 8px rgba(0,0,0,.06); font-weight:600; font-size:15px; }
-  .nav img { width:28px; height:28px; border-radius:7px; }
-  .nav .lang { font-weight:400; font-size:14px; color:var(--dim); text-decoration:none; margin-left:8px; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;
+ font-weight:500;line-height:1.75;-webkit-font-smoothing:antialiased;word-break:auto-phrase;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.sf{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;letter-spacing:-.01em}
+.w{max-width:1248px;margin:0 auto;padding:0 24px;position:relative}
+h1,h2,.h1,.h2,.h3{font-weight:700;margin:0;letter-spacing:.04em;line-height:1.4}
+h1,.h1{font-size:clamp(34px,4.6vw,66px)}
+h2,.h2{font-size:clamp(25px,3.6vw,52px)}
+.h3{font-size:clamp(24px,2.8vw,40px)}
+.lead{font-size:clamp(16px,1.4vw,20px);opacity:.82;margin:24px 0 0;max-width:34em}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:28px 48px;position:relative;z-index:3}
+.nav-app{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:18px}
+.nav-app img{width:36px;height:36px;border-radius:8px}
+.nav-lang{font-size:15px;text-decoration:none;opacity:.8}
+.badge{display:inline-block;margin-top:36px}
+.badge img{height:54px;width:auto}
+.ph{margin:0;aspect-ratio:600/1304;border-radius:12.5%/5.752%;overflow:hidden;
+ box-shadow:0 24px 60px -20px rgba(0,0,0,.28);background:#000}
+.ph img{width:100%;height:100%;object-fit:cover}
+.crop{background-repeat:no-repeat;border-radius:28px}
+.sec{position:relative;padding:clamp(80px,10vw,150px) 0}
+.row{display:grid;grid-template-columns:1fr minmax(240px,380px);gap:clamp(40px,6vw,120px);align-items:center}
+.row.rev{grid-template-columns:minmax(240px,380px) 1fr}
+.row.rev>.ph,.row.rev>.vis{order:-1}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.pcard{border-radius:28px;padding:36px 40px 40px;background:var(--p-free,#fff);color:var(--p-free-ink,var(--ink))}
+.pcard.pro{background:var(--p-pro,#333);color:var(--p-pro-ink,#fff)}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:20px}
+.phead .pp{font-size:26px}
+.pcard ul{list-style:none;padding:0;margin:20px 0 0;font-size:16px;line-height:1.9;opacity:.88}
+.pnote{font-size:13px;opacity:.65;margin:14px 0 0}
+.terms{font-size:13px;opacity:.7;margin:20px 0 0;line-height:1.8}
+.xa{list-style:none;margin:40px 0 0;padding:0}
+.xa a{text-decoration:none}
+.xa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:28px 12px}
+.xa-grid a{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;text-align:center}
+.xa-grid img{width:64px;height:64px;border-radius:14px;box-shadow:0 0 0 .5px rgba(0,0,0,.1)}
+.xa-chips{display:flex;flex-wrap:wrap;gap:12px}
+.xa-chips a{display:flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--chip,#fff);font-size:14px;font-weight:600}
+.xa-chips img{width:28px;height:28px;border-radius:7px}
+.xa-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 32px}
+.xa-list a{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule,rgba(0,0,0,.1));font-size:14px}
+.xa-list img{width:44px;height:44px;border-radius:10px}
+.xa-list b{display:block;font-size:16px}
+.xa-list span{opacity:.75}
+.xa-list b{opacity:1}
+.faq{max-width:860px;margin:0 auto}
+.faq .q{border-top:1px solid var(--rule,rgba(0,0,0,.12));padding:20px 0}
+.faq .q:last-of-type{border-bottom:1px solid var(--rule,rgba(0,0,0,.12))}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;position:relative;padding-right:32px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:-2px;font-size:22px;font-weight:400;opacity:.6}
+.faq details[open] summary::after{content:"−"}
+.faq .q p{margin:10px 0 0;opacity:.8;font-size:16px}
+.faq h2{margin-bottom:32px}
+.faq .guides{margin:24px 0 0;font-size:15px}
+.foot{text-align:center;font-size:13px;padding:40px 24px 24px;opacity:.8}
+.foot p{margin:0 0 8px}
+.foot a{text-decoration:none}
+.foot .langs-row{opacity:.8}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+/* 出てくる動き（JS が html に .js を付けたときだけ） */
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js [data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none;transition:none}}
+@media (max-width:820px){
+ .nav{padding:20px 20px}
+ .row,.row.rev{grid-template-columns:1fr;gap:48px}
+ .row>.ph,.row.rev>.ph{width:min(72vw,320px);justify-self:center}
+ .row.rev>.ph,.row.rev>.vis{order:0}
+ .price{grid-template-columns:1fr}
+ .pcard{padding:28px 24px 32px}
+ .xa-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:22px 8px}
+ .xa-grid img{width:56px;height:56px;border-radius:12px}
+ .xa-grid a{font-size:11px}
+ .badge img{height:48px}
+ p br{display:none}
+}
 
-  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center; padding-top:56px; padding-bottom:80px; }
-  h1 { font-size:52px; line-height:1.15; font-weight:700; letter-spacing:-0.03em; margin:0 0 24px; }
-  .lead { color:var(--accent); }
-  .sub { font-size:18px; color:var(--dim); margin:0 0 32px; max-width:30em; }
-  .badge { display:inline-block; }
-  .badge img { height:54px; display:block; }
-  .facts { display:flex; flex-wrap:wrap; gap:8px; margin:28px 0 0; padding:0; list-style:none; }
-  .facts li { font-size:14px; padding:6px 12px; border-radius:999px; background:var(--track); }
+:root{--bg:#FAF7F3;--ink:#2F2925;--p-free:#fff;--p-pro:#3A322D}
+.ev{position:relative;padding:130px 0 110px}
+.ev .row{align-items:center}
+.ev .cap{font-size:18px;opacity:.75;margin:0}
+.big{display:flex;align-items:baseline;gap:14px;margin:4px 0 30px}
+.big small{font-size:26px;opacity:.7}
+.big b{font-size:clamp(120px,15vw,220px);line-height:.95;font-weight:600;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.ev h1,.ev h2{color:var(--hd)}
+.ev h1{font-size:clamp(32px,4.4vw,64px)}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.chips span{height:48px;padding:0 26px;border-radius:24px;background:rgba(255,255,255,.7);font-weight:700;font-size:18px;display:flex;align-items:center;color:var(--c)}
+.prob{font-size:15px;opacity:.8;margin-top:14px;color:var(--c)}
+.pal{display:grid;grid-template-columns:repeat(6,56px);gap:16px;margin-top:44px}
+.pal i{width:56px;height:56px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.js .pal:not(.in) i{transform:scale(0)}
+.wid{border-radius:40px;width:100%;max-width:460px;box-shadow:0 24px 60px -20px rgba(0,0,0,.28)}
+.r2{grid-template-columns:1fr minmax(260px,460px)}
+.pricesec{background:var(--bg)}
+.pricesec .pcard.free{border:1px solid #E6DED6}
+.xsec{background:var(--bg)}
+.close{background:#B0735C;color:#fff;text-align:center;padding:120px 0 24px}
+.close .cap{font-size:22px;opacity:.8}
+.close .today{font-size:clamp(110px,14vw,200px);font-weight:700;line-height:1.15;letter-spacing:.02em}
+.close h2{font-size:clamp(28px,3.4vw,48px);margin-top:40px}
+.close .badge{margin:40px auto 0}
+.close .foot{margin-top:100px}
+@media (max-width:820px){
+ .ev{padding:80px 0}
+ .big small{font-size:18px}
+ .pal{grid-template-columns:repeat(6,1fr);gap:10px}.pal i{width:100%;height:auto;aspect-ratio:1}
+ .r2{grid-template-columns:1fr}.wid{justify-self:center;max-width:320px;border-radius:28px}
+ .chips span{height:42px;padding:0 18px;font-size:16px}
+}
+h1,h2,h3,.h1,.h2,.h3{letter-spacing:0}body{word-break:normal;overflow-wrap:break-word}</style>
+<script>
+if(!/still/.test(location.search))document.documentElement.classList.add('js');
+addEventListener('DOMContentLoaded',()=>{
+ const io=new IntersectionObserver(es=>{for(const x of es){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}},{rootMargin:'0px 0px -12% 0px'});
+ document.querySelectorAll('[data-r],[data-in]').forEach(el=>io.observe(el));
+});
 
-  .device { width:100%; max-width:300px; aspect-ratio:1206/2622; border:10px solid var(--bezel); border-radius:52px;
-            overflow:hidden; box-shadow:0 30px 60px -20px rgba(60,40,20,.35); background:#000; justify-self:center; }
-  .device img { width:100%; height:100%; object-fit:cover; display:block; }
-
-  .statement { text-align:center; padding:96px 24px; }
-  .statement p { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 auto; max-width:22em; }
-
-  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; padding-bottom:96px; }
-  .card { background:var(--surface); border-radius:32px; overflow:hidden; display:flex; flex-direction:column; }
-  .card .shot { background:var(--track); padding:32px 32px 0; display:flex; justify-content:center; align-items:flex-start;
-                height:380px; overflow:hidden; }
-  .card .shot.bottom { align-items:flex-end; padding:0 32px 32px; }
-  .card .shot .device { max-width:210px; border-width:7px; border-radius:36px; box-shadow:0 20px 40px -20px rgba(60,40,20,.35); }
-  .card .shot .watch { width:200px; aspect-ratio:416/496; border:10px solid var(--bezel); border-radius:48px; overflow:hidden;
-                       background:#000; margin-top:40px; box-shadow:0 20px 40px -20px rgba(60,40,20,.35); }
-  .card .shot .watch img { width:100%; display:block; }
-  .card p { margin:0; padding:24px 28px 28px; font-size:17px; color:var(--dim); }
-  .card p b { color:var(--ink); font-weight:600; }
-  .pro { display:inline-block; font-size:12px; font-weight:600; color:var(--accent); border:1px solid currentColor;
-         border-radius:999px; padding:1px 8px; margin-left:6px; vertical-align:2px; }
-
-  .split { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; padding-bottom:96px; }
-  .split.rev .text { order:2; }
-  h2 { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 0 20px; }
-  .split .text p { font-size:18px; color:var(--dim); margin:0; max-width:28em; }
-
-  .pricing { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding-bottom:96px; }
-  .pricing h2 { grid-column:1/-1; text-align:center; margin-bottom:12px; }
-  .plan { background:var(--surface); border-radius:32px; padding:32px; }
-  .plan h3 { font-size:22px; letter-spacing:-0.02em; margin:0 0 4px; }
-  .plan .note { color:var(--dim); margin:0 0 16px; font-size:15px; }
-  .plan ul { margin:0; padding-left:1.1em; }
-  .plan li { margin:.35em 0; }
-
-  .faq { max-width:760px; padding-bottom:96px; }
-  .faq h2 { text-align:center; margin-bottom:32px; }
-  .faq .q { border-top:1px solid var(--track); padding:20px 0; }
-  .faq .q:last-child { border-bottom:1px solid var(--track); }
-  .faq .q b { display:block; font-weight:600; margin-bottom:4px; }
-  .faq .q span { color:var(--dim); }
-
-  .closing { text-align:center; padding:32px 24px 96px; }
-  .closing p { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 auto 32px; max-width:18em; }
-  footer { text-align:center; color:var(--dim); font-size:14px; padding:0 24px 48px; }
-
-  @media (max-width: 820px) {
-    .wrap { padding:0 16px; }
-    .hero, .split, .pricing { grid-template-columns:1fr; gap:40px; }
-    .hero { padding-top:48px; padding-bottom:64px; }
-    .split.rev .text { order:0; }
-    h1 { font-size:40px; }
-    h2, .statement p, .closing p { font-size:30px; }
-    .statement { padding:64px 16px; }
-    .cards { grid-template-columns:1fr; padding-bottom:64px; }
-    .split, .pricing, .faq { padding-bottom:64px; }
-    .device { max-width:260px; }
-  }
-</style>
-<style>
-  :lang(ja) h1, :lang(ja) h2, :lang(ja) .statement p, :lang(ja) .closing p { letter-spacing:0.01em; line-height:1.35; }
-  :lang(ja) h1 { font-size:46px; }
-  @media (max-width: 820px) { :lang(ja) h1 { font-size:34px; } :lang(ja) h2, :lang(ja) .statement p, :lang(ja) .closing p { font-size:26px; } }
-  :lang(ja) body { word-break:auto-phrase; }
-  .nb { display:inline-block; }
-  :lang(zh-Hant) body { font-family:-apple-system, BlinkMacSystemFont, "PingFang TC", "Helvetica Neue", sans-serif; }
-  :lang(zh-Hant) h1, :lang(zh-Hant) h2, :lang(zh-Hant) .statement p, :lang(zh-Hant) .closing p { letter-spacing:0.01em; line-height:1.35; }
-  .plan h3 .price { font-weight:400; color:var(--dim); margin-left:8px; }
-  .card .shot.flush { padding:0; }
-  .card .shot.flush img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
-  .card .shot.swatches { align-items:center; padding:32px; }
-  .swatches ul { display:grid; grid-template-columns:repeat(4, 44px); gap:16px; margin:0; padding:0; list-style:none; }
-  .swatches li { width:44px; height:44px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.06); }
-</style>
+addEventListener('DOMContentLoaded',()=>{
+ if(!document.documentElement.classList.contains('js')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ // 数字が前の節の日数から数え下がる
+ const io=new IntersectionObserver(es=>{for(const x of es){if(!x.isIntersecting)continue;io.unobserve(x.target);
+  const b=x.target,to=+b.dataset.to,from=+b.dataset.from,t0=performance.now(),d=1100;
+  const f=t=>{const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);b.textContent=Math.round(from+(to-from)*e);if(p<1)requestAnimationFrame(f);};
+  requestAnimationFrame(f);}},{threshold:.6});
+ document.querySelectorAll('.big b[data-from]').forEach(b=>{b.textContent=b.dataset.from;io.observe(b);});
+});
+</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -242,91 +279,87 @@
  ]
 }
 </script>
+<body class="lp-datto">
 
-<nav class="nav"><div class="nav-inner"><img src="../img/icon.png" alt="">Datto<a class="lang" href="../ja/">日本語</a></div></nav>
-
-<section class="wrap hero">
+<header class="ev" style="background:#E9E4DF;color:#6E5F55;--hd:#2F2925;padding-top:0">
+ <nav class="nav "><a class="nav-app" href="./"><img src="../../../icons/datto.png" alt="" width="36" height="36"><span class="sf">Datto</span></a><a class="nav-lang sf" href="../" hreflang="en">English</a></nav>
+ <div class="w row" style="margin-top:40px">
   <div>
-    <h1><span class="lead">Du musst sie nicht öffnen,</span> <span class="nb">um zu sehen, wie viele Tage noch bleiben.</span></h1>
-    <p class="sub">Ein ruhiger Countdown: Die verbleibenden Tage stehen auf deinem Home-Bildschirm, und Erinnerungen machen nie ein Geräusch.</p>
-    <a class="badge" href="https://apps.apple.com/app/id6796972154?pt=129250766&ct=lp-datto-de&mt=8"><img src="../img/badge_en.svg" alt="Laden im App Store"></a>
-    <ul class="facts"><li>Kein Abo</li><li>Keine Werbung</li><li>Kein Konto</li></ul>
+   <p class="cap">Umzug Do., 22.04.2027</p>
+   <div class="big"><small>noch</small><b class="sf" data-to="127" data-from="127">127</b><small>Tage</small></div>
+   <h1 data-r>Ohne die App zu öffnen,<br>siehst du, wie viele Tage bleiben.</h1>
+   <p class="lead" data-r style="color:#2F2925">Die verbleibenden Tage auf dem Home-Bildschirm. Erinnerungen an Meilensteine machen nie ein Geräusch.</p>
+   <a class="badge " href="https://apps.apple.com/app/id6796972154?pt=129250766&ct=lp-datto-de&mt=8"><img src="../img/badge_en.svg" alt="Laden im App Store" width="163" height="54"></a>
   </div>
-  <div class="device"><img src="../img/list_en.jpg" alt="Countdowns in Datto"></div>
-</section>
+  <figure class="ph "><img src="../img/lp2/home_en.jpg" alt="Home-Bildschirm mit Datto-Widgets" loading="lazy" decoding="async"></figure>
+ </div>
+</header>
 
-<section class="statement">
-  <p><span class="lead">Eine Prüfung, eine Frist, ein Geburtstag, eine Reise, ein Umzug –</span> <span class="nb">du trägst den Tag nur einmal ein.</span></p>
-</section>
-
-<section class="wrap cards">
-  <div class="card">
-    <div class="shot flush"><img src="../img/widget_en.jpg" alt="" loading="lazy"></div>
-    <p><b>Sehen, ohne die App zu öffnen.</b> Ein Widget auf dem Home-Bildschirm bleibt dauerhaft kostenlos, dazu bis zu drei Ereignisse.</p>
+<section class="ev" style="background:#EFE5E1;color:#7A5A5E;--hd:#3A2C2E;--c:#7A5A5E">
+ <div class="w row">
+  <div>
+   <p class="cap">Jahrestag Mo., 15.03.2027</p>
+   <div class="big"><small>noch</small><b class="sf" data-to="89" data-from="127">89</b><small>Tage</small></div>
+   <h2 data-r>Wiederholungen<br>und Erinnerungen an Meilensteine.</h2>
+   <p class="lead" data-r style="color:#3A2C2E">Jährlich oder monatlich wiederholen – es läuft von selbst weiter.<br>Erinnerungen 100 Tage vorher, am Vortag, am Tag selbst und mehr. Ohne Ton.</p>
+   <div class="chips"><span>100 Tage vorher</span><span>1 Tag vorher</span><span>Am Tag selbst</span></div>
+   <p class="prob sf">Pro</p>
   </div>
-  <div class="card">
-    <div class="shot bottom"><div class="device"><img src="../img/remind_en.jpg" alt="" loading="lazy"></div></div>
-    <p><b>Wiederholungen und Erinnerungen an Meilensteine.</b><span class="pro">Pro</span> Jährlich oder monatlich, laufen von selbst weiter. Erinnerungen 100 Tage vorher, am Vortag und am Tag selbst – immer lautlos.</p>
+  <figure class="ph "><img src="../img/lp2/remind_en.jpg" alt="Einstellungen für Erinnerungen" loading="lazy" decoding="async"></figure>
+ </div>
+</section>
+
+<section class="ev" style="background:#E4E2D7;color:#66683F;--hd:#2F3021">
+ <div class="w row r2">
+  <div>
+   <p class="cap">Klausuren So., 31.01.2027</p>
+   <div class="big"><small>noch</small><b class="sf" data-to="46" data-from="89">46</b><small>Tage</small></div>
+   <h2 data-r>Farbe wählen,<br>Tag eintragen.</h2>
+   <p class="lead" data-r style="color:#2F3021">Eine Palette aus 12 ausgewählten Farben plus jede eigene Farbe.<br>Die Textfarbe passt sich automatisch an, damit alles lesbar bleibt.</p>
+   <div class="pal" data-in><i style="background:#ECE6E0;transition-delay:0.00s"></i><i style="background:#E3E1D6;transition-delay:0.04s"></i><i style="background:#EFE5E1;transition-delay:0.08s"></i><i style="background:#E0DBD6;transition-delay:0.12s"></i><i style="background:#DCC9BC;transition-delay:0.16s"></i><i style="background:#CDBB9F;transition-delay:0.20s"></i><i style="background:#BAC2A8;transition-delay:0.24s"></i><i style="background:#AAB8BA;transition-delay:0.28s"></i><i style="background:#BBB1C6;transition-delay:0.32s"></i><i style="background:#D6B5B2;transition-delay:0.36s"></i><i style="background:#8F8379;transition-delay:0.40s"></i><i style="background:#55504C;transition-delay:0.44s"></i></div>
   </div>
-  <div class="card">
-    <div class="shot swatches"><ul><li style="background:#6F5B4E"></li><li style="background:#C0775C"></li><li style="background:#B98E8C"></li><li style="background:#7C8C6E"></li><li style="background:#6B6B47"></li><li style="background:#A8998A"></li><li style="background:#6E5566"></li><li style="background:#3E4C5E"></li><li style="background:#3A3A3C"></li><li style="background:#E8D5C8"></li><li style="background:#CAD2BE"></li><li style="background:#EFE7DB"></li></ul></div>
-    <p><b>12 ausgewählte Farben, dazu jede eigene Farbe, die dir gefällt.</b> Die Textfarbe passt sich automatisch an, damit alles lesbar bleibt.</p>
+  <img class="wid" src="../img/lp2/widget_en.jpg" alt="Datto-Widgets" loading="lazy">
+ </div>
+</section>
+
+<section class="ev" style="background:#ECE7E2;color:#6E6258;--hd:#2F2925">
+ <div class="w row">
+  <div>
+   <p class="cap">Reise nach Lissabon So., 03.01.2027</p>
+   <div class="big"><small>noch</small><b class="sf" data-to="18" data-from="46">18</b><small>Tage</small></div>
+   <h2 data-r>Prüfungen,<br>Jahrestage, Reisen.</h2>
+   <p class="lead" data-r style="color:#2F2925">Ein Widget und bis zu drei Ereignisse<br>bleiben dauerhaft kostenlos.</p>
   </div>
+  <figure class="ph "><img src="../img/lp2/list_en.jpg" alt="Ereignisliste in Datto" loading="lazy" decoding="async"></figure>
+ </div>
 </section>
 
-<section class="wrap split">
-  <div class="text">
-    <h2><span class="lead">Hör auf, die Tage</span> <span class="nb">im Kopf zu zählen.</span></h2>
-    <p>Keine Gewohnheit, die du pflegen musst. Einmal eingetragen, zeigt dir jeder Blick, wie lange es noch dauert.</p>
-  </div>
-  <div class="device"><img src="../img/home_en.jpg" alt="" loading="lazy"></div>
+<section class="sec pricesec">
+ <div class="w">
+  <h2 class="h3">Preise, ganz klar</h2>
+  <div class="price "><div class="pcard free"><div class="phead"><b>Kostenlos</b><b class="pp">0 €</b></div><ul><li>Bis zu drei Ereignisse</li><li>Eins davon im kleinen Widget</li><li>Palette mit 12 Farben + eigene Farben</li><li>Dunkelmodus</li><li>Keine Werbung, kein Konto</li></ul></div><div class="pcard pro"><div class="phead"><b>Datto Pro</b><b class="pp">6,99 €</b></div><ul><li>So viele Widgets, wie du willst (Mittel, Groß, Sperrbildschirm)</li><li>Unbegrenzt Ereignisse</li><li>Wiederkehrende Ereignisse (jährlich, monatlich)</li><li>Erinnerungen an Meilensteine (lautlos)</li><li>Stunden und Minuten</li><li>Nach Kategorien trennen</li><li>Synchronisierung mit iCloud</li></ul><p class="pnote">Einmalkauf, kein Abo.</p></div></div>
+ </div>
 </section>
 
-<section class="wrap pricing">
-  <h2>Wie es finanziert wird</h2>
-  <div class="plan"><h3>Kostenlos</h3><p class="note">Keine Werbung. Kein Konto.</p><ul><li>Zählt die Tage bis zu den Terminen herunter, die dir wichtig sind (bis zu drei)</li><li>Zeigt einen davon in einem Widget auf dem Home-Bildschirm (klein)</li><li>12 ausgewählte Farben, dazu jede eigene Farbe, die dir gefällt</li><li>Ein dunkles Erscheinungsbild – wie dein Gerät, oder immer hell oder dunkel</li></ul></div>
-  <div class="plan"><h3>Datto Pro<span class="price">6,99 €</span></h3><p class="note">Ein Einmalkauf, kein Abo.</p><ul><li>So viele Widgets, wie du möchtest – Mittel, Groß und auch auf dem Sperrbildschirm</li><li>Unbegrenzt viele Ereignisse</li><li>Wiederkehrende Ereignisse (jährlich oder monatlich, laufen von selbst weiter)</li><li>Erinnerungen an Meilensteine (100 Tage vorher, am Vortag, am Tag selbst – immer lautlos)</li><li>Stunden und Minuten, wenn der Tag näher rückt</li><li>Kategorien, um Arbeit, Familie und Reisen zu trennen</li><li>iCloud-Synchronisierung – dieselben Tage auf jedem Gerät, das mit demselben Apple Account angemeldet ist</li></ul></div>
+<section class="sec pricesec" style="padding-top:0">
+ <div class="w"><div class="faq "><h2 class="h3">Häufige Fragen</h2><details class="q"><summary>Gibt es ein Countdown-Widget für das iPhone ohne Abo?</summary><p>Datto Pro ist ein Einmalkauf, kein Abo. Ein Widget auf dem Home-Bildschirm und bis zu drei Ereignisse bleiben dauerhaft kostenlos. Es gibt keine Werbung und kein Konto.</p></details><details class="q"><summary>Wie sehe ich die Tage bis zu einem Datum auf dem Home-Bildschirm?</summary><p>Trag das Datum in Datto ein und füge dann das Datto-Widget zum Home-Bildschirm oder Sperrbildschirm hinzu. Dort siehst du die verbleibenden Tage, ohne die App zu öffnen.</p></details><details class="q"><summary>Kann es jedes Jahr bis zu einem Geburtstag oder Jahrestag herunterzählen?</summary><p>Ja, mit Datto Pro. Ereignisse können sich jährlich oder monatlich wiederholen und laufen von selbst weiter.</p></details><details class="q"><summary>Synchronisiert es zwischen iPhone und iPad?</summary><p>Mit aktivierter iCloud-Synchronisierung erscheinen dieselben Tage auf jedem Gerät, das mit demselben Apple Account angemeldet ist. Deine Daten liegen nur in deiner eigenen iCloud.</p></details><p class="guides"><a href="../guide/anniversary/">Schritt-für-Schritt-Anleitung</a></p></div></div>
 </section>
 
-<section class="wrap faq">
-  <h2>Häufige Fragen</h2>
-  <div class="q"><b>Gibt es ein Countdown-Widget für das iPhone ohne Abo?</b><span>Pro ist ein Einmalkauf, kein Abo. Ein Widget und bis zu drei Ereignisse bleiben dauerhaft kostenlos. Keine Werbung, kein Konto.</span></div>
-  <div class="q"><b>Wie sehe ich die Tage bis zu einem Datum auf dem Home-Bildschirm?</b><span>Trag das Datum in Datto ein und füge dann das Datto-Widget zum Home-Bildschirm oder Sperrbildschirm hinzu. Dort siehst du die verbleibenden Tage, ohne die App zu öffnen.</span></div>
-  <div class="q"><b>Kann es jedes Jahr bis zu einem Geburtstag oder Jahrestag herunterzählen?</b><span>Ja, mit Datto Pro – Ereignisse können sich jährlich oder monatlich wiederholen und laufen von selbst weiter. <a href="../guide/anniversary/">Schritt-für-Schritt-Anleitung</a></span></div>
-  <div class="q"><b>Synchronisiert es zwischen iPhone und iPad?</b><span>Mit aktivierter iCloud-Synchronisierung erscheinen dieselben Tage auf jedem Gerät, das mit demselben Apple Account angemeldet ist.</span></div>
+<section class="sec xsec" style="border-top:1px solid #E2D9D0">
+ <div class="w">
+  <h2 class="h3" style="font-size:32px">Weitere Apps</h2>
+  <ul class="xa xa-list "><li><a href="../../savebar/de/"><img src="../../../icons/savebar.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Savebar</b>Sparziele als Widget</span></a></li><li><a href="../../kotoba/de/"><img src="../../../icons/kotoba.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Kotoba</b>Deine Worte als Widget</span></a></li><li><a href="../../mantel/de/"><img src="../../../icons/mantel.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Mantel</b>Deine Fotos als Widget</span></a></li><li><a href="../../bookspine/de/"><img src="../../../icons/bookspine.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Bookspine</b>Deine Bücher als Widget</span></a></li><li><a href="../../museday/de/"><img src="../../../icons/museday.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Museday</b>Jeden Tag ein Meisterwerk als Widget</span></a></li><li><a href="../../todayboard/de/"><img src="../../../icons/todayboard.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Todayboard</b>Kalender, sauber getrennt</span></a></li><li><a href="../../threeline/"><img src="../../../icons/threeline.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Threeline</b>Deine drei für heute auf dem Home-Bildschirm</span></a></li><li><a href="../../leafday/de/"><img src="../../../icons/leafday.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Leafday</b>Welche Pflanzen heute Wasser brauchen</span></a></li><li><a href="../../feelboard/"><img src="../../../icons/feelboard.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Feelboard</b>Ein Jahr voller Stimmungen in einem Bild</span></a></li><li><a href="../../weeklybump/"><img src="../../../icons/weeklybump.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Petalweek</b>Die Schwangerschaftswoche auf dem Home-Bildschirm</span></a></li><li><a href="../../rowmark/"><img src="../../../icons/rowmark.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Rowmark</b>Strickreihen auf dem Sperrbildschirm zählen</span></a></li><li><a href="../../nightwick/"><img src="../../../icons/nightwick.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Nightwick</b>Die Kerze für heute Abend, aus deinem Regal</span></a></li><li><a href="../../driftfall/"><img src="../../../icons/driftfall.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Driftfall</b>Schnee und Blüten auf deinen Fotos</span></a></li><li><a href="../../classicallog/"><img src="../../../icons/classicallog.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">ClassicalLog</b>Ein Tagebuch für Klassikkonzerte</span></a></li><li><a href="../../slowdial/"><img src="../../../icons/slowdial.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Slowdial</b>Ein Timer mit schrumpfender Scheibe</span></a></li><li><a href="../../farwalk/"><img src="../../../icons/farwalk.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Farwalk</b>Den echten Weg zu jemandem gehen</span></a></li><li><a href="../../ukiyobook/"><img src="../../../icons/ukiyobook.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Ukiyobook</b>Ukiyo-e als Hintergrundbild und Album</span></a></li><li><a href="../../backlabel/"><img src="../../../icons/backlabel.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Backlabel</b>Alle Inhaltsstoffe japanischer und koreanischer Kosmetik</span></a></li><li><a href="../../petalbook/"><img src="../../../icons/petalbook.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Petalbook</b>Zuklappen, und eine Blume wird im Buch gepresst</span></a></li><li><a href="../../awayglass/"><img src="../../../icons/awayglass.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Awayglass</b>Der Sand rieselt nur, solange es zugeklappt ist</span></a></li><li><a href="../../star/"><img src="../../../icons/star.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Star</b>Der echte Sternenhimmel von heute Nacht, im Zimmer</span></a></li><li><a href="../../aurora/"><img src="../../../icons/aurora.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Northwatch</b>Wo am Himmel heute Nacht das Polarlicht steht</span></a></li><li><a href="../../bogday/"><img src="../../../icons/bogday.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Bogday</b>Fleischfressende Pflanzen naturgetreu pflegen</span></a></li><li><a href="../../shinkai/"><img src="../../../icons/shinkai.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Stilldeep</b>Tiefseewesen halten</span></a></li><li><a href="../../noodlepass/"><img src="../../../icons/noodlepass.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Noodlepass</b>Ein Pass für die Instantnudeln, die du gegessen hast</span></a></li><li><a href="../../whichbloom/"><img src="../../../icons/whichbloom.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Whichbloom</b>Der Pollenflug heute, nach Pflanzen</span></a></li><li><a href="../../dinosaur/"><img src="../../../icons/dinosaur.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Bonewalk</b>Geh los, und Fossilien tauchen auf</span></a></li><li><a href="../../giftline/"><img src="../../../icons/giftline.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Giftline</b>Eine Wunschliste für alle Shops</span></a></li><li><a href="../../saypost/"><img src="../../../icons/saypost.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Saypost</b>Postkarten der Saison, mit der Stimme geschrieben</span></a></li></ul>
+ </div>
 </section>
 
-<!-- xapps -->
-<style>
-  .xapps { margin-top:72px; margin-bottom:72px; }
-  .xapps h2 { text-align:center; margin:0 0 24px; }
-  .xapps ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px; }
-  .xapps li { margin:0; }
-  .xapps a { display:flex; gap:16px; align-items:center; background:var(--surface, transparent); border:1px solid var(--line, transparent);
-             border-radius:24px; padding:16px 20px 16px 16px; text-decoration:none; color:var(--ink); }
-  .xapps img { width:56px; height:56px; border-radius:13px; flex:none; box-shadow:0 0 0 0.5px rgba(0,0,0,.08); }
-  .xapps a > span { color:var(--dim); font-size:15px; line-height:1.4; }
-  .xapps b { display:block; font-weight:600; font-size:17px; color:var(--ink); }
-  .xapps .note { text-align:center; color:var(--dim); font-size:15px; margin:20px 0 0; }
-</style>
-<section class="wrap xapps">
-  <h2>Weitere Apps</h2>
-  <ul>
-    <li><a href="../../savebar/"><img src="../../../icons/savebar.png" alt="" loading="lazy"><span><b>Savebar</b>Sparziele als Widget</span></a></li>
-    <li><a href="../../kotoba/"><img src="../../../icons/kotoba.png" alt="" loading="lazy"><span><b>Kotoba</b>Deine Worte als Widget</span></a></li>
-    <li><a href="../../mantel/"><img src="../../../icons/mantel.png" alt="" loading="lazy"><span><b>Mantel</b>Deine Fotos als Widget</span></a></li>
-    <li><a href="../../bookspine/"><img src="../../../icons/bookspine.png" alt="" loading="lazy"><span><b>Bookspine</b>Deine Bücher als Widget</span></a></li>
-    <li><a href="../../todayboard/"><img src="../../../icons/todayboard.png" alt="" loading="lazy"><span><b>Todayboard</b>Kalender, sauber getrennt</span></a></li>
-  </ul>
-  <p class="note">Keine Werbung, keine Abos. Pro ist ein Einmalkauf.</p>
-  <p class="note all-apps"><a href="../../../" style="display:inline;background:none;border:0;padding:0;border-radius:0;color:inherit;text-decoration:underline">Alle Apps</a></p>
-</section>
-<!-- /xapps -->
-
-<section class="closing">
-  <p><span class="lead">Ganz einfach:</span> <span class="nb">die Tage bis zu deinem Tag.</span></p>
-  <a class="badge" href="https://apps.apple.com/app/id6796972154?pt=129250766&ct=lp-datto-de&mt=8"><img src="../img/badge_en.svg" alt="Laden im App Store"></a>
+<section class="close">
+ <div class="w">
+  <p class="cap">Am Tag selbst</p>
+  <div class="today" data-r>Heute</div>
+  <h2>Die Tage<br>musst du nicht mehr zählen.</h2>
+  <a class="badge " href="https://apps.apple.com/app/id6796972154?pt=129250766&ct=lp-datto-de&mt=8"><img src="../img/badge_en.svg" alt="Laden im App Store" width="163" height="54"></a>
+  <footer class="foot "><p>Made by minari · <a href="../../../privacy/datto/">Datenschutzerklärung</a> · <a href="mailto:minariapps@gmail.com">Kontakt</a> · <a href="../../../">Alle Apps</a></p><p class="langs-row" style="text-align:center;font-size:13px;line-height:2;opacity:.75;margin:8px 16px 32px"><a href="../" hreflang="en">English</a> · <a href="../ja/" hreflang="ja">日本語</a> · <a href="../zh/" hreflang="zh-Hans">简体中文</a> · <a href="../zh-hant/" hreflang="zh-Hant">繁體中文</a> · <a href="../ko/" hreflang="ko">한국어</a> · <b>Deutsch</b> · <a href="../fr/" hreflang="fr">Français</a> · <a href="../es/" hreflang="es">Español</a> · <a href="../it/" hreflang="it">Italiano</a> · <a href="../nl/" hreflang="nl">Nederlands</a> · <a href="../pl/" hreflang="pl">Polski</a> · <a href="../pt/" hreflang="pt-BR">Português</a> · <a href="../ru/" hreflang="ru">Русский</a> · <a href="../th/" hreflang="th">ไทย</a> · <a href="../tr/" hreflang="tr">Türkçe</a> · <a href="../uk/" hreflang="uk">Українська</a> · <a href="../vi/" hreflang="vi">Tiếng Việt</a> · <a href="../id/" hreflang="id">Bahasa Indonesia</a></p></footer>
+ </div>
 </section>
 
-<footer>In 18 Sprachen verfügbar · iOS 17 oder neuer · Von minari · <a href="../../../privacy/datto/">Datenschutzerklärung</a></footer>
-<!-- langs --><p class="langs-row" style="text-align:center;font-size:13px;line-height:2;opacity:.75;margin:8px 16px 32px"><a href="../" hreflang="en">English</a> · <a href="../ja/" hreflang="ja">日本語</a> · <a href="../zh/" hreflang="zh-Hans">简体中文</a> · <a href="../zh-hant/" hreflang="zh-Hant">繁體中文</a> · <a href="../ko/" hreflang="ko">한국어</a> · <b>Deutsch</b> · <a href="../fr/" hreflang="fr">Français</a> · <a href="../es/" hreflang="es">Español</a> · <a href="../it/" hreflang="it">Italiano</a> · <a href="../nl/" hreflang="nl">Nederlands</a> · <a href="../pl/" hreflang="pl">Polski</a> · <a href="../pt/" hreflang="pt-BR">Português</a> · <a href="../ru/" hreflang="ru">Русский</a> · <a href="../th/" hreflang="th">ไทย</a> · <a href="../tr/" hreflang="tr">Türkçe</a> · <a href="../uk/" hreflang="uk">Українська</a> · <a href="../vi/" hreflang="vi">Tiếng Việt</a> · <a href="../id/" hreflang="id">Bahasa Indonesia</a></p><!-- /langs -->
+</body>

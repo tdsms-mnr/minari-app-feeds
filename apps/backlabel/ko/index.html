@@ -23,86 +23,149 @@
 <link rel="alternate" hreflang="ja" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/backlabel/ja/">
 <link rel="alternate" hreflang="ko" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/backlabel/ko/">
 <link rel="alternate" hreflang="x-default" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/backlabel/">
+<meta name="theme-color" content="#D9DED6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
-  :root { --bezel:#2B302B; --bg:#D9DED6; --surface:#FAFAF7; --ink:#2E332E; --dim:#6F776F; --track:#E6E8E3; --accent:#56685A; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bezel:#2B302B; --bg:#D9DED6; --surface:#FAFAF7; --ink:#2E332E; --dim:#6F776F; --track:#E6E8E3; --accent:#56685A; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink);
-         font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", sans-serif;
-         -webkit-font-smoothing: antialiased; line-height:1.6; }
-  a { color:var(--accent); }
-  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
-  .nav { position:sticky; top:12px; z-index:2; display:flex; justify-content:center; padding:0 16px; }
-  .nav-inner { display:flex; align-items:center; gap:10px; padding:8px 18px 8px 10px; border-radius:999px;
-               background:color-mix(in srgb, var(--surface) 80%, transparent); backdrop-filter:blur(12px);
-               box-shadow:0 1px 8px rgba(0,0,0,.06); font-weight:600; font-size:15px; }
-  .nav img { width:28px; height:28px; border-radius:7px; }
-  .nav .lang { font-weight:400; font-size:14px; color:var(--dim); text-decoration:none; margin-left:8px; }
-  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center; padding-top:56px; padding-bottom:80px; }
-  h1 { font-size:52px; line-height:1.15; font-weight:700; letter-spacing:-0.03em; margin:0 0 24px; }
-  .lead { color:var(--accent); }
-  .sub { font-size:18px; color:var(--dim); margin:0 0 32px; max-width:30em; }
-  .badge { display:inline-block; }
-  .badge img { height:54px; display:block; }
-  .facts { display:flex; flex-wrap:wrap; gap:8px; margin:28px 0 0; padding:0; list-style:none; }
-  .facts li { font-size:14px; padding:6px 12px; border-radius:999px; background:var(--track); }
-  .device { width:100%; max-width:300px; aspect-ratio:1320/2868; border:10px solid var(--bezel); border-radius:52px;
-            overflow:hidden; box-shadow:0 30px 60px -20px rgba(43,36,39,.35); background:#000; justify-self:center; }
-  .device img { width:100%; height:100%; object-fit:cover; display:block; }
-  .statement { text-align:center; padding:96px 24px; }
-  .statement p { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 auto; max-width:22em; }
-  .split { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; padding-bottom:96px; }
-  .split.rev .text { order:2; }
-  h2 { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 0 20px; }
-  .split .text p { font-size:18px; color:var(--dim); margin:0; max-width:28em; }
-  .pricing { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding-bottom:96px; }
-  .pricing h2 { grid-column:1/-1; text-align:center; margin-bottom:12px; }
-  .plan { background:var(--surface); border-radius:32px; padding:32px; }
-  .plan h3 { font-size:22px; letter-spacing:-0.02em; margin:0 0 4px; }
-  .plan h3 .price { font-weight:400; color:var(--dim); margin-left:8px; }
-  .plan .note { color:var(--dim); margin:0 0 16px; font-size:15px; }
-  .plan ul { margin:0; padding-left:1.1em; }
-  .plan li { margin:.35em 0; }
-  .faq { max-width:760px; padding-bottom:96px; }
-  .faq h2 { text-align:center; margin-bottom:32px; }
-  .faq .q { border-top:1px solid var(--track); padding:20px 0; }
-  .faq .q:last-child { border-bottom:1px solid var(--track); }
-  .faq .q b { display:block; font-weight:600; margin-bottom:4px; }
-  .faq .q span { color:var(--dim); }
-  .xapps { padding-bottom:72px; }
-  .xapps h2 { text-align:center; margin:0 0 24px; }
-  .xapps ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px; }
-  .xapps li a { display:flex; gap:16px; align-items:center; background:var(--surface); border-radius:24px;
-                padding:16px 20px 16px 16px; text-decoration:none; color:var(--ink); }
-  .xapps img { width:56px; height:56px; border-radius:13px; flex:none; box-shadow:0 0 0 0.5px rgba(0,0,0,.08); }
-  .xapps li a > span { color:var(--dim); font-size:15px; line-height:1.4; }
-  .xapps b { display:block; font-weight:600; font-size:17px; color:var(--ink); }
-  .xapps .all { text-align:center; margin:24px 0 0; font-size:15px; }
-  .closing { text-align:center; padding:32px 24px 96px; }
-  .closing p { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 auto 32px; max-width:18em; }
-  footer { text-align:center; color:var(--dim); font-size:14px; padding:0 24px 16px; }
-  .langs-row { text-align:center; font-size:13px; line-height:2; color:var(--dim); margin:0 16px 32px; }
-  .nb { display:inline-block; }
-  @media (max-width: 820px) {
-    .wrap { padding:0 16px; }
-    .hero, .split, .pricing { grid-template-columns:1fr; gap:40px; }
-    .hero { padding-top:48px; padding-bottom:64px; }
-    .split.rev .text { order:0; }
-    h1 { font-size:40px; }
-    h2, .statement p, .closing p { font-size:30px; }
-    .statement { padding:64px 16px; }
-    .split, .pricing, .faq { padding-bottom:64px; }
-    .device { max-width:260px; }
-  }
-  :lang(ja) h1, :lang(ja) h2, :lang(ja) .statement p, :lang(ja) .closing p { letter-spacing:0.01em; line-height:1.35; }
-  :lang(ja) h1 { font-size:46px; }
-  @media (max-width: 820px) { :lang(ja) h1 { font-size:34px; } :lang(ja) h2, :lang(ja) .statement p, :lang(ja) .closing p { font-size:26px; } }
-  :lang(ja) body { word-break:auto-phrase; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Apple SD Gothic Neo","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;
+ font-weight:500;line-height:1.75;-webkit-font-smoothing:antialiased;word-break:auto-phrase;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.sf{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;letter-spacing:-.01em}
+.w{max-width:1248px;margin:0 auto;padding:0 24px;position:relative}
+h1,h2,.h1,.h2,.h3{font-weight:700;margin:0;letter-spacing:.04em;line-height:1.4}
+h1,.h1{font-size:clamp(34px,4.6vw,66px)}
+h2,.h2{font-size:clamp(25px,3.6vw,52px)}
+.h3{font-size:clamp(24px,2.8vw,40px)}
+.lead{font-size:clamp(16px,1.4vw,20px);opacity:.82;margin:24px 0 0;max-width:34em}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:28px 48px;position:relative;z-index:3}
+.nav-app{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:18px}
+.nav-app img{width:36px;height:36px;border-radius:8px}
+.nav-lang{font-size:15px;text-decoration:none;opacity:.8}
+.badge{display:inline-block;margin-top:36px}
+.badge img{height:54px;width:auto}
+.ph{margin:0;aspect-ratio:600/1304;border-radius:12.5%/5.752%;overflow:hidden;
+ box-shadow:0 24px 60px -20px rgba(0,0,0,.28);background:#000}
+.ph img{width:100%;height:100%;object-fit:cover}
+.crop{background-repeat:no-repeat;border-radius:28px}
+.sec{position:relative;padding:clamp(80px,10vw,150px) 0}
+.row{display:grid;grid-template-columns:1fr minmax(240px,380px);gap:clamp(40px,6vw,120px);align-items:center}
+.row.rev{grid-template-columns:minmax(240px,380px) 1fr}
+.row.rev>.ph,.row.rev>.vis{order:-1}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.pcard{border-radius:28px;padding:36px 40px 40px;background:var(--p-free,#fff);color:var(--p-free-ink,var(--ink))}
+.pcard.pro{background:var(--p-pro,#333);color:var(--p-pro-ink,#fff)}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:20px}
+.phead .pp{font-size:26px}
+.pcard ul{list-style:none;padding:0;margin:20px 0 0;font-size:16px;line-height:1.9;opacity:.88}
+.pnote{font-size:13px;opacity:.65;margin:14px 0 0}
+.terms{font-size:13px;opacity:.7;margin:20px 0 0;line-height:1.8}
+.xa{list-style:none;margin:40px 0 0;padding:0}
+.xa a{text-decoration:none}
+.xa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:28px 12px}
+.xa-grid a{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;text-align:center}
+.xa-grid img{width:64px;height:64px;border-radius:14px;box-shadow:0 0 0 .5px rgba(0,0,0,.1)}
+.xa-chips{display:flex;flex-wrap:wrap;gap:12px}
+.xa-chips a{display:flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--chip,#fff);font-size:14px;font-weight:600}
+.xa-chips img{width:28px;height:28px;border-radius:7px}
+.xa-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 32px}
+.xa-list a{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule,rgba(0,0,0,.1));font-size:14px}
+.xa-list img{width:44px;height:44px;border-radius:10px}
+.xa-list b{display:block;font-size:16px}
+.xa-list span{opacity:.75}
+.xa-list b{opacity:1}
+.faq{max-width:860px;margin:0 auto}
+.faq .q{border-top:1px solid var(--rule,rgba(0,0,0,.12));padding:20px 0}
+.faq .q:last-of-type{border-bottom:1px solid var(--rule,rgba(0,0,0,.12))}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;position:relative;padding-right:32px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:-2px;font-size:22px;font-weight:400;opacity:.6}
+.faq details[open] summary::after{content:"−"}
+.faq .q p{margin:10px 0 0;opacity:.8;font-size:16px}
+.faq h2{margin-bottom:32px}
+.faq .guides{margin:24px 0 0;font-size:15px}
+.foot{text-align:center;font-size:13px;padding:40px 24px 24px;opacity:.8}
+.foot p{margin:0 0 8px}
+.foot a{text-decoration:none}
+.foot .langs-row{opacity:.8}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+/* 出てくる動き（JS が html に .js を付けたときだけ） */
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js [data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none;transition:none}}
+@media (max-width:820px){
+ .nav{padding:20px 20px}
+ .row,.row.rev{grid-template-columns:1fr;gap:48px}
+ .row>.ph,.row.rev>.ph{width:min(72vw,320px);justify-self:center}
+ .row.rev>.ph,.row.rev>.vis{order:0}
+ .price{grid-template-columns:1fr}
+ .pcard{padding:28px 24px 32px}
+ .xa-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:22px 8px}
+ .xa-grid img{width:56px;height:56px;border-radius:12px}
+ .xa-grid a{font-size:11px}
+ .badge img{height:48px}
+ p br{display:none}
+}
 
-  :lang(ko) body { word-break:keep-all; }
-</style>
+:root{--bg:#D9DED6;--ink:#2E332E;--green:#4F5D4F;--paper:#FBFBF7;--p-free:#FBFBF7;--p-free-ink:#2E332E;--p-pro:#4F5D4F;--p-pro-ink:#fff;--rule:rgba(46,51,46,.25)}
+.hero .row{grid-template-columns:1fr minmax(300px,520px);min-height:720px}
+.hero h1{font-size:clamp(32px,4vw,58px)}
+.facts{font-weight:700;color:var(--green);font-size:16px;margin:28px 0 0}
+.facts+.badge{margin-top:24px}
+.label{background:var(--paper);border:1px solid #C4CBC0;border-radius:10px;padding:28px 36px 34px;box-shadow:0 26px 60px -30px rgba(46,51,46,.4)}
+.label .ko{font-size:15px;font-weight:700;opacity:.55}
+.label .kol{font-size:14px;opacity:.55;margin-top:6px;line-height:1.6}
+.label .thick{height:2px;background:var(--ink);margin:18px 0 14px}
+.label .jah{font-size:18px;font-weight:700}
+.label ul{list-style:none;margin:8px 0 0;padding:0}
+.label li{display:flex;align-items:baseline;gap:10px;border-top:1px solid rgba(46,51,46,.25);padding:10px 0;font-size:19px;font-weight:700}
+.label li:last-child{border-bottom:2px solid var(--ink)}
+.label li .dots{flex:1;border-bottom:2px dotted rgba(46,51,46,.3);transform:translateY(-5px)}
+.label li span:last-child{font-size:16px;font-weight:500;opacity:.7}
+.label li.faint>span:first-child{opacity:.45}
+.tag{display:inline-block;background:#C98A5A;color:#fff;border-radius:18px;padding:3px 18px;font-size:15px;font-weight:700}
+.js .label li{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.js .label.in li{opacity:1;transform:none}
+.noscore{background:var(--paper);text-align:center;padding:130px 24px;border-top:2px solid rgba(46,51,46,.75);border-bottom:2px solid rgba(46,51,46,.75)}
+.noscore .h2{font-size:clamp(26px,3.1vw,44px)}
+.noscore .lead{margin:22px auto 0}
+.feat .w>div>.thick{height:2px;background:rgba(46,51,46,.75);margin-bottom:28px;max-width:560px}
+.feat .w>div>.thin{height:1px;background:var(--rule);margin-top:36px;max-width:560px}
+.feat h2{font-size:clamp(28px,3.3vw,48px)}
+.feat .row{min-height:782px}
+.feat .tag{margin-top:34px;font-size:17px;padding:5px 22px}
+.price-sec .pcard{border-radius:10px}
+.price-sec .pcard.free{border:1px solid #C4CBC0}
+.xa-list a{border-bottom-color:rgba(46,51,46,.2)}
+.xa-list span{opacity:1}
+.xa-list span b+*{opacity:.7}
+.xtop{border-top:2px solid rgba(46,51,46,.75);padding-top:60px}
+.closing{background:var(--green);color:#F4F6F1;text-align:center;padding:140px 0 40px}
+.closing h2{font-size:clamp(28px,3.4vw,48px)}
+.closing .badge{margin:44px auto 0}
+.closing .foot{margin-top:100px}
+@media (max-width:820px){
+ .hero .row{grid-template-columns:1fr;min-height:0}
+ .label{padding:22px 20px 24px}
+ .label li{font-size:16px}.label li span:last-child{font-size:14px}
+ .feat .row{min-height:0}
+ .noscore{padding:80px 20px}
+ .xa-list{grid-template-columns:1fr 1fr;gap:0 16px}
+ .xa-list span b+*{display:none}
+ .xa-list a{font-size:0;gap:10px}
+ .xa-list b{font-size:14px}
+ .xa-list img{width:36px;height:36px;border-radius:8px}
+}
+body{word-break:normal;overflow-wrap:break-word}</style>
+<script>
+if(!/still/.test(location.search))document.documentElement.classList.add('js');
+addEventListener('DOMContentLoaded',()=>{
+ const io=new IntersectionObserver(es=>{for(const x of es){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}},{rootMargin:'0px 0px -12% 0px'});
+ document.querySelectorAll('[data-r],[data-in]').forEach(el=>io.observe(el));
+});
+</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -222,78 +285,71 @@
  ]
 }
 </script>
+<body class="lp-backlabel">
 
-<nav class="nav"><div class="nav-inner"><img src="../img/icon.png" alt="">Backlabel<a class="lang" href="../">English</a></div></nav>
-
-<section class="wrap hero">
-  <div>
-    <h1><span class="lead">일본 화장품 성분표를,</span> <span class="nb">한국어로.</span></h1>
-    <p class="sub">일본 화장품이나 해외 화장품 뒷면의 라벨을 찍으면, 전성분을 라벨에 적힌 순서대로 한국어로 보여주고 성분마다 무슨 역할인지 알려줘요.</p>
-    <a class="badge" href="https://apps.apple.com/app/id6840280601?pt=129250766&ct=lp-backlabel-ko&mt=8"><img src="../img/badge_ko.svg" alt="App Store에서 다운로드"></a>
-    <ul class="facts"><li>점수 없음</li><li>광고 없음</li><li>계정 없음</li></ul>
+<header class="hero">
+ <nav class="nav "><a class="nav-app" href="./"><img src="../../../icons/backlabel.png" alt="" width="36" height="36"><span class="sf">Backlabel</span></a><a class="nav-lang sf" href="../" hreflang="en">English</a></nav>
+ <div class="w row">
+  <div data-r>
+   <h1>일본 화장품 성분표를,<br>한국어로.</h1>
+   <p class="lead">일본 화장품이나 해외 화장품 뒷면의 라벨을 찍으면, 전성분을 라벨 순서대로 한국어로 보여주고 성분마다 무슨 역할인지 알려줘요.</p>
+   <p class="facts">점수 없음 · 광고 없음 · 계정 없음</p>
+   <a class="badge " href="https://apps.apple.com/app/id6840280601?pt=129250766&ct=lp-backlabel-ko&mt=8"><img src="../img/badge_ko.svg" alt="App Store에서 다운로드" width="163" height="54"></a>
   </div>
-  <div class="device"><img src="../img/result_ko.jpg" alt="Backlabel에서 일본 화장수 라벨을 한국어로 읽은 화면"></div>
+  <div class="label" data-in role="img" aria-label="화장품 뒷면 라벨과 한국어 전성분">
+   <div class="ko">전성분</div><div class="kol">水、グリセリン、ナイアシンアミド、BG、パンテノール、…</div>
+   <div class="thick"></div><div class="jah">전성분</div><ul><li style="transition-delay:0.00s"><span>정제수</span><span class="dots"></span><span>녹이기·희석</span></li><li style="transition-delay:0.15s"><span>글리세린</span><span class="dots"></span><span>보습</span></li><li style="transition-delay:0.30s"><span>나이아신아마이드</span><span class="dots"></span><span>피부 정돈</span></li><li style="transition-delay:0.45s"><span>부틸렌글라이콜</span><span class="dots"></span><span>보습</span></li><li style="transition-delay:0.60s"><span>판테놀</span><span class="dots"></span><span>피부 정돈</span></li><li class="faint" style="transition-delay:.9s"><span>(흐릿한 글자)</span><span class="dots"></span><span class="tag">미확정</span></li></ul></div>
+ </div>
+</header>
+
+<section class="noscore" data-r>
+ <h2 class="h2">점수나 평가는 매기지 않아요.</h2>
+ <p class="lead">제품이 좋은지 나쁜지가 아니라, 라벨에 무엇이 적혀 있는지를 알려줘요.</p>
 </section>
 
-<section class="statement">
-  <p><span class="lead">점수나 평가는 매기지 않아요.</span> 제품이 좋은지 나쁜지가 아니라, 라벨에 무엇이 적혀 있는지를 알려줘요.</p>
+<section class="sec feat">
+ <div class="w row rev">
+  <div data-r><div class="thick"></div><h2>성분마다,<br>무슨 역할인지 한 줄로.</h2><p class="lead">일본어·영어·한국어 전성분표를 읽어요. 化粧水(토너) 같은 종류 이름도 알 수 있어요. 사용법과 주의사항은 iPhone 안에서 번역해요.</p><div class="thin"></div></div>
+  <figure class="ph "><img src="../img/lp2/result_ko.jpg" alt="" loading="lazy" decoding="async"></figure>
+ </div>
+</section>
+<section class="sec feat">
+ <div class="w row">
+  <div data-r><div class="thick"></div><h2>확실하지 않으면<br>그렇게 알려줘요.</h2><p class="lead">흐릿하거나 낯선 이름은 짐작으로 채우지 않고 ‘미확정’으로 표시해요. 후보에서 고르거나 이름을 직접 입력해서 고칠 수 있어요.</p><div class="thin"></div><span class="tag">미확정</span></div>
+  <figure class="ph "><img src="../img/lp2/fix_ko.jpg" alt="" loading="lazy" decoding="async"></figure>
+ </div>
+</section>
+<section class="sec feat">
+ <div class="w row rev">
+  <div data-r><div class="thick"></div><h2>피하고 싶은 성분에 표시.</h2><p class="lead">내 리스트에 넣은 성분은 어떤 라벨을 읽어도 표시돼요. 성분마다 나만의 메모도 남길 수 있어요.</p><div class="thin"></div></div>
+  <figure class="ph "><img src="../img/lp2/detail_ko.jpg" alt="" loading="lazy" decoding="async"></figure>
+ </div>
 </section>
 
-<section class="wrap split">
-  <div class="text">
-    <h2><span class="lead">성분마다,</span> <span class="nb">무슨 역할인지 한 줄로.</span></h2>
-    <p>일본어·영어·한국어 전성분표를 읽어요. 일본 의약부외품 이름도 익숙한 이름으로 보여줘요 (ニコチン酸アミド는 나이아신아마이드). 사용법과 주의사항은 iPhone 안에서 번역해요.</p>
-  </div>
-  <div class="device"><img src="../img/detail_ko.jpg" alt="" loading="lazy"></div>
-</section>
-<section class="wrap split rev">
-  <div class="text">
-    <h2><span class="lead">확실하지 않으면</span> <span class="nb">그렇게 알려줘요.</span></h2>
-    <p>흐릿하거나 낯선 이름은 짐작으로 채우지 않고 ‘미확정’으로 표시해요. 후보에서 고르거나 이름을 직접 입력해서 고칠 수 있어요.</p>
-  </div>
-  <div class="device"><img src="../img/fix_ko.jpg" alt="" loading="lazy"></div>
-</section>
-<section class="wrap split">
-  <div class="text">
-    <h2><span class="lead">피하고 싶은 성분에 표시.</span></h2>
-    <p>내 리스트에 넣은 성분은 어떤 라벨을 읽어도 표시돼요. 성분마다 나만의 메모도 남길 수 있어요.</p>
-  </div>
-  <div class="device"><img src="../img/list_result_ko.jpg" alt="" loading="lazy"></div>
+<section class="sec price-sec" style="padding-top:0">
+ <div class="w">
+  <h2 class="h3">요금</h2>
+  <div class="price "><div class="pcard free"><div class="phead"><b>무료</b><b class="pp">₩0</b></div><ul><li>라벨 읽기는 제한 없이</li><li>내 리스트와 메모</li><li>저장은 10개까지</li><li>광고 없음 · 계정 없음</li></ul></div><div class="pcard pro"><div class="phead"><b>Backlabel Pro</b><b class="pp">₩9,900</b></div><ul><li>라벨 무제한 저장</li><li>라벨 두 개를 나란히 비교</li><li>저장한 라벨을 성분으로 찾기</li></ul><p class="pnote">한 번 결제 · 구독 아님.</p></div></div>
+ </div>
 </section>
 
-<section class="wrap pricing">
-  <h2>요금</h2>
-  <div class="plan"><h3>무료</h3><p class="note">광고 없음 · 계정 없음.</p><ul><li>라벨 읽기는 제한 없이</li><li>내 리스트와 메모</li><li>저장은 10개까지</li></ul></div>
-  <div class="plan"><h3>Backlabel Pro<span class="price">₩9,900</span></h3><p class="note">한 번 결제 · 구독 아님.</p><ul><li>라벨 무제한 저장</li><li>라벨 두 개를 나란히 비교</li><li>저장한 라벨을 성분으로 찾기</li></ul></div>
+<section class="sec" style="padding-top:0">
+ <div class="w"><div class="faq "><h2 class="h3">자주 묻는 질문</h2><details class="q"><summary>저장한 라벨은 어디에 있나요?</summary><p>iPhone 안에만 있어요. 계정은 없어요. 개인정보 처리방침(영어)도 확인해 주세요.</p></details><details class="q"><summary>성분이 ‘미확정’으로 나와요.</summary><p>짐작으로 채우지 않기 때문이에요. 그 성분을 눌러 후보에서 고르거나, ‘입력’을 눌러 이름을 넣어 주세요.</p></details><details class="q"><summary>사용법이 번역되지 않아요.</summary><p>번역은 iPhone 안에서 해요(iOS 18 이상). 처음에는 iOS가 언어를 내려받을 수 있어요. 인터넷에 연결한 뒤 라벨을 다시 열어 주세요.</p></details><details class="q"><summary>다른 iPhone에서 Pro를 샀어요.</summary><p>카메라 화면의 톱니바퀴를 누르고 ‘구매 복원’을 눌러 주세요.</p></details><details class="q"><summary>의료 조언으로 써도 되나요?</summary><p>아니요. 라벨에 적힌 내용을 설명하는 앱이에요. 알레르기나 피부 질환이 있다면 의사나 약사와 상담해 주세요.</p></details><details class="q"><summary>성분 이름은 어디서 가져오나요?</summary><p>유럽연합 집행위원회 CosIng (CC BY 4.0), 식품의약품안전처, 일본 후생노동성, Wikidata예요.</p></details><details class="q"><summary>문의는 어디로 하나요?</summary><p>minariapps@gmail.com으로 메일 주세요.</p></details></div></div>
 </section>
 
-<section class="wrap faq">
-  <h2>자주 묻는 질문</h2>
-  <div class="q"><b>저장한 라벨은 어디에 있나요?</b><span>iPhone 안에만 있어요. 계정은 없어요. <a href="../../../privacy/backlabel/">개인정보 처리방침</a>(영어)도 확인해 주세요.</span></div>
-  <div class="q"><b>성분이 ‘미확정’으로 나와요.</b><span>짐작으로 채우지 않기 때문이에요. 그 성분을 눌러 후보에서 고르거나, ‘입력’을 눌러 이름을 넣어 주세요.</span></div>
-  <div class="q"><b>사용법이 번역되지 않아요.</b><span>번역은 iPhone 안에서 해요(iOS 18 이상). 처음에는 iOS가 언어를 내려받을 수 있어요. 인터넷에 연결한 뒤 라벨을 다시 열어 주세요.</span></div>
-  <div class="q"><b>다른 iPhone에서 Pro를 샀어요.</b><span>카메라 화면의 톱니바퀴를 누르고 ‘구매 복원’을 눌러 주세요.</span></div>
-  <div class="q"><b>의료 조언으로 써도 되나요?</b><span>아니요. 라벨에 적힌 내용을 설명하는 앱이에요. 알레르기나 피부 질환이 있다면 의사나 약사와 상담해 주세요.</span></div>
-  <div class="q"><b>성분 이름은 어디서 가져오나요?</b><span>유럽연합 집행위원회 CosIng (CC BY 4.0), 식품의약품안전처, 일본 후생노동성, Wikidata예요.</span></div>
-  <div class="q"><b>문의는 어디로 하나요?</b><span>minariapps@gmail.com으로 메일 주세요.</span></div>
-</section>
-
-<section class="wrap xapps">
-  <h2>다른 앱</h2>
-  <ul>
-    <li><a href="../../../apps/savebar/"><img src="../../../icons/savebar.png" alt="" loading="lazy"><span><b>Savebar</b>Savings goals, as a widget</span></a></li>
-    <li><a href="../../../apps/kotoba/"><img src="../../../icons/kotoba.png" alt="" loading="lazy"><span><b>Kotoba</b>Your words, as a widget</span></a></li>
-    <li><a href="../../../apps/mantel/"><img src="../../../icons/mantel.png" alt="" loading="lazy"><span><b>Mantel</b>Your photos, as a widget</span></a></li>
-    <li><a href="../../../apps/bookspine/"><img src="../../../icons/bookspine.png" alt="" loading="lazy"><span><b>Bookspine</b>Your reads, as a widget</span></a></li>
-    <li><a href="../../../apps/datto/"><img src="../../../icons/datto.png" alt="" loading="lazy"><span><b>Datto</b>Count down to big days</span></a></li>
-  </ul>
-  <p class="all"><a href="../../../">모든 앱</a></p>
+<section class="sec" style="padding-top:0">
+ <div class="w xtop">
+  <h2 class="h3">다른 앱</h2>
+  <ul class="xa xa-list "><li><a href="../../savebar/ko/"><img src="../../../icons/savebar.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Savebar</b>저축 목표를 위젯으로</span></a></li><li><a href="../../datto/ko/"><img src="../../../icons/datto.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Datto</b>중요한 날까지 카운트다운</span></a></li><li><a href="../../kotoba/ko/"><img src="../../../icons/kotoba.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Kotoba</b>좋아하는 말을 위젯으로</span></a></li><li><a href="../../mantel/ko/"><img src="../../../icons/mantel.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Mantel</b>좋아하는 사진을 위젯으로</span></a></li><li><a href="../../bookspine/ko/"><img src="../../../icons/bookspine.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Bookspine</b>읽은 책을 위젯으로</span></a></li><li><a href="../../museday/ko/"><img src="../../../icons/museday.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Museday</b>매일 한 점의 명화를 위젯으로</span></a></li><li><a href="../../todayboard/ko/"><img src="../../../icons/todayboard.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Todayboard</b>캘린더를 따로따로</span></a></li><li><a href="../../threeline/"><img src="../../../icons/threeline.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Threeline</b>오늘의 세 가지를 홈 화면에</span></a></li><li><a href="../../leafday/ko/"><img src="../../../icons/leafday.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Leafday</b>오늘 물 줄 화분을 홈 화면에</span></a></li><li><a href="../../feelboard/ko/"><img src="../../../icons/feelboard.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Feelboard</b>1년의 기분을 한 장의 그림으로</span></a></li><li><a href="../../weeklybump/ko/"><img src="../../../icons/weeklybump.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Petalweek</b>임신 주수를 홈 화면에</span></a></li><li><a href="../../rowmark/"><img src="../../../icons/rowmark.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Rowmark</b>뜨개질 단수를 잠금 화면에서</span></a></li><li><a href="../../nightwick/"><img src="../../../icons/nightwick.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Nightwick</b>내 선반에서, 오늘 밤의 캔들 하나</span></a></li><li><a href="../../driftfall/"><img src="../../../icons/driftfall.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Driftfall</b>내 사진에 눈과 꽃잎을</span></a></li><li><a href="../../classicallog/"><img src="../../../icons/classicallog.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">ClassicalLog</b>클래식 공연 기록</span></a></li><li><a href="../../slowdial/"><img src="../../../icons/slowdial.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Slowdial</b>줄어드는 원판 타이머</span></a></li><li><a href="../../farwalk/"><img src="../../../icons/farwalk.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Farwalk</b>누군가에게까지, 실제 거리를 걷기</span></a></li><li><a href="../../ukiyobook/"><img src="../../../icons/ukiyobook.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Ukiyobook</b>우키요에를 배경화면과 화첩으로</span></a></li><li><a href="../../petalbook/"><img src="../../../icons/petalbook.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Petalbook</b>닫으면, 꽃이 책에 끼워져요</span></a></li><li><a href="../../awayglass/"><img src="../../../icons/awayglass.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Awayglass</b>닫혀 있는 동안만 모래가 떨어져요</span></a></li><li><a href="../../star/"><img src="../../../icons/star.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Star</b>오늘 밤의 진짜 별하늘을, 방에서</span></a></li><li><a href="../../aurora/"><img src="../../../icons/aurora.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Northwatch</b>오늘 밤, 오로라는 어느 쪽 하늘에</span></a></li><li><a href="../../bogday/"><img src="../../../icons/bogday.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Bogday</b>식충식물을 진짜처럼 키우기</span></a></li><li><a href="../../shinkai/"><img src="../../../icons/shinkai.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Stilldeep</b>심해 생물을 키우기</span></a></li><li><a href="../../noodlepass/"><img src="../../../icons/noodlepass.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Noodlepass</b>먹은 봉지라면의 여권</span></a></li><li><a href="../../whichbloom/"><img src="../../../icons/whichbloom.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Whichbloom</b>오늘의 꽃가루를, 식물 이름으로</span></a></li><li><a href="../../dinosaur/"><img src="../../../icons/dinosaur.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Bonewalk</b>걸으면, 화석이 나와요</span></a></li><li><a href="../../giftline/"><img src="../../../icons/giftline.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Giftline</b>어느 가게의 물건이든, 하나의 위시리스트에</span></a></li><li><a href="../../saypost/"><img src="../../../icons/saypost.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Saypost</b>목소리로 쓰는 계절의 엽서</span></a></li></ul>
+ </div>
 </section>
 
 <section class="closing">
-  <p><span class="lead">계정 없이,</span> 광고 없이, 구독 없이.</p>
-  <a class="badge" href="https://apps.apple.com/app/id6840280601?pt=129250766&ct=lp-backlabel-ko&mt=8"><img src="../img/badge_ko.svg" alt="App Store에서 다운로드"></a>
+ <div class="w">
+  <h2>라벨에 무엇이 적혀 있는지,<br>한국어로.</h2>
+  <a class="badge " href="https://apps.apple.com/app/id6840280601?pt=129250766&ct=lp-backlabel-ko&mt=8"><img src="../img/badge_ko.svg" alt="App Store에서 다운로드" width="163" height="54"></a>
+  <footer class="foot "><p>Made by minari · <a href="../../../privacy/backlabel/">개인정보 처리방침</a> · <a href="mailto:minariapps@gmail.com">문의하기</a> · <a href="../../../">모든 앱</a></p><p class="langs-row"><a href="../" hreflang="en">English</a> · <a href="../ja/" hreflang="ja">日本語</a> · <b>한국어</b></p></footer>
+ </div>
 </section>
 
-<footer>iOS 18 이상 · Made by minari · <a href="../../../privacy/backlabel/">개인정보 처리방침</a></footer>
-<p class="langs-row"><a href="../" hreflang="en">English</a> · <a href="../ja/" hreflang="ja">日本語</a> · <b>한국어</b></p>
+</body>

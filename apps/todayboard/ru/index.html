@@ -38,26 +38,153 @@
 <link rel="alternate" hreflang="vi" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/todayboard/vi/">
 <link rel="alternate" hreflang="id" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/todayboard/id/">
 <link rel="alternate" hreflang="x-default" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/todayboard/">
+<meta name="theme-color" content="#F6F7FB">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
-  :root { --ink:#2b2b2b; --dim:#6b6b6b; --line:#e6e4e1; --bg:#faf9f7; --accent:#3B55B5; }
-  @media (prefers-color-scheme: dark) {
-    :root { --ink:#ece9e6; --dim:#a09a94; --line:#332f2c; --bg:#171614; --accent:#8FA2F0; }
-  }
-  body { font-family: -apple-system, "Helvetica Neue", sans-serif; max-width: 42rem;
-         margin: 0 auto; padding: 3.5rem 1.5rem 5rem; line-height: 1.7;
-         color: var(--ink); background: var(--bg); }
-  h1 { font-size: 1.9rem; margin: 0 0 .2rem; letter-spacing: -.01em; }
-  .tagline { color: var(--accent); font-weight: 600; margin: 0 0 2rem; }
-  h2 { font-size: 1.05rem; margin: 2.5rem 0 .6rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-  ul { padding-left: 1.2rem; }
-  li { margin: .3rem 0; }
-  .lede { font-size: 1.05rem; }
-  .dim { color: var(--dim); font-size: .9rem; }
-  a { color: var(--accent); }
-  .cta { display: inline-block; margin: 1.2rem 0; padding: .7rem 1.4rem; background: var(--accent); color: #fff;
-         border-radius: 999px; text-decoration: none; font-weight: 600; }
-  .langs { font-size: .85rem; color: var(--dim); margin-bottom: 2rem; }
-</style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;
+ font-weight:500;line-height:1.75;-webkit-font-smoothing:antialiased;word-break:auto-phrase;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.sf{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;letter-spacing:-.01em}
+.w{max-width:1248px;margin:0 auto;padding:0 24px;position:relative}
+h1,h2,.h1,.h2,.h3{font-weight:700;margin:0;letter-spacing:.04em;line-height:1.4}
+h1,.h1{font-size:clamp(34px,4.6vw,66px)}
+h2,.h2{font-size:clamp(25px,3.6vw,52px)}
+.h3{font-size:clamp(24px,2.8vw,40px)}
+.lead{font-size:clamp(16px,1.4vw,20px);opacity:.82;margin:24px 0 0;max-width:34em}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:28px 48px;position:relative;z-index:3}
+.nav-app{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:18px}
+.nav-app img{width:36px;height:36px;border-radius:8px}
+.nav-lang{font-size:15px;text-decoration:none;opacity:.8}
+.badge{display:inline-block;margin-top:36px}
+.badge img{height:54px;width:auto}
+.ph{margin:0;aspect-ratio:600/1304;border-radius:12.5%/5.752%;overflow:hidden;
+ box-shadow:0 24px 60px -20px rgba(0,0,0,.28);background:#000}
+.ph img{width:100%;height:100%;object-fit:cover}
+.crop{background-repeat:no-repeat;border-radius:28px}
+.sec{position:relative;padding:clamp(80px,10vw,150px) 0}
+.row{display:grid;grid-template-columns:1fr minmax(240px,380px);gap:clamp(40px,6vw,120px);align-items:center}
+.row.rev{grid-template-columns:minmax(240px,380px) 1fr}
+.row.rev>.ph,.row.rev>.vis{order:-1}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.pcard{border-radius:28px;padding:36px 40px 40px;background:var(--p-free,#fff);color:var(--p-free-ink,var(--ink))}
+.pcard.pro{background:var(--p-pro,#333);color:var(--p-pro-ink,#fff)}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:20px}
+.phead .pp{font-size:26px}
+.pcard ul{list-style:none;padding:0;margin:20px 0 0;font-size:16px;line-height:1.9;opacity:.88}
+.pnote{font-size:13px;opacity:.65;margin:14px 0 0}
+.terms{font-size:13px;opacity:.7;margin:20px 0 0;line-height:1.8}
+.xa{list-style:none;margin:40px 0 0;padding:0}
+.xa a{text-decoration:none}
+.xa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:28px 12px}
+.xa-grid a{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;text-align:center}
+.xa-grid img{width:64px;height:64px;border-radius:14px;box-shadow:0 0 0 .5px rgba(0,0,0,.1)}
+.xa-chips{display:flex;flex-wrap:wrap;gap:12px}
+.xa-chips a{display:flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--chip,#fff);font-size:14px;font-weight:600}
+.xa-chips img{width:28px;height:28px;border-radius:7px}
+.xa-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 32px}
+.xa-list a{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule,rgba(0,0,0,.1));font-size:14px}
+.xa-list img{width:44px;height:44px;border-radius:10px}
+.xa-list b{display:block;font-size:16px}
+.xa-list span{opacity:.75}
+.xa-list b{opacity:1}
+.faq{max-width:860px;margin:0 auto}
+.faq .q{border-top:1px solid var(--rule,rgba(0,0,0,.12));padding:20px 0}
+.faq .q:last-of-type{border-bottom:1px solid var(--rule,rgba(0,0,0,.12))}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;position:relative;padding-right:32px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:-2px;font-size:22px;font-weight:400;opacity:.6}
+.faq details[open] summary::after{content:"−"}
+.faq .q p{margin:10px 0 0;opacity:.8;font-size:16px}
+.faq h2{margin-bottom:32px}
+.faq .guides{margin:24px 0 0;font-size:15px}
+.foot{text-align:center;font-size:13px;padding:40px 24px 24px;opacity:.8}
+.foot p{margin:0 0 8px}
+.foot a{text-decoration:none}
+.foot .langs-row{opacity:.8}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+/* 出てくる動き（JS が html に .js を付けたときだけ） */
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js [data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none;transition:none}}
+@media (max-width:820px){
+ .nav{padding:20px 20px}
+ .row,.row.rev{grid-template-columns:1fr;gap:48px}
+ .row>.ph,.row.rev>.ph{width:min(72vw,320px);justify-self:center}
+ .row.rev>.ph,.row.rev>.vis{order:0}
+ .price{grid-template-columns:1fr}
+ .pcard{padding:28px 24px 32px}
+ .xa-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:22px 8px}
+ .xa-grid img{width:56px;height:56px;border-radius:12px}
+ .xa-grid a{font-size:11px}
+ .badge img{height:48px}
+ p br{display:none}
+}
+
+:root{--bg:#F6F7FB;--ink:#1E2340;--b:#3B55B5;--p-free:#fff;--p-pro:#3B55B5;--rule:rgba(30,35,64,.08)}
+.white{background:#fff}
+.page{position:relative}
+.axis{position:absolute;left:0;top:0;bottom:0;width:170px;pointer-events:none;z-index:2}
+.axis span{position:absolute;left:40px;width:90px;text-align:right;font-size:14px;color:rgba(30,35,64,.4);transform:translateY(-50%)}
+.axis span::after{content:"";position:absolute;left:100px;top:50%;width:20px;height:1px;background:rgba(30,35,64,.25)}
+.now{position:absolute;left:0;right:0;height:2px;z-index:1;pointer-events:none}
+.now::before{content:"";position:absolute;left:150px;right:0;top:0;height:2px;background:var(--b)}
+.now i{position:absolute;left:142px;top:-7px;width:16px;height:16px;border-radius:50%;background:var(--b);animation:pulse 2.4s ease-in-out infinite}
+.now b{position:absolute;left:96px;top:-12px;font-size:16px;color:var(--b)}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(59,85,181,.15)}}
+@media (prefers-reduced-motion:reduce){.now i{animation:none}}
+.page .w{max-width:1440px;margin:0;padding:0 120px 0 180px}
+.page .nav{padding-left:48px}
+.hero{background:var(--bg)}
+.hero .row{margin-top:60px}
+.hero h1{font-size:clamp(32px,4.6vw,68px)}
+.hero{padding-bottom:90px}
+.ev{list-style:none;padding:0;margin:40px 0 0;max-width:560px}
+.ev li{display:grid;grid-template-columns:12px 1fr;gap:14px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.ev i{width:12px;height:12px;border-radius:50%;background:#3B82D6;transform:translateY(-3px)}
+.ev b{font-size:24px;display:block;line-height:1.4}
+.ev span{font-size:16px;opacity:.55}
+.ev li.on b::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--b);margin-left:10px;transform:translateY(-4px)}
+.cropbox{border-radius:40px;overflow:hidden;box-shadow:0 24px 60px -20px rgba(0,0,0,.25);width:100%;max-width:440px;align-self:start}
+.cropbox .crop{border-radius:0}
+.r2{grid-template-columns:1fr minmax(260px,440px);gap:60px;align-items:start}
+.cals{margin-top:40px;max-width:420px;display:grid;gap:12px}
+.cals div{display:flex;align-items:center;gap:16px;background:#fff;border-radius:16px;height:60px;padding:0 24px;font-size:18px}
+.cals i{width:12px;height:12px;border-radius:50%}
+.cals b{margin-left:auto;color:var(--b);font-size:20px}
+.cnote{font-size:15px;opacity:.55;margin-top:18px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:16px;margin-top:56px;max-width:1104px}
+.week>div{background:var(--bg);border-radius:20px;height:340px;padding:20px;text-align:center}
+.week>div.today{background:#EEF1FA}
+.week small{display:block;font-size:15px;font-weight:700;opacity:.55}
+.week b{display:block;font-size:34px;line-height:1.3;margin-bottom:20px}
+.week .today b{color:var(--b)}
+.week i{display:block;height:40px;border-radius:10px;margin-top:16px;transition:transform .6s cubic-bezier(.3,1.2,.5,1),opacity .4s}
+.js .week:not(.in) i{transform:scaleX(.2);opacity:0}
+.close{background:var(--b);color:#fff;text-align:center;padding:170px 0 24px}
+.close .w{padding-left:24px}
+.close .badge{margin:56px auto 0}
+.close .foot{margin-top:150px}
+@media (max-width:980px){
+ .axis,.now{display:none}
+ .page .w{padding:0 24px}
+ .r2{grid-template-columns:1fr}
+ .cropbox{justify-self:center;max-width:340px}
+ .week{grid-template-columns:repeat(7,minmax(84px,1fr));overflow-x:auto;gap:8px;scrollbar-width:none}
+ .week>div{height:240px;padding:14px 8px}.week b{font-size:24px}
+ .ev b{font-size:19px}
+}
+h1,h2,h3,.h1,.h2,.h3{letter-spacing:0}body{word-break:normal;overflow-wrap:break-word}</style>
+<script>
+if(!/still/.test(location.search))document.documentElement.classList.add('js');
+addEventListener('DOMContentLoaded',()=>{
+ const io=new IntersectionObserver(es=>{for(const x of es){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}},{rootMargin:'0px 0px -12% 0px'});
+ document.querySelectorAll('[data-r],[data-in]').forEach(el=>io.observe(el));
+});
+</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -160,78 +287,84 @@
  ]
 }
 </script>
+<body class="lp-todayboard">
 
-<h1>Todayboard</h1>
-<p class="tagline">События на сегодня на экране «Домой» — виджет календаря. Без подписки.</p>
-<p class="langs"><a href="../ja/">日本語</a></p>
+<div class="page">
+<div class="axis" aria-hidden="true"><span class="sf" style="top:180px">8:00</span><span class="sf" style="top:410px">9:00</span><span class="sf" style="top:640px">10:00</span><span class="sf" style="top:870px">11:00</span><span class="sf" style="top:1100px">12:00</span><span class="sf" style="top:1330px">13:00</span><span class="sf" style="top:1560px">14:00</span><span class="sf" style="top:1790px">15:00</span><span class="sf" style="top:2020px">16:00</span><span class="sf" style="top:2250px">17:00</span><span class="sf" style="top:2480px">18:00</span><span class="sf" style="top:2710px">19:00</span><span class="sf" style="top:2940px">20:00</span><span class="sf" style="top:3170px">21:00</span><span class="sf" style="top:3400px">22:00</span><span class="sf" style="top:3630px">23:00</span></div>
+<div class="now" style="top:1060px" aria-hidden="true"><b>Сейчас</b><i></i></div>
 
-<p class="lede">Todayboard — виджет календаря для iPhone <strong>без подписки</strong>. Он читает календари, которые уже есть на телефоне (iCloud, Google, Outlook), и показывает, что дальше, там, куда вы и так смотрите. Только чтение. Ничего не покидает телефон.</p>
+<header class="hero">
+ <nav class="nav "><a class="nav-app" href="./"><img src="../../../icons/todayboard.png" alt="" width="36" height="36"><span class="sf">Todayboard</span></a><a class="nav-lang sf" href="../" hreflang="en">English</a></nav>
+ <div class="w row">
+  <div data-r>
+   <h1>События на сегодня —<br>на экране «Домой».</h1>
+   <p class="lead">Читает календари, которые уже есть на iPhone (iCloud, Google, Outlook),<br>и показывает следующее событие там, куда вы и так смотрите. Только чтение.</p>
+   <a class="badge " href="https://apps.apple.com/app/id6814139080?pt=129250766&ct=lp-todayboard-ru&mt=8"><img src="../img/badge_en.svg" alt="Загрузите в App Store" width="163" height="54"></a>
+  </div>
+  <figure class="ph "><img src="../img/lp2/home_ru.jpg" alt="Экран «Домой» с виджетами Todayboard" loading="lazy" decoding="async"></figure>
+ </div>
+</header>
 
-<a class="cta" href="https://apps.apple.com/app/id6814139080?pt=129250766&ct=lp-todayboard-ru&mt=8">Открыть в App Store</a>
-
-<h2>Цены — просто и честно</h2>
-<ul>
-  <li>Pro — разовая покупка, а не подписка.</li>
-  <li>Без рекламы. Без учетной записи.</li>
-  <li>Только чтение: Todayboard никогда не меняет ваши события.</li>
-  <li>Маленький виджет с событиями на сегодня остается бесплатным навсегда.</li>
-</ul>
-
-<h2>Что он умеет</h2>
-<ul>
-  <li>Ближайшие события на сегодня в маленьком виджете, который обновляется в течение дня; текущее событие отмечено словом СЕЙЧАС</li>
-  <li>Работает со всеми учетными записями календаря, уже настроенными на iPhone</li>
-  <li>Pro: средний (сегодня + завтра) и большой (до 7 дней) виджеты, выбор показываемых календарей</li>
-  <li>Доступно на 18 языках</li>
-  <li>iOS 17 или новее</li>
-</ul>
-
-<h2>Частые вопросы</h2>
-<p><strong>Есть ли виджет календаря для iPhone без подписки и рекламы?</strong><br>
-Да. Todayboard Pro — разовая покупка, а не подписка, и рекламы нет. Маленький виджет с событиями на сегодня бесплатен навсегда.</p>
-<p><strong>Работает ли он с Google Календарем или Outlook?</strong><br>
-Да, через приложение «Календарь» на iPhone. Todayboard читает календари, настроенные на вашем iPhone. Если вы пользуетесь только приложением Google Календарь, сначала добавьте аккаунт Google: «Настройки» → «Приложения» → «Календарь» → «Учетные записи календаря» → «Добавить учетную запись» (две минуты, один раз; добавьте и рабочий, и личный аккаунт, если у вас есть оба).</p>
-<p><strong>Можно показывать только рабочий календарь?</strong><br>
-Да, с Pro вы выбираете, какие календари показывать в виджете. Скрывать события на весь день, например дни рождения и праздники, можно бесплатно. <a href="../guide/work-calendar-widget/">Пошаговое руководство</a></p>
-<p><strong>Может ли виджет показывать завтра или всю неделю?</strong><br>
-С Pro средний виджет показывает сегодня и завтра рядом, а большой — до 7 дней вперед.</p>
-<p><strong>Todayboard изменяет или загружает куда-то мои события?</strong><br>
-Нет. Доступ к календарю — только для чтения, и ваши события никуда не отправляются.</p>
-
-<p><a href="../faq/">Как пользоваться &amp; все вопросы</a></p>
-
-<h2>Конфиденциальность</h2>
-<p>Ваши данные остаются на устройстве.
-<a href="../../../privacy/todayboard/">Политика конфиденциальности</a>.</p>
-
-<!-- xapps -->
-<style>
-  .xapps { margin-top:72px; margin-bottom:72px; }
-  .xapps h2 { text-align:center; margin:0 0 24px; }
-  .xapps ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px; }
-  .xapps li { margin:0; }
-  .xapps a { display:flex; gap:16px; align-items:center; background:var(--surface, transparent); border:1px solid var(--line, transparent);
-             border-radius:24px; padding:16px 20px 16px 16px; text-decoration:none; color:var(--ink); }
-  .xapps img { width:56px; height:56px; border-radius:13px; flex:none; box-shadow:0 0 0 0.5px rgba(0,0,0,.08); }
-  .xapps a > span { color:var(--dim); font-size:15px; line-height:1.4; }
-  .xapps b { display:block; font-weight:600; font-size:17px; color:var(--ink); }
-  .xapps .note { text-align:center; color:var(--dim); font-size:15px; margin:20px 0 0; }
-</style>
-<section class="wrap xapps">
-  <h2>Другие приложения</h2>
-  <ul>
-    <li><a href="../../savebar/"><img src="../../../icons/savebar.png" alt="" loading="lazy"><span><b>Savebar</b>Цели накоплений в виджете</span></a></li>
-    <li><a href="../../datto/"><img src="../../../icons/datto.png" alt="" loading="lazy"><span><b>Datto</b>Обратный отсчет до важных дней</span></a></li>
-    <li><a href="../../kotoba/"><img src="../../../icons/kotoba.png" alt="" loading="lazy"><span><b>Kotoba</b>Ваши слова в виджете</span></a></li>
-    <li><a href="../../mantel/"><img src="../../../icons/mantel.png" alt="" loading="lazy"><span><b>Mantel</b>Ваши фото в виджете</span></a></li>
-    <li><a href="../../bookspine/"><img src="../../../icons/bookspine.png" alt="" loading="lazy"><span><b>Bookspine</b>Ваши книги в виджете</span></a></li>
-  </ul>
-  <p class="note">Без рекламы и подписок. Pro — разовая покупка.</p>
-  <p class="note all-apps"><a href="../../../" style="display:inline;background:none;border:0;padding:0;border-radius:0;color:inherit;text-decoration:underline">Все приложения</a></p>
+<section class="sec white">
+ <div class="w row r2">
+  <div>
+   <h2 data-r>Следующее событие —<br>там, куда вы смотрите.</h2>
+   <p class="lead" data-r>Ближайшие события на сегодня — в виджете Small.<br>Обновляется в течение дня и отмечает текущее. Бесплатно навсегда.</p>
+   <ul class="ev">
+    <li><i></i><div><b>Обзор дизайна</b><span class="sf">10:00 – 11:00</span></div></li>
+    <li><i></i><div><b>Обед с Мией</b><span class="sf">12:00 – 13:30</span></div></li>
+    <li><i></i><div><b>Спортзал</b><span class="sf">18:00 – 19:00</span></div></li>
+   </ul>
+  </div>
+  <div class="cropbox"><div class="crop " style="aspect-ratio:600/341;background-image:url(../img/lp2/home_ru.jpg);background-size:100.000% auto;background-position:0.000% 2.700%;" role="img" aria-label=""></div></div>
+ </div>
 </section>
-<!-- /xapps -->
 
-<p class="dim" style="margin-top:3rem">
-  Сделано minari
-</p>
-<!-- langs --><p class="langs-row" style="text-align:center;font-size:13px;line-height:2;opacity:.75;margin:8px 16px 32px"><a href="../" hreflang="en">English</a> · <a href="../ja/" hreflang="ja">日本語</a> · <a href="../zh/" hreflang="zh-Hans">简体中文</a> · <a href="../zh-hant/" hreflang="zh-Hant">繁體中文</a> · <a href="../ko/" hreflang="ko">한국어</a> · <a href="../de/" hreflang="de">Deutsch</a> · <a href="../fr/" hreflang="fr">Français</a> · <a href="../es/" hreflang="es">Español</a> · <a href="../it/" hreflang="it">Italiano</a> · <a href="../nl/" hreflang="nl">Nederlands</a> · <a href="../pl/" hreflang="pl">Polski</a> · <a href="../pt/" hreflang="pt-BR">Português</a> · <b>Русский</b> · <a href="../th/" hreflang="th">ไทย</a> · <a href="../tr/" hreflang="tr">Türkçe</a> · <a href="../uk/" hreflang="uk">Українська</a> · <a href="../vi/" hreflang="vi">Tiếng Việt</a> · <a href="../id/" hreflang="id">Bahasa Indonesia</a></p><!-- /langs -->
+<section class="sec" style="background:var(--bg)">
+ <div class="w row rev">
+  <div>
+   <h2 data-r>Выбирайте,<br>какие календари показывать.</h2>
+   <p class="lead" data-r>Работает со всеми календарями, настроенными на iPhone.<br>События никогда не изменяются.</p>
+   <div class="cals"><div><i style="background:#3B82D6"></i><span>Календарь</span><b class="sf">✓</b></div><div><i style="background:#8A8F99"></i><span>Дни рождения</span><b class="sf">✓</b></div><div><i style="background:#B44FCB"></i><span>US Holidays</span><b class="sf">✓</b></div></div>
+   <p class="cnote">Выбор календарей — в Pro</p>
+  </div>
+  <figure class="ph "><img src="../img/lp2/main_en.jpg" alt="Список календарей в Todayboard" loading="lazy" decoding="async"></figure>
+ </div>
+</section>
+
+<section class="sec white">
+ <div class="w">
+  <h2 data-r>Сегодня и завтра.<br>Семь дней.</h2>
+  <p class="lead" data-r>В Pro виджет Medium показывает сегодня и завтра, Large — 7 дней.</p>
+  <div class="week" data-in><div class="today"><small>чт</small><b class="sf">15</b><i style="background:#3B82D629;transition-delay:0.00s"></i><i style="background:#3B82D629;transition-delay:0.05s"></i><i style="background:#3B82D629;transition-delay:0.10s"></i></div><div><small>пт</small><b class="sf">16</b><i style="background:#3B82D629;transition-delay:0.08s"></i><i style="background:#B44FCB29;transition-delay:0.13s"></i></div><div><small>сб</small><b class="sf">17</b><i style="background:#B44FCB29;transition-delay:0.16s"></i></div><div><small>вс</small><b class="sf">18</b><i style="background:#3B82D629;transition-delay:0.24s"></i></div><div><small>пн</small><b class="sf">19</b><i style="background:#3B82D629;transition-delay:0.32s"></i><i style="background:#3B82D629;transition-delay:0.37s"></i></div><div><small>вт</small><b class="sf">20</b><i style="background:#3B82D629;transition-delay:0.40s"></i><i style="background:#B44FCB29;transition-delay:0.45s"></i><i style="background:#3B82D629;transition-delay:0.50s"></i></div><div><small>ср</small><b class="sf">21</b><i style="background:#3B82D629;transition-delay:0.48s"></i></div></div>
+ </div>
+</section>
+
+<section class="sec" style="background:var(--bg)">
+ <div class="w">
+  <h2 class="h3">Цены</h2>
+  <div class="price "><div class="pcard free"><div class="phead"><b>Бесплатно</b><b class="pp">0 ₽</b></div><ul><li>Виджет Small с ближайшими событиями дня</li><li>Обновляется в течение дня, отмечает текущее событие</li><li>Работает со всеми календарями на iPhone</li><li>Только чтение, без рекламы, без аккаунта</li></ul></div><div class="pcard pro"><div class="phead"><b>Todayboard Pro</b><b class="pp">Разовая покупка</b></div><ul><li>Medium: сегодня и завтра</li><li>Large: 7 дней</li><li>Выбор показываемых календарей</li></ul><p class="pnote">Разовая покупка. Не подписка.</p></div></div>
+ </div>
+</section>
+
+<section class="sec" style="background:var(--bg);padding-top:0">
+ <div class="w"><div class="faq "><h2 class="h3">Частые вопросы</h2><details class="q"><summary>Есть ли виджет календаря для iPhone без подписки и рекламы?</summary><p>Да. Todayboard Pro — разовая покупка, а не подписка, и рекламы нет. Маленький виджет с событиями на сегодня бесплатен навсегда.</p></details><details class="q"><summary>Работает ли он с Google Календарем или Outlook?</summary><p>Да, через приложение «Календарь» на iPhone. Todayboard читает календари, настроенные на вашем iPhone. Если вы пользуетесь только приложением Google Календарь, сначала добавьте аккаунт Google: «Настройки» → «Приложения» → «Календарь» → «Учетные записи календаря» → «Добавить учетную запись» (две минуты, один раз; добавьте и рабочий, и личный аккаунт, если у вас есть оба).</p></details><details class="q"><summary>Можно показывать только рабочий календарь?</summary><p>Да, с Pro вы выбираете, какие календари показывать в виджете. Скрывать события на весь день, например дни рождения и праздники, можно бесплатно.</p></details><details class="q"><summary>Может ли виджет показывать завтра или всю неделю?</summary><p>С Pro средний виджет показывает сегодня и завтра рядом, а большой — до 7 дней вперед.</p></details><details class="q"><summary>Todayboard изменяет или загружает куда-то мои события?</summary><p>Нет. Доступ к календарю — только для чтения, и ваши события никуда не отправляются.</p></details><p class="guides"><a href="../guide/work-calendar-widget/">Пошаговое руководство</a></p></div></div>
+</section>
+
+<section class="sec white">
+ <div class="w">
+  <h2 class="h3" style="font-size:32px">Другие приложения</h2>
+  <ul class="xa xa-list "><li><a href="../../savebar/ru/"><img src="../../../icons/savebar.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Savebar</b>Цель накоплений на экране «Домой»</span></a></li><li><a href="../../datto/ru/"><img src="../../../icons/datto.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Datto</b>Сколько дней осталось — на экране «Домой»</span></a></li><li><a href="../../kotoba/ru/"><img src="../../../icons/kotoba.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Kotoba</b>Любимые слова на экране «Домой»</span></a></li><li><a href="../../mantel/ru/"><img src="../../../icons/mantel.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Mantel</b>Любимые фото на экране «Домой»</span></a></li><li><a href="../../bookspine/"><img src="../../../icons/bookspine.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Bookspine</b>Прочитанные книги на экране «Домой»</span></a></li><li><a href="../../museday/ru/"><img src="../../../icons/museday.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Museday</b>Каждый день шедевр на экране «Домой»</span></a></li><li><a href="../../threeline/"><img src="../../../icons/threeline.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Threeline</b>Три дела на сегодня на экране «Домой»</span></a></li><li><a href="../../leafday/ru/"><img src="../../../icons/leafday.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Leafday</b>Что полить сегодня — на экране «Домой»</span></a></li><li><a href="../../feelboard/"><img src="../../../icons/feelboard.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Feelboard</b>Год настроений на одной картине</span></a></li><li><a href="../../weeklybump/"><img src="../../../icons/weeklybump.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Petalweek</b>Неделя беременности на экране «Домой»</span></a></li><li><a href="../../rowmark/"><img src="../../../icons/rowmark.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Rowmark</b>Счётчик рядов вязания на экране блокировки</span></a></li><li><a href="../../nightwick/"><img src="../../../icons/nightwick.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Nightwick</b>Свеча на вечер — с вашей полки</span></a></li><li><a href="../../driftfall/"><img src="../../../icons/driftfall.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Driftfall</b>Снег и лепестки на ваших фото</span></a></li><li><a href="../../classicallog/"><img src="../../../icons/classicallog.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">ClassicalLog</b>Дневник классических концертов</span></a></li><li><a href="../../slowdial/"><img src="../../../icons/slowdial.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Slowdial</b>Таймер с уменьшающимся диском</span></a></li><li><a href="../../farwalk/"><img src="../../../icons/farwalk.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Farwalk</b>Пройти настоящее расстояние до кого-то</span></a></li><li><a href="../../ukiyobook/"><img src="../../../icons/ukiyobook.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Ukiyobook</b>Укиё-э как обои и альбом</span></a></li><li><a href="../../backlabel/"><img src="../../../icons/backlabel.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Backlabel</b>Читать составы японской и корейской косметики</span></a></li><li><a href="../../petalbook/"><img src="../../../icons/petalbook.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Petalbook</b>Закройте телефон — и цветок засушен в книге</span></a></li><li><a href="../../awayglass/"><img src="../../../icons/awayglass.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Awayglass</b>Песок сыплется, только пока телефон закрыт</span></a></li><li><a href="../../star/"><img src="../../../icons/star.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Star</b>Настоящее звёздное небо этой ночи — в комнате</span></a></li><li><a href="../../aurora/"><img src="../../../icons/aurora.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Northwatch</b>Куда смотреть на полярное сияние этой ночью</span></a></li><li><a href="../../bogday/"><img src="../../../icons/bogday.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Bogday</b>Выращивать хищные растения как в жизни</span></a></li><li><a href="../../shinkai/"><img src="../../../icons/shinkai.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Stilldeep</b>Держать глубоководных существ</span></a></li><li><a href="../../noodlepass/"><img src="../../../icons/noodlepass.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Noodlepass</b>Паспорт съеденной лапши быстрого приготовления</span></a></li><li><a href="../../whichbloom/"><img src="../../../icons/whichbloom.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Whichbloom</b>Пыльца сегодня — по названиям растений</span></a></li><li><a href="../../dinosaur/"><img src="../../../icons/dinosaur.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Bonewalk</b>Идёте — и находите окаменелости</span></a></li><li><a href="../../giftline/"><img src="../../../icons/giftline.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Giftline</b>Один список желаний для всех магазинов</span></a></li><li><a href="../../saypost/"><img src="../../../icons/saypost.png" alt="" loading="lazy" width="44" height="44"><span><b class="sf">Saypost</b>Сезонные открытки, написанные голосом</span></a></li></ul>
+ </div>
+</section>
+</div>
+
+<section class="close">
+ <div class="w">
+  <h2>Следующее событие —<br>всегда на виду.</h2>
+  <a class="badge " href="https://apps.apple.com/app/id6814139080?pt=129250766&ct=lp-todayboard-ru&mt=8"><img src="../img/badge_en.svg" alt="Загрузите в App Store" width="163" height="54"></a>
+  <footer class="foot "><p>Made by minari · <a href="../../../privacy/todayboard/">Политика конфиденциальности</a> · <a href="mailto:minariapps@gmail.com">Связаться</a> · <a href="../../../">Все приложения</a></p><p class="langs-row" style="text-align:center;font-size:13px;line-height:2;opacity:.75;margin:8px 16px 32px"><a href="../" hreflang="en">English</a> · <a href="../ja/" hreflang="ja">日本語</a> · <a href="../zh/" hreflang="zh-Hans">简体中文</a> · <a href="../zh-hant/" hreflang="zh-Hant">繁體中文</a> · <a href="../ko/" hreflang="ko">한국어</a> · <a href="../de/" hreflang="de">Deutsch</a> · <a href="../fr/" hreflang="fr">Français</a> · <a href="../es/" hreflang="es">Español</a> · <a href="../it/" hreflang="it">Italiano</a> · <a href="../nl/" hreflang="nl">Nederlands</a> · <a href="../pl/" hreflang="pl">Polski</a> · <a href="../pt/" hreflang="pt-BR">Português</a> · <b>Русский</b> · <a href="../th/" hreflang="th">ไทย</a> · <a href="../tr/" hreflang="tr">Türkçe</a> · <a href="../uk/" hreflang="uk">Українська</a> · <a href="../vi/" hreflang="vi">Tiếng Việt</a> · <a href="../id/" hreflang="id">Bahasa Indonesia</a></p></footer>
+ </div>
+</section>
+
+</body>

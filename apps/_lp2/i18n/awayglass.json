@@ -1,0 +1,74 @@
+{
+ "閉じている間だけ、<br>砂が落ちる。": {
+  "en": "Fold it shut.<br>The sand falls."
+ },
+ "スマホを閉じている間だけ砂が落ちる砂時計です。<br>閉じていた時間が、スマホから離れていた時間になります。": {
+  "en": "An hourglass that runs only while your phone is closed.<br>The time it stays shut is the time you spent away from it."
+ },
+ "iPhone Duoのために作りました。": {
+  "en": "Made for iPhone Duo."
+ },
+ "閉じる・開くが、そのまま操作です。<br>ほかのiPhoneでは、伏せて置くと始まり、起こすと止まります。": {
+  "en": "Folding and opening are the controls.<br>On other iPhones, lay it face down to start and pick it up to stop."
+ },
+ "1日にひとつの<br>砂時計。": {
+  "en": "A glass<br>for each day."
+ },
+ "1日の目標は砂時計の大きさです。無料では3時間、Proなら1〜12時間で選べます。長く離れるほど砂が移り、いっぱいになります。動いている間は、ロック画面に今日の時間と砂のたまり具合が出ます。": {
+  "en": "Your daily goal is the size of the glass: 3 hours free, or anywhere from 1 to 12 with Pro. The longer you stay away, the more sand moves across, until the glass is full. While it runs, the Lock Screen shows today's time and how full the glass is."
+ },
+ "1日が、<br>ひと層の砂に。": {
+  "en": "Each day settles<br>as one layer of sand."
+ },
+ "1日がひと層の砂になって、今月の瓶に積もります。下に日ごとの一覧があります。履歴はCSVで書き出せます。": {
+  "en": "Every day becomes one layer of sand in this month's jar, with each day listed below. Export your history as CSV."
+ },
+ "料金のこと": {
+  "en": "Pricing, plainly"
+ },
+ "無料": {
+  "en": "Free"
+ },
+ "¥0": {
+  "en": "$0"
+ },
+ "砂時計と今日の時間": {
+  "en": "The hourglass and today's time"
+ },
+ "履歴とCSVの書き出し": {
+  "en": "History and CSV export"
+ },
+ "3時間の砂時計": {
+  "en": "A 3-hour glass"
+ },
+ "ロック画面のタイマー（最初の1回）": {
+  "en": "The Lock Screen timer (your first glass)"
+ },
+ "広告なし・アカウント不要": {
+  "en": "No ads. No account."
+ },
+ "¥1,000": {
+  "en": "$5.99"
+ },
+ "ロック画面のタイマーを毎回": {
+  "en": "The Lock Screen timer, every time"
+ },
+ "砂時計の大きさを1〜12時間で": {
+  "en": "A glass from 1 to 12 hours"
+ },
+ "買い切り・サブスクなし。": {
+  "en": "One-time purchase, no subscription."
+ },
+ "ほかのアプリ": {
+  "en": "More apps"
+ },
+ "始める・止めるの<br>ボタンはありません。": {
+  "en": "There is no button<br>to start or stop."
+ },
+ "App Storeからダウンロード": {
+  "en": "Download on the App Store"
+ },
+ "Awayglassの砂時計の画面": {
+  "en": "The Awayglass hourglass screen"
+ }
+}

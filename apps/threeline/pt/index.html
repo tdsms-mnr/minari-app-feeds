@@ -25,26 +25,142 @@
 <link rel="alternate" hreflang="es" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/threeline/es/">
 <link rel="alternate" hreflang="pt-BR" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/threeline/pt/">
 <link rel="alternate" hreflang="x-default" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/threeline/">
+<meta name="theme-color" content="#F4F3EE">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
-  :root { --ink:#2b2b2b; --dim:#6b6b6b; --line:#e6e4e1; --bg:#faf9f7; --accent:#3F7A4A; }
-  @media (prefers-color-scheme: dark) {
-    :root { --ink:#ece9e6; --dim:#a09a94; --line:#332f2c; --bg:#171614; --accent:#86C48F; }
-  }
-  body { font-family: -apple-system, "Helvetica Neue", sans-serif; max-width: 42rem;
-         margin: 0 auto; padding: 3.5rem 1.5rem 5rem; line-height: 1.7;
-         color: var(--ink); background: var(--bg); }
-  h1 { font-size: 1.9rem; margin: 0 0 .2rem; letter-spacing: -.01em; }
-  .tagline { color: var(--accent); font-weight: 600; margin: 0 0 2rem; }
-  h2 { font-size: 1.05rem; margin: 2.5rem 0 .6rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-  ul { padding-left: 1.2rem; }
-  li { margin: .3rem 0; }
-  .lede { font-size: 1.05rem; }
-  .dim { color: var(--dim); font-size: .9rem; }
-  a { color: var(--accent); }
-  .cta { display: inline-block; margin: 1.2rem 0; padding: .7rem 1.4rem; background: var(--accent); color: #fff;
-         border-radius: 999px; text-decoration: none; font-weight: 600; }
-  .langs { font-size: .85rem; color: var(--dim); margin-bottom: 2rem; }
-</style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;
+ font-weight:500;line-height:1.75;-webkit-font-smoothing:antialiased;word-break:auto-phrase;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.sf{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;letter-spacing:-.01em}
+.w{max-width:1248px;margin:0 auto;padding:0 24px;position:relative}
+h1,h2,.h1,.h2,.h3{font-weight:700;margin:0;letter-spacing:.04em;line-height:1.4}
+h1,.h1{font-size:clamp(34px,4.6vw,66px)}
+h2,.h2{font-size:clamp(25px,3.6vw,52px)}
+.h3{font-size:clamp(24px,2.8vw,40px)}
+.lead{font-size:clamp(16px,1.4vw,20px);opacity:.82;margin:24px 0 0;max-width:34em}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:28px 48px;position:relative;z-index:3}
+.nav-app{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:18px}
+.nav-app img{width:36px;height:36px;border-radius:8px}
+.nav-lang{font-size:15px;text-decoration:none;opacity:.8}
+.badge{display:inline-block;margin-top:36px}
+.badge img{height:54px;width:auto}
+.ph{margin:0;aspect-ratio:600/1304;border-radius:12.5%/5.752%;overflow:hidden;
+ box-shadow:0 24px 60px -20px rgba(0,0,0,.28);background:#000}
+.ph img{width:100%;height:100%;object-fit:cover}
+.crop{background-repeat:no-repeat;border-radius:28px}
+.sec{position:relative;padding:clamp(80px,10vw,150px) 0}
+.row{display:grid;grid-template-columns:1fr minmax(240px,380px);gap:clamp(40px,6vw,120px);align-items:center}
+.row.rev{grid-template-columns:minmax(240px,380px) 1fr}
+.row.rev>.ph,.row.rev>.vis{order:-1}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.pcard{border-radius:28px;padding:36px 40px 40px;background:var(--p-free,#fff);color:var(--p-free-ink,var(--ink))}
+.pcard.pro{background:var(--p-pro,#333);color:var(--p-pro-ink,#fff)}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:20px}
+.phead .pp{font-size:26px}
+.pcard ul{list-style:none;padding:0;margin:20px 0 0;font-size:16px;line-height:1.9;opacity:.88}
+.pnote{font-size:13px;opacity:.65;margin:14px 0 0}
+.terms{font-size:13px;opacity:.7;margin:20px 0 0;line-height:1.8}
+.xa{list-style:none;margin:40px 0 0;padding:0}
+.xa a{text-decoration:none}
+.xa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:28px 12px}
+.xa-grid a{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;text-align:center}
+.xa-grid img{width:64px;height:64px;border-radius:14px;box-shadow:0 0 0 .5px rgba(0,0,0,.1)}
+.xa-chips{display:flex;flex-wrap:wrap;gap:12px}
+.xa-chips a{display:flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--chip,#fff);font-size:14px;font-weight:600}
+.xa-chips img{width:28px;height:28px;border-radius:7px}
+.xa-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 32px}
+.xa-list a{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule,rgba(0,0,0,.1));font-size:14px}
+.xa-list img{width:44px;height:44px;border-radius:10px}
+.xa-list b{display:block;font-size:16px}
+.xa-list span{opacity:.75}
+.xa-list b{opacity:1}
+.faq{max-width:860px;margin:0 auto}
+.faq .q{border-top:1px solid var(--rule,rgba(0,0,0,.12));padding:20px 0}
+.faq .q:last-of-type{border-bottom:1px solid var(--rule,rgba(0,0,0,.12))}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;position:relative;padding-right:32px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:-2px;font-size:22px;font-weight:400;opacity:.6}
+.faq details[open] summary::after{content:"−"}
+.faq .q p{margin:10px 0 0;opacity:.8;font-size:16px}
+.faq h2{margin-bottom:32px}
+.faq .guides{margin:24px 0 0;font-size:15px}
+.foot{text-align:center;font-size:13px;padding:40px 24px 24px;opacity:.8}
+.foot p{margin:0 0 8px}
+.foot a{text-decoration:none}
+.foot .langs-row{opacity:.8}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+/* 出てくる動き（JS が html に .js を付けたときだけ） */
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js [data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none;transition:none}}
+@media (max-width:820px){
+ .nav{padding:20px 20px}
+ .row,.row.rev{grid-template-columns:1fr;gap:48px}
+ .row>.ph,.row.rev>.ph{width:min(72vw,320px);justify-self:center}
+ .row.rev>.ph,.row.rev>.vis{order:0}
+ .price{grid-template-columns:1fr}
+ .pcard{padding:28px 24px 32px}
+ .xa-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:22px 8px}
+ .xa-grid img{width:56px;height:56px;border-radius:12px}
+ .xa-grid a{font-size:11px}
+ .badge img{height:48px}
+ p br{display:none}
+}
+
+:root{--bg:#F4F3EE;--ink:#1F2A22;--g:#3F7A4A;--p-free:#fff;--p-pro:#3F7A4A;--rule:rgba(31,42,34,.12)}
+.white{background:#fff}
+.hero .row{margin-top:60px}
+.date{color:var(--g);font-size:18px;margin:0 0 14px}
+.hero h1{font-size:clamp(40px,5.3vw,76px)}
+.hero{padding-bottom:100px}
+.line{display:grid;grid-template-columns:132px 1fr;gap:58px;align-items:start;padding:150px 0 140px;border-bottom:1px solid var(--rule)}
+.dot{width:132px;height:132px;border-radius:50%;border:2px solid var(--g);display:flex;align-items:center;justify-content:center;
+ background:transparent;cursor:pointer;padding:0;margin-top:20px;transition:background .35s}
+.dot svg{width:56%;height:56%;stroke:#fff;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset .45s .1s ease}
+.dot.on,html:not(.js) .dot[data-auto]{background:var(--g)}
+html:not(.js) .dot[data-auto] svg{stroke-dashoffset:0}
+.dot.on svg{stroke-dashoffset:0}
+.line h2{font-size:clamp(28px,3.9vw,56px)}
+.xrows{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px}
+.xrows a{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.xrows i{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--g);flex:none}
+.xrows a:hover i{background:var(--g)}
+.xrows img{width:40px;height:40px;border-radius:9px}
+.xrows b{display:block;font-size:16px}.xrows span span{font-size:13px;opacity:.7}
+.close{background:var(--g);color:#fff;text-align:center;padding:150px 0 24px}
+.close .dots{display:flex;justify-content:center;gap:20px}
+.close .dot{width:56px;height:56px;border-color:#fff;margin:0}
+.close .dot svg{stroke:var(--g)}.close .dot.on,html:not(.js) .close .dot[data-auto]{background:#fff}
+.close h2{margin-top:56px;font-size:clamp(28px,3.9vw,56px)}
+.close .badge{margin:40px auto 0}
+.close .foot{margin-top:120px}
+@media (max-width:820px){
+ .line{grid-template-columns:64px 1fr;gap:20px;padding:80px 0}
+ .dot{width:64px;height:64px;margin-top:4px}
+ .line h2{font-size:23px}
+ .xrows{grid-template-columns:1fr}
+ .close .dot{width:48px;height:48px}
+}
+h1,h2,h3,.h1,.h2,.h3{letter-spacing:0}body{word-break:normal;overflow-wrap:break-word}</style>
+<script>
+if(!/still/.test(location.search))document.documentElement.classList.add('js');
+addEventListener('DOMContentLoaded',()=>{
+ const io=new IntersectionObserver(es=>{for(const x of es){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}},{rootMargin:'0px 0px -12% 0px'});
+ document.querySelectorAll('[data-r],[data-in]').forEach(el=>io.observe(el));
+});
+
+addEventListener('DOMContentLoaded',()=>{
+ document.querySelectorAll('.dot').forEach(d=>d.addEventListener('click',()=>d.classList.toggle('on')));
+ if(!document.documentElement.classList.contains('js')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const io=new IntersectionObserver(es=>{for(const x of es){if(x.isIntersecting){io.unobserve(x.target);
+  x.target.querySelectorAll('.dot[data-auto]').forEach((d,i)=>setTimeout(()=>d.classList.add('on'),700+i*450));}}},{threshold:.6});
+ document.querySelectorAll('.line,.close .dots').forEach(l=>io.observe(l));
+});
+</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -147,77 +263,64 @@
  ]
 }
 </script>
+<body class="lp-threeline">
 
-<h1>Threeline</h1>
-<p class="tagline">Três coisas hoje. Marque no widget. Sem assinatura.</p>
-<p class="langs"><a href="../ja/">日本語</a></p>
+<header class="hero" style="background:var(--bg)">
+ <nav class="nav "><a class="nav-app" href="./"><img src="../../../icons/threeline.png" alt="" width="36" height="36"><span class="sf">Threeline</span></a><a class="nav-lang sf" href="../" hreflang="en">English</a></nav>
+ <div class="w row">
+  <div data-r>
+   <p class="date">quarta-feira, 16 de dezembro</p>
+   <h1>Só três.<br>É tudo.</h1>
+   <p class="lead">Escreva as três coisas que importam hoje e marque com um toque direto na Tela de Início.<br>Sem abrir o app. Três, não trinta.</p>
+   <a class="badge " href="https://apps.apple.com/app/id6814139296?pt=129250766&ct=lp-threeline-pt&mt=8"><img src="../img/badge_en.svg" alt="Baixar na App Store" width="163" height="54"></a>
+  </div>
+  <figure class="ph "><img src="../img/lp2/main_en.jpg" alt="As três de hoje no Threeline" loading="lazy" decoding="async"></figure>
+ </div>
+</header>
 
-<p class="lede">O Threeline é um widget de tarefas para iPhone <strong>sem assinatura</strong>. Escreva as três coisas que importam hoje e marque-as com um toque direto na Tela de Início — sem precisar abrir o app. Três linhas, não trinta.</p>
-
-<a class="cta" href="https://apps.apple.com/app/id6814139296?pt=129250766&ct=lp-threeline-pt&mt=8">Ver na App Store</a>
-
-<h2>Preços, sem rodeios</h2>
-<ul>
-  <li>O Pro é uma compra única, não uma assinatura.</li>
-  <li>Sem anúncios. Sem conta.</li>
-  <li>As três coisas de hoje e o widget pequeno interativo continuam grátis para sempre.</li>
-</ul>
-
-<h2>O que ele faz</h2>
-<ul>
-  <li>Três linhas para hoje; um dia novo e vazio toda manhã</li>
-  <li>Toque em um círculo no widget da Tela de Início para marcar — direto no widget</li>
-  <li>Traga para hoje o que sobrou de ontem, ou deixe de lado</li>
-  <li>Uma nota para o widget da sua Tela de Início (uma é grátis)</li><li>Pro: widgets médio e grande, oito semanas de histórico e sequências, um lembrete matinal no horário que você escolher, resumos mensais e anuais, quantas notas quiser, escolher nos Lembretes (marque um aqui e ele também é concluído nos Lembretes) e sincronização com o iCloud</li>
-  <li>Disponível em 5 idiomas</li>
-  <li>iOS 17 ou posterior</li>
-</ul>
-
-<h2>Perguntas frequentes</h2>
-<p><strong>Existe um widget de tarefas para iPhone que eu possa tocar sem abrir o app?</strong><br>
-Sim. O widget do Threeline na Tela de Início é interativo: toque em um círculo e o item é marcado ali mesmo. O widget pequeno é grátis. <a href="../guide/check-off-widget/">Guia passo a passo</a></p>
-<p><strong>Existe um app de tarefas simples sem assinatura?</strong><br>
-Sim. O Threeline Pro é uma compra única, não uma assinatura. As três coisas de hoje e o widget pequeno são grátis para sempre, sem anúncios e sem conta.</p>
-<p><strong>Por que só três coisas?</strong><br>
-Porque três é o que dá para fazer. O Threeline tem, de propósito, três linhas por dia — não uma lista sem fim. O que ficar por terminar pode ser trazido para amanhã ou deixado de lado.</p>
-<p><strong>Ele registra sequências?</strong><br>
-Sua sequência atual aparece de graça na tela principal. O Pro adiciona widgets médio e grande com a sequência, e oito semanas de histórico.</p>
-<p><strong>Onde minha lista fica guardada?</strong><br>
-No seu iPhone. Nada é enviado à desenvolvedora. Se você ativar a sincronização com o iCloud (Pro), sua lista também fica guardada no seu próprio iCloud.</p>
-
-<h2>Privacidade</h2>
-<p>Seus dados ficam no seu aparelho.
-<a href="../../../privacy/threeline/">Política de privacidade</a>.</p>
-
-<!-- xapps -->
-<style>
-  .xapps { margin-top:72px; margin-bottom:72px; }
-  .xapps h2 { text-align:center; margin:0 0 24px; }
-  .xapps ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px; }
-  .xapps li { margin:0; }
-  .xapps a { display:flex; gap:16px; align-items:center; background:var(--surface, transparent); border:1px solid var(--line, transparent);
-             border-radius:24px; padding:16px 20px 16px 16px; text-decoration:none; color:var(--ink); }
-  .xapps img { width:56px; height:56px; border-radius:13px; flex:none; box-shadow:0 0 0 0.5px rgba(0,0,0,.08); }
-  .xapps a > span { color:var(--dim); font-size:15px; line-height:1.4; }
-  .xapps b { display:block; font-weight:600; font-size:17px; color:var(--ink); }
-  .xapps .note { text-align:center; color:var(--dim); font-size:15px; margin:20px 0 0; }
-</style>
-<section class="wrap xapps">
-  <h2>Mais apps</h2>
-  <ul>
-    <li><a href="../../savebar/"><img src="../../../icons/savebar.png" alt="" loading="lazy"><span><b>Savebar</b>Metas de economia, em um widget</span></a></li>
-    <li><a href="../../datto/"><img src="../../../icons/datto.png" alt="" loading="lazy"><span><b>Datto</b>Contagem regressiva para os grandes dias</span></a></li>
-    <li><a href="../../kotoba/"><img src="../../../icons/kotoba.png" alt="" loading="lazy"><span><b>Kotoba</b>Suas palavras, em um widget</span></a></li>
-    <li><a href="../../mantel/"><img src="../../../icons/mantel.png" alt="" loading="lazy"><span><b>Mantel</b>Suas fotos, em um widget</span></a></li>
-    <li><a href="../../bookspine/"><img src="../../../icons/bookspine.png" alt="" loading="lazy"><span><b>Bookspine</b>Suas leituras, em um widget</span></a></li>
-    <li><a href="../../todayboard/"><img src="../../../icons/todayboard.png" alt="" loading="lazy"><span><b>Todayboard</b>Calendários, cada um no seu lugar</span></a></li>
-  </ul>
-  <p class="note">Sem anúncios, sem assinaturas. O Pro é uma compra única.</p>
-  <p class="note all-apps"><a href="../../../" style="display:inline;background:none;border:0;padding:0;border-radius:0;color:inherit;text-decoration:underline">Todos os apps</a></p>
+<section class="white" style="">
+ <div class="w"><div class="line">
+  <button class="dot" data-auto="1" aria-label="Marcar"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div data-r><h2>Toque no círculo<br>direto no widget.</h2><p class="lead">Toque em um círculo no widget da Tela de Início e ele é marcado ali mesmo. Dá para concluir sem abrir o app.</p></div>
+ </div></div>
 </section>
-<!-- /xapps -->
+<section class="" style="background:var(--bg)">
+ <div class="w"><div class="line">
+  <button class="dot" aria-label="Marcar"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div data-r><h2>O que sobrou de ontem:<br>trazer para hoje ou deixar de lado.</h2><p class="lead">Toda manhã, um dia novo e vazio. O que não terminou, você escolhe trazer para hoje ou deixar de lado.</p></div>
+ </div></div>
+</section>
+<section class="white" style="">
+ <div class="w"><div class="line">
+  <button class="dot" aria-label="Marcar"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  <div data-r><h2>Notas também<br>na Tela de Início.</h2><p class="lead">Coloque uma nota em um widget da Tela de Início. Uma é grátis.</p></div>
+ </div></div>
+</section>
+<section class="sec" style="background:var(--bg)">
+ <div class="w">
+  <h2 class="h3">Preços, sem rodeios</h2>
+  <div class="price "><div class="pcard free"><div class="phead"><b>Grátis</b><b class="pp">R$ 0</b></div><ul><li>Três linhas para hoje; um dia novo e vazio toda manhã</li><li>Widget pequeno interativo</li><li>Trazer para hoje o que sobrou de ontem, ou deixar de lado</li><li>Uma nota</li><li>Sem anúncios, sem conta</li></ul></div><div class="pcard pro"><div class="phead"><b>Threeline Pro</b><b class="pp">Compra única</b></div><ul><li>Widgets médio e grande</li><li>Oito semanas de histórico e sequências</li><li>Lembrete matinal</li><li>Retrospectiva do mês e do ano</li><li>Quantas notas quiser</li><li>Escolher nos Lembretes (marque aqui e ele também é concluído nos Lembretes)</li><li>Sincronização com o iCloud</li></ul><p class="pnote">Compra única, não é assinatura.</p></div></div>
+ </div>
+</section>
 
-<p class="dim" style="margin-top:3rem">
-  Feito por minari
-</p>
-<!-- langs --><p class="langs-row" style="text-align:center;font-size:13px;line-height:2;opacity:.75;margin:8px 16px 32px"><a href="../" hreflang="en">English</a> · <a href="../ja/" hreflang="ja">日本語</a> · <a href="../zh/" hreflang="zh-Hans">简体中文</a> · <a href="../es/" hreflang="es">Español</a> · <b>Português</b></p><!-- /langs -->
+<section class="sec" style="background:var(--bg);padding-top:0">
+ <div class="w"><div class="faq "><h2 class="h3">Perguntas frequentes</h2><details class="q"><summary>Existe um widget de tarefas para iPhone que eu possa tocar sem abrir o app?</summary><p>Sim. O widget do Threeline na Tela de Início é interativo: toque em um círculo e o item é marcado ali mesmo. O widget pequeno é grátis.</p></details><details class="q"><summary>Existe um app de tarefas simples sem assinatura?</summary><p>Sim. O Threeline Pro é uma compra única, não uma assinatura. As três coisas de hoje e o widget pequeno são grátis para sempre, sem anúncios e sem conta.</p></details><details class="q"><summary>Por que só três coisas?</summary><p>Porque três é o que dá para fazer. O Threeline tem, de propósito, três linhas por dia — não uma lista sem fim. O que ficar por terminar pode ser trazido para amanhã ou deixado de lado.</p></details><details class="q"><summary>Ele registra sequências?</summary><p>Sua sequência atual aparece de graça na tela principal. O Pro adiciona widgets médio e grande com a sequência, e oito semanas de histórico.</p></details><details class="q"><summary>Onde minha lista fica guardada?</summary><p>No seu iPhone. Nada é enviado à desenvolvedora. Se você ativar a sincronização com o iCloud (Pro), sua lista também fica guardada no seu próprio iCloud.</p></details><p class="guides"><a href="../guide/check-off-widget/">Guia passo a passo</a></p></div></div>
+</section>
+
+<section class="sec white">
+ <div class="w">
+  <h2 class="h3" style="font-size:32px">Mais apps</h2>
+  <ul class="xrows"><li><a href="../../savebar/pt/"><i></i><img src="../../../icons/savebar.png" alt="" loading="lazy"><span><b class="sf">Savebar</b><span>Suas metas de economia na Tela de Início</span></span></a></li><li><a href="../../datto/pt/"><i></i><img src="../../../icons/datto.png" alt="" loading="lazy"><span><b class="sf">Datto</b><span>Quantos dias faltam, na Tela de Início</span></span></a></li><li><a href="../../kotoba/pt/"><i></i><img src="../../../icons/kotoba.png" alt="" loading="lazy"><span><b class="sf">Kotoba</b><span>Suas palavras favoritas na Tela de Início</span></span></a></li><li><a href="../../mantel/pt/"><i></i><img src="../../../icons/mantel.png" alt="" loading="lazy"><span><b class="sf">Mantel</b><span>Suas fotos favoritas na Tela de Início</span></span></a></li><li><a href="../../bookspine/"><i></i><img src="../../../icons/bookspine.png" alt="" loading="lazy"><span><b class="sf">Bookspine</b><span>Os livros que você lê, na Tela de Início</span></span></a></li><li><a href="../../museday/pt/"><i></i><img src="../../../icons/museday.png" alt="" loading="lazy"><span><b class="sf">Museday</b><span>Uma obra-prima por dia na Tela de Início</span></span></a></li><li><a href="../../todayboard/pt/"><i></i><img src="../../../icons/todayboard.png" alt="" loading="lazy"><span><b class="sf">Todayboard</b><span>Seus calendários, cada um separado</span></span></a></li><li><a href="../../leafday/pt/"><i></i><img src="../../../icons/leafday.png" alt="" loading="lazy"><span><b class="sf">Leafday</b><span>As plantas para regar hoje, na Tela de Início</span></span></a></li><li><a href="../../feelboard/"><i></i><img src="../../../icons/feelboard.png" alt="" loading="lazy"><span><b class="sf">Feelboard</b><span>Um ano de humores em uma imagem</span></span></a></li><li><a href="../../weeklybump/pt/"><i></i><img src="../../../icons/weeklybump.png" alt="" loading="lazy"><span><b class="sf">Petalweek</b><span>Sua semana de gravidez na Tela de Início</span></span></a></li><li><a href="../../rowmark/"><i></i><img src="../../../icons/rowmark.png" alt="" loading="lazy"><span><b class="sf">Rowmark</b><span>As carreiras do tricô na Tela Bloqueada</span></span></a></li><li><a href="../../nightwick/"><i></i><img src="../../../icons/nightwick.png" alt="" loading="lazy"><span><b class="sf">Nightwick</b><span>A vela desta noite, da sua própria prateleira</span></span></a></li><li><a href="../../driftfall/"><i></i><img src="../../../icons/driftfall.png" alt="" loading="lazy"><span><b class="sf">Driftfall</b><span>Neve e pétalas nas suas próprias fotos</span></span></a></li><li><a href="../../classicallog/"><i></i><img src="../../../icons/classicallog.png" alt="" loading="lazy"><span><b class="sf">ClassicalLog</b><span>Um diário de concertos de música clássica</span></span></a></li><li><a href="../../slowdial/"><i></i><img src="../../../icons/slowdial.png" alt="" loading="lazy"><span><b class="sf">Slowdial</b><span>Um timer com um disco que diminui</span></span></a></li><li><a href="../../farwalk/"><i></i><img src="../../../icons/farwalk.png" alt="" loading="lazy"><span><b class="sf">Farwalk</b><span>Caminhe a distância real até alguém</span></span></a></li><li><a href="../../ukiyobook/"><i></i><img src="../../../icons/ukiyobook.png" alt="" loading="lazy"><span><b class="sf">Ukiyobook</b><span>Ukiyo-e como papéis de parede e álbum</span></span></a></li><li><a href="../../backlabel/"><i></i><img src="../../../icons/backlabel.png" alt="" loading="lazy"><span><b class="sf">Backlabel</b><span>Ingredientes de cosméticos japoneses e coreanos, em inglês</span></span></a></li><li><a href="../../petalbook/"><i></i><img src="../../../icons/petalbook.png" alt="" loading="lazy"><span><b class="sf">Petalbook</b><span>Ao fechar, uma flor fica prensada em um livro</span></span></a></li><li><a href="../../awayglass/"><i></i><img src="../../../icons/awayglass.png" alt="" loading="lazy"><span><b class="sf">Awayglass</b><span>A areia cai só enquanto está fechado</span></span></a></li><li><a href="../../star/"><i></i><img src="../../../icons/star.png" alt="" loading="lazy"><span><b class="sf">Star</b><span>O céu estrelado real desta noite, no seu quarto</span></span></a></li><li><a href="../../aurora/"><i></i><img src="../../../icons/aurora.png" alt="" loading="lazy"><span><b class="sf">Northwatch</b><span>Esta noite, para que lado olhar a aurora</span></span></a></li><li><a href="../../bogday/"><i></i><img src="../../../icons/bogday.png" alt="" loading="lazy"><span><b class="sf">Bogday</b><span>Cultive plantas carnívoras como elas são de verdade</span></span></a></li><li><a href="../../shinkai/"><i></i><img src="../../../icons/shinkai.png" alt="" loading="lazy"><span><b class="sf">Stilldeep</b><span>Cuide de criaturas do fundo do mar</span></span></a></li><li><a href="../../noodlepass/"><i></i><img src="../../../icons/noodlepass.png" alt="" loading="lazy"><span><b class="sf">Noodlepass</b><span>Um passaporte dos macarrões instantâneos que você come</span></span></a></li><li><a href="../../whichbloom/"><i></i><img src="../../../icons/whichbloom.png" alt="" loading="lazy"><span><b class="sf">Whichbloom</b><span>O pólen de hoje, pelo nome da planta</span></span></a></li><li><a href="../../dinosaur/"><i></i><img src="../../../icons/dinosaur.png" alt="" loading="lazy"><span><b class="sf">Bonewalk</b><span>Caminhe e fósseis aparecem</span></span></a></li><li><a href="../../giftline/"><i></i><img src="../../../icons/giftline.png" alt="" loading="lazy"><span><b class="sf">Giftline</b><span>Uma lista de desejos para itens de qualquer loja</span></span></a></li><li><a href="../../saypost/"><i></i><img src="../../../icons/saypost.png" alt="" loading="lazy"><span><b class="sf">Saypost</b><span>Cartões-postais da estação, com a sua voz</span></span></a></li></ul>
+ </div>
+</section>
+
+<section class="close">
+ <div class="w">
+  <div class="dots"><button class="dot" data-auto="1" aria-label="Marcar"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button class="dot" data-auto="1" aria-label="Marcar"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><button class="dot" data-auto="1" aria-label="Marcar"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>
+  <h2>Três, não trinta.</h2>
+  <a class="badge " href="https://apps.apple.com/app/id6814139296?pt=129250766&ct=lp-threeline-pt&mt=8"><img src="../img/badge_en.svg" alt="Baixar na App Store" width="163" height="54"></a>
+  <footer class="foot "><p>Made by minari · <a href="../../../privacy/threeline/">Política de privacidade</a> · <a href="mailto:minariapps@gmail.com">Contato</a> · <a href="../../../">Todos os apps</a></p><p class="langs-row" style="text-align:center;font-size:13px;line-height:2;opacity:.75;margin:8px 16px 32px"><a href="../" hreflang="en">English</a> · <a href="../ja/" hreflang="ja">日本語</a> · <a href="../zh/" hreflang="zh-Hans">简体中文</a> · <a href="../es/" hreflang="es">Español</a> · <b>Português</b></p></footer>
+ </div>
+</section>
+
+</body>

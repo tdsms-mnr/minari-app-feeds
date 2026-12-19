@@ -1,0 +1,266 @@
+{
+ "韓国コスメの成分表を、<br>日本語で。": {
+  "en": "Japanese and Korean labels,<br>read in English.",
+  "ko": "일본 화장품 성분표를,<br>한국어로."
+ },
+ "韓国コスメや海外コスメの裏のラベルを撮ると、全成分をラベルの順に日本語で並べて、ひとつずつ何のための成分かを添えます。": {
+  "en": "Photograph the back of a Japanese or Korean bottle. Backlabel lists every ingredient in English, in the order on the label, and adds what each one is for.",
+  "ko": "일본 화장품이나 해외 화장품 뒷면의 라벨을 찍으면, 전성분을 라벨 순서대로 한국어로 보여주고 성분마다 무슨 역할인지 알려줘요."
+ },
+ "点数なし ・ 広告なし ・ アカウント不要": {
+  "en": "No scores · No ads · No account",
+  "ko": "점수 없음 · 광고 없음 · 계정 없음"
+ },
+ "全成分": {
+  "en": "Ingredients",
+  "ko": "전성분"
+ },
+ "水": {
+  "en": "Water",
+  "ko": "정제수"
+ },
+ "溶かす・薄める": {
+  "en": "Dissolves, dilutes",
+  "ko": "녹이기·희석"
+ },
+ "グリセリン": {
+  "en": "Glycerin",
+  "ko": "글리세린"
+ },
+ "保湿": {
+  "en": "Moisturizing",
+  "ko": "보습"
+ },
+ "ナイアシンアミド": {
+  "en": "Niacinamide",
+  "ko": "나이아신아마이드"
+ },
+ "肌を整える": {
+  "en": "Conditions skin",
+  "ko": "피부 정돈"
+ },
+ "パンテノール": {
+  "en": "Panthenol",
+  "ko": "판테놀"
+ },
+ "（かすれた文字）": {
+  "en": "(blurred text)",
+  "ko": "(흐릿한 글자)"
+ },
+ "未確定": {
+  "en": "Not sure yet",
+  "ko": "미확정"
+ },
+ "点数や評価はつけません。": {
+  "en": "There are no scores and no ratings.",
+  "ko": "점수나 평가는 매기지 않아요."
+ },
+ "製品の良し悪しではなく、ラベルに何が書いてあるかを伝えます。": {
+  "en": "Backlabel tells you what the label says, not whether a product is good.",
+  "ko": "제품이 좋은지 나쁜지가 아니라, 라벨에 무엇이 적혀 있는지를 알려줘요."
+ },
+ "成分ごとに、<br>何のための成分かを一言で。": {
+  "en": "Each ingredient,<br>and what it does.",
+  "ko": "성분마다,<br>무슨 역할인지 한 줄로."
+ },
+ "韓国語・英語・日本語の全成分表を読めます。토너（化粧水）のような種類の名前も分かります。使い方と注意書きは、iPhoneの中で翻訳します。": {
+  "en": "Reads Japanese, Korean and English ingredient lists, and product types like 化粧水 or 토너 (toner). Directions and warnings are translated on your iPhone.",
+  "ko": "일본어·영어·한국어 전성분표를 읽어요. 化粧水(토너) 같은 종류 이름도 알 수 있어요. 사용법과 주의사항은 iPhone 안에서 번역해요."
+ },
+ "自信がない成分は、<br>そう出す。": {
+  "en": "Not sure?<br>It says so.",
+  "ko": "확실하지 않으면<br>그렇게 알려줘요."
+ },
+ "かすれた文字や見慣れない名前は、当て推量で埋めずに「未確定」と出します。候補から選ぶか、名前を入力して直せます。": {
+  "en": "A blurry or unfamiliar name is marked “Not sure yet” instead of guessed. Pick from the possible matches, or type the name to fix it.",
+  "ko": "흐릿하거나 낯선 이름은 짐작으로 채우지 않고 ‘미확정’으로 표시해요. 후보에서 고르거나 이름을 직접 입력해서 고칠 수 있어요."
+ },
+ "避けたい成分に印を。": {
+  "en": "Mark what you avoid.",
+  "ko": "피하고 싶은 성분에 표시."
+ },
+ "マイリストに入れた成分は、どのラベルを読んでも印が付きます。成分ごとに自分用のメモも残せます。": {
+  "en": "Ingredients on My list are marked on every label you read. You can keep your own note on each ingredient, too.",
+  "ko": "내 리스트에 넣은 성분은 어떤 라벨을 읽어도 표시돼요. 성분마다 나만의 메모도 남길 수 있어요."
+ },
+ "料金のこと": {
+  "en": "Pricing, plainly",
+  "ko": "요금"
+ },
+ "無料": {
+  "en": "Free",
+  "ko": "무료"
+ },
+ "¥0": {
+  "en": "$0",
+  "ko": "₩0"
+ },
+ "ラベルを読むのは何枚でも": {
+  "en": "Read as many labels as you like",
+  "ko": "라벨 읽기는 제한 없이"
+ },
+ "マイリストとメモ": {
+  "en": "My list and notes",
+  "ko": "내 리스트와 메모"
+ },
+ "保存は10枚まで": {
+  "en": "Keep up to 10 labels",
+  "ko": "저장은 10개까지"
+ },
+ "広告なし・アカウント不要": {
+  "en": "No ads, no account",
+  "ko": "광고 없음 · 계정 없음"
+ },
+ "¥1,000": {
+  "en": "$5.99",
+  "ko": "₩9,900"
+ },
+ "ラベルを何枚でも保存": {
+  "en": "Keep every label",
+  "ko": "라벨 무제한 저장"
+ },
+ "2つのラベルをくらべる": {
+  "en": "Compare two labels side by side",
+  "ko": "라벨 두 개를 나란히 비교"
+ },
+ "保存したラベルを成分で探す": {
+  "en": "Search your saved labels by ingredient",
+  "ko": "저장한 라벨을 성분으로 찾기"
+ },
+ "買い切り・サブスクなし。": {
+  "en": "One-time purchase, no subscription.",
+  "ko": "한 번 결제 · 구독 아님."
+ },
+ "ほかのアプリ": {
+  "en": "More apps",
+  "ko": "다른 앱"
+ },
+ "貯金の目標をホーム画面に": {
+  "en": "Savings goals, as a widget",
+  "ko": "저축 목표를 위젯으로"
+ },
+ "あと何日をホーム画面に": {
+  "en": "Count down to big days",
+  "ko": "중요한 날까지 카운트다운"
+ },
+ "好きな言葉をホーム画面に": {
+  "en": "Your words, as a widget",
+  "ko": "좋아하는 말을 위젯으로"
+ },
+ "好きな写真をホーム画面に": {
+  "en": "Your photos, as a widget",
+  "ko": "좋아하는 사진을 위젯으로"
+ },
+ "読んだ本をホーム画面に": {
+  "en": "Your reads, as a widget",
+  "ko": "읽은 책을 위젯으로"
+ },
+ "毎日1枚の名画をホーム画面に": {
+  "en": "A painting a day, as a widget",
+  "ko": "매일 한 점의 명화를 위젯으로"
+ },
+ "カレンダーを分けて表示": {
+  "en": "Calendars, kept separate",
+  "ko": "캘린더를 따로따로"
+ },
+ "今日の3つをホーム画面に": {
+  "en": "Three things today",
+  "ko": "오늘의 세 가지를 홈 화면에"
+ },
+ "今日水をやる鉢をホーム画面に": {
+  "en": "Which plants need water today",
+  "ko": "오늘 물 줄 화분을 홈 화면에"
+ },
+ "1年の気分を1枚の絵に": {
+  "en": "A year of moods in one picture",
+  "ko": "1년의 기분을 한 장의 그림으로"
+ },
+ "妊娠週数をホーム画面に": {
+  "en": "Your pregnancy week, as a widget",
+  "ko": "임신 주수를 홈 화면에"
+ },
+ "編み物の段数をロック画面で": {
+  "en": "Count rows on the Lock Screen",
+  "ko": "뜨개질 단수를 잠금 화면에서"
+ },
+ "手元の棚から、今夜の1本を": {
+  "en": "Tonight’s candle, from your shelf",
+  "ko": "내 선반에서, 오늘 밤의 캔들 하나"
+ },
+ "自分の写真に雪と花びらを": {
+  "en": "Snow and petals on your photos",
+  "ko": "내 사진에 눈과 꽃잎을"
+ },
+ "クラシック演奏会の記録": {
+  "en": "A journal for classical concerts",
+  "ko": "클래식 공연 기록"
+ },
+ "減っていく円盤のタイマー": {
+  "en": "A timer you can watch shrink",
+  "ko": "줄어드는 원판 타이머"
+ },
+ "誰かのところまで、実際の距離を歩く": {
+  "en": "Walk the real distance to someone",
+  "ko": "누군가에게까지, 실제 거리를 걷기"
+ },
+ "浮世絵を壁紙と画帖に": {
+  "en": "Ukiyo-e on your wallpaper",
+  "ko": "우키요에를 배경화면과 화첩으로"
+ },
+ "閉じると、花が本にはさまる": {
+  "en": "Fold a flower into the book",
+  "ko": "닫으면, 꽃이 책에 끼워져요"
+ },
+ "閉じている間だけ、砂が落ちる": {
+  "en": "Fold it shut. The sand falls.",
+  "ko": "닫혀 있는 동안만 모래가 떨어져요"
+ },
+ "今夜の本物の星空を、部屋で": {
+  "en": "The real sky tonight, from your room",
+  "ko": "오늘 밤의 진짜 별하늘을, 방에서"
+ },
+ "今夜、オーロラはどっちの空に": {
+  "en": "Where the aurora is tonight",
+  "ko": "오늘 밤, 오로라는 어느 쪽 하늘에"
+ },
+ "食虫植物を本物どおりに育てる": {
+  "en": "Grow carnivorous plants",
+  "ko": "식충식물을 진짜처럼 키우기"
+ },
+ "深海の生きものを飼う": {
+  "en": "Keep animals of the deep sea",
+  "ko": "심해 생물을 키우기"
+ },
+ "食べた袋麺のパスポート": {
+  "en": "A passport for instant noodles",
+  "ko": "먹은 봉지라면의 여권"
+ },
+ "今日の花粉を、植物の名前で": {
+  "en": "Pollen, plant by plant",
+  "ko": "오늘의 꽃가루를, 식물 이름으로"
+ },
+ "歩くと、化石が出てくる": {
+  "en": "Walk, and fossils turn up",
+  "ko": "걸으면, 화석이 나와요"
+ },
+ "どのお店の物も、一つの欲しいものリストに": {
+  "en": "One wishlist for every shop",
+  "ko": "어느 가게의 물건이든, 하나의 위시리스트에"
+ },
+ "声で書く、季節のはがき": {
+  "en": "Voice postcards for every season",
+  "ko": "목소리로 쓰는 계절의 엽서"
+ },
+ "ラベルに何が書いてあるか、<br>日本語で。": {
+  "en": "What the label says,<br>in English.",
+  "ko": "라벨에 무엇이 적혀 있는지,<br>한국어로."
+ },
+ "App Storeからダウンロード": {
+  "en": "Download on the App Store",
+  "ko": "App Store에서 다운로드"
+ },
+ "化粧品の裏のラベルと日本語の全成分": {
+  "en": "A cosmetics back label and its ingredients in English",
+  "ko": "화장품 뒷면 라벨과 한국어 전성분"
+ }
+}

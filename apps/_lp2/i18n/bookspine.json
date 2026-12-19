@@ -1,0 +1,194 @@
+{
+ "いま読んでいる本が、<br>ホーム画面に。": {
+  "en": "The book you’re reading,<br>on your Home Screen.",
+  "de": "Das Buch, das du gerade liest,<br>auf dem Home-Bildschirm.",
+  "es": "El libro que estás leyendo,<br>en tu pantalla de inicio.",
+  "ko": "지금 읽는 책을,<br>홈 화면에."
+ },
+ "本を1冊入れると、表紙（または背表紙）と進み具合がホーム画面に並びます。<br>ウィジェットを押すだけで、アプリを開かずに読んだぶんを足せます。": {
+  "en": "Add a book, and its cover (or spine) and your progress sit on your Home Screen.<br>Tap the widget to add pages without opening the app.",
+  "de": "Trag ein Buch ein, und Cover (oder Buchrücken) und Fortschritt stehen auf dem Home-Bildschirm.<br>Tippe aufs Widget, um gelesene Seiten hinzuzufügen, ohne die App zu öffnen.",
+  "es": "Añade un libro y su portada (o su lomo) y tu avance aparecen en la pantalla de inicio.<br>Toca el widget para sumar páginas sin abrir la app.",
+  "ko": "책을 한 권 넣으면 표지(또는 책등)와 진행률이 홈 화면에 놓입니다.<br>위젯을 누르기만 하면 앱을 열지 않고 읽은 만큼 더할 수 있습니다."
+ },
+ "ウィジェットの上で<br>「+10ページ」。": {
+  "en": "“+10 pages”<br>right on the widget.",
+  "de": "„+10 Seiten“<br>direkt im Widget.",
+  "es": "«+10 páginas»<br>desde el propio widget.",
+  "ko": "위젯 위에서<br>“+10쪽”."
+ },
+ "小ウィジェットは無料：いま読んでいる本と、どこまで読んだか。<br>ウィジェットを押すだけで、アプリを開かずに読んだぶんを足せます。": {
+  "en": "The Small widget is free: the book you’re reading, and how far you are.<br>Tap the widget to add pages without opening the app.",
+  "de": "Das kleine Widget ist kostenlos: das Buch, das du gerade liest, und wie weit du bist.<br>Tippe aufs Widget, um gelesene Seiten hinzuzufügen, ohne die App zu öffnen.",
+  "es": "El widget pequeño es gratis: el libro que estás leyendo y cuánto llevas.<br>Toca el widget para sumar páginas sin abrir la app.",
+  "ko": "작은 위젯은 무료: 지금 읽는 책과 어디까지 읽었는지.<br>위젯을 누르기만 하면 앱을 열지 않고 읽은 만큼 더할 수 있습니다."
+ },
+ "+10ページ": {
+  "en": "+10 pages",
+  "de": "+10 Seiten",
+  "es": "+10 páginas",
+  "ko": "+10쪽"
+ },
+ "読み終えた本は、<br>棚に刺さっていく。": {
+  "en": "Finished books<br>line up on the shelf.",
+  "de": "Gelesene Bücher<br>wandern ins Regal.",
+  "es": "Los libros terminados<br>van llenando la estantería.",
+  "ko": "다 읽은 책은<br>서재에 꽂혀 갑니다."
+ },
+ "読み終えた本は、古い順に棚へ刺さっていきます。<br>表紙が見つからない本は、色と書名の背表紙として描くので、<br>棚に灰色の穴ができません。": {
+  "en": "Books you finish go on the shelf, oldest first.<br>Books without a cover are drawn as a spine with a color and the title,<br>so the shelf never has gray holes.",
+  "de": "Gelesene Bücher kommen ins Regal, die ältesten zuerst.<br>Bücher ohne Cover werden als Buchrücken mit Farbe und Titel gezeichnet,<br>so hat das Regal keine grauen Lücken.",
+  "es": "Los libros que terminas van a la estantería, del más antiguo al más reciente.<br>Los libros sin portada se dibujan como un lomo con un color y el título,<br>así la estantería nunca tiene huecos grises.",
+  "ko": "다 읽은 책은 오래된 순서대로 서재에 꽂힙니다.<br>표지를 찾지 못한 책은 색과 제목으로 된 책등으로 그리기 때문에,<br>서재에 회색 빈칸이 생기지 않습니다."
+ },
+ "一年の振り返り。<br>去年以前も。": {
+  "en": "Your year in review.<br>Past years too.",
+  "de": "Dein Jahresrückblick.<br>Auch für frühere Jahre.",
+  "es": "Tu resumen del año.<br>También de años anteriores.",
+  "ko": "한 해 돌아보기.<br>지난해도 함께."
+ },
+ "月ごとの冊数、読んだページ、一番厚かった本、その年の棚。": {
+  "en": "Books per month, pages read, your thickest book, and the year’s shelf.",
+  "de": "Bücher pro Monat, gelesene Seiten, dein dickstes Buch und das Regal des Jahres.",
+  "es": "Libros por mes, páginas leídas, tu libro más grueso y la estantería del año.",
+  "ko": "월별 권수, 읽은 쪽수, 가장 두꺼운 책, 그해의 서재."
+ },
+ "料金のこと": {
+  "en": "Pricing, plainly",
+  "de": "Die Preise, klar gesagt",
+  "es": "Precios, sin rodeos",
+  "ko": "가격을 솔직하게"
+ },
+ "無料": {
+  "en": "Free",
+  "de": "Kostenlos",
+  "es": "Gratis",
+  "ko": "무료"
+ },
+ "¥0": {
+  "en": "$0",
+  "de": "0 €",
+  "es": "0 €",
+  "ko": "₩0"
+ },
+ "冊数は無制限": {
+  "en": "Unlimited books",
+  "de": "Unbegrenzt Bücher",
+  "es": "Libros sin límite",
+  "ko": "권수 제한 없음"
+ },
+ "小ウィジェット：いま読んでいる本と、どこまで読んだか": {
+  "en": "Small widget: the book you’re reading and how far you are",
+  "de": "Kleines Widget: das Buch, das du gerade liest, und wie weit du bist",
+  "es": "Widget pequeño: el libro que estás leyendo y cuánto llevas",
+  "ko": "작은 위젯: 지금 읽는 책과 어디까지 읽었는지"
+ },
+ "ウィジェットの上で「+10ページ」": {
+  "en": "“+10 pages” right on the widget",
+  "de": "„+10 Seiten“ direkt im Widget",
+  "es": "«+10 páginas» desde el propio widget",
+  "ko": "위젯 위에서 “+10쪽”"
+ },
+ "広告なし・アカウント不要": {
+  "en": "No ads, no account",
+  "de": "Keine Werbung, kein Konto",
+  "es": "Sin anuncios ni cuenta",
+  "ko": "광고 없음 · 계정 불필요"
+ },
+ "¥1,300": {
+  "en": "$7.99",
+  "de": "8,99 €",
+  "es": "8,99 €",
+  "ko": "₩12,000"
+ },
+ "中ウィジェット：表紙・進捗バー・あと何ページ・今年の冊数": {
+  "en": "Medium widget: cover, progress bar, pages left, books this year",
+  "de": "Mittleres Widget: Cover, Fortschrittsbalken, verbleibende Seiten, Bücher dieses Jahr",
+  "es": "Widget mediano: portada, barra de progreso, páginas que faltan, libros de este año",
+  "ko": "중형 위젯: 표지 · 진행 막대 · 남은 쪽수 · 올해 읽은 권수"
+ },
+ "大ウィジェット：今年の本棚": {
+  "en": "Large widget: this year’s shelf",
+  "de": "Großes Widget: das Regal dieses Jahres",
+  "es": "Widget grande: la estantería de este año",
+  "ko": "대형 위젯: 올해의 서재"
+ },
+ "ロック画面ウィジェット・読書目標のウィジェット": {
+  "en": "Lock Screen widgets and a reading goal widget",
+  "de": "Sperrbildschirm-Widgets und Leseziel-Widget",
+  "es": "Widgets de la pantalla bloqueada y de meta de lectura",
+  "ko": "잠금 화면 위젯 · 독서 목표 위젯"
+ },
+ "「これから読む」棚のウィジェット": {
+  "en": "To-read shelf widget",
+  "de": "Widget „Als Nächstes“",
+  "es": "Widget de la estantería de pendientes",
+  "ko": "읽을 책 위젯"
+ },
+ "一年の振り返り（去年以前も）": {
+  "en": "Year in review (past years too)",
+  "de": "Jahresrückblick (auch für frühere Jahre)",
+  "es": "Resumen del año (también de años anteriores)",
+  "ko": "한 해 돌아보기 (지난해도)"
+ },
+ "棚を背表紙で見るか、表紙で見るか・背表紙の色を選ぶ": {
+  "en": "See your shelf by spines or covers; choose spine colors",
+  "de": "Regal mit Buchrücken oder Covern ansehen, Farbe der Buchrücken wählen",
+  "es": "Mira tu estantería por lomos o por portadas; elige el color de los lomos",
+  "ko": "서재를 책등으로 볼지 표지로 볼지 · 책등 색 고르기"
+ },
+ "ほかの読書記録アプリから取り込む（CSV）": {
+  "en": "Import from other reading apps (CSV)",
+  "de": "Import aus anderen Lese-Apps (CSV)",
+  "es": "Importa desde otras apps de lectura (CSV)",
+  "ko": "다른 독서 기록 앱에서 가져오기(CSV)"
+ },
+ "iCloud同期": {
+  "en": "iCloud sync",
+  "de": "iCloud-Synchronisierung",
+  "es": "Sincronización con iCloud",
+  "ko": "iCloud 동기화"
+ },
+ "買い切り・サブスクではありません。本のデータはOpen Libraryを使っています。": {
+  "en": "One-time purchase, not a subscription. Book data comes from Open Library.",
+  "de": "Einmalkauf, kein Abo. Die Buchdaten stammen von Open Library.",
+  "es": "Compra única, no es una suscripción. Los datos de los libros vienen de Open Library.",
+  "ko": "한 번만 구매. 구독이 아닙니다. 책 정보는 Open Library를 사용합니다."
+ },
+ "ほかのアプリ": {
+  "en": "More apps",
+  "de": "Weitere Apps",
+  "es": "Más apps",
+  "ko": "다른 앱"
+ },
+ "読み終えた本が、<br>棚に並んでいく。": {
+  "en": "Finished books,<br>lining up on your shelf.",
+  "de": "Gelesene Bücher<br>reihen sich im Regal.",
+  "es": "Los libros terminados,<br>en fila en tu estantería.",
+  "ko": "다 읽은 책이,<br>서재에 나란히."
+ },
+ "App Storeからダウンロード": {
+  "en": "Download on the App Store",
+  "de": "Laden im App Store",
+  "es": "Descárgalo en el App Store",
+  "ko": "App Store에서 다운로드하기"
+ },
+ "Bookspineのウィジェットがあるホーム画面": {
+  "en": "A Home Screen with Bookspine widgets",
+  "de": "Home-Bildschirm mit Bookspine-Widgets",
+  "es": "Pantalla de inicio con widgets de Bookspine",
+  "ko": "Bookspine 위젯이 있는 홈 화면"
+ },
+ "Bookspineの本棚": {
+  "en": "The Bookspine shelf",
+  "de": "Das Regal in Bookspine",
+  "es": "La estantería de Bookspine",
+  "ko": "Bookspine 서재"
+ },
+ "一年の振り返り": {
+  "en": "Year in review",
+  "de": "Jahresrückblick",
+  "es": "Resumen del año",
+  "ko": "한 해 돌아보기"
+ }
+}

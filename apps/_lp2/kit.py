@@ -36,6 +36,7 @@ ALL = [
     ("giftline", "Giftline", "どのお店の物も、一つの欲しいものリストに"), ("saypost", "Saypost", "声で書く、季節のはがき"),
 ]
 NAME = {s: n for s, n, _ in ALL}
+STORE_ID = {"farwalk": "6812917975", "slowdial": "6816011464"}
 
 
 def _one(pat, t, default=""):
@@ -43,9 +44,16 @@ def _one(pat, t, default=""):
     return m.group(1) if m else default
 
 
+L = "ja"  # 今組んでいるページの言語（サイトのフォルダ名。en＝アプリの直下）。i18n.render が切り替える
+
+
+def page_path(slug, lang):
+    return os.path.join(APPS, slug, "index.html") if lang == "en" else os.path.join(APPS, slug, lang, "index.html")
+
+
 def read_current(slug, lang="ja"):
     """今のページから引き継ぐもの。"""
-    path = os.path.join(APPS, slug, lang, "index.html")
+    path = page_path(slug, lang)
     t = open(path, encoding="utf-8").read()
     t_noseo = re.sub(r"<!-- seo -->.*?<!-- /seo -->\n?", "", t, flags=re.S)
     lds = re.findall(r'<script type="application/ld\+json">\s*(.*?)\s*</script>', t_noseo, re.S)
@@ -57,7 +65,14 @@ def read_current(slug, lang="ja"):
             if n.get("@type") == "FAQPage":
                 faq += [(q["name"], q["acceptedAnswer"]["text"]) for q in n["mainEntity"]]
     store = _one(r'href="(https://apps\.apple\.com/[^"]+)"', t)
-    priv = _one(r'<a href="([^"]+)"[^>]*>\s*プライバシー', t)
+    if not store and slug in STORE_ID:  # 今のページにリンクが無いアプリ
+        store = "https://apps.apple.com/app/id%s?pt=129250766&amp;ct=lp-%s-%s&amp;mt=8" % (STORE_ID[slug], slug, lang)
+    priv = _one(r'<a href="([^"]+)"[^>]*>\s*プライバシー', t) or _one(r'<a href="([^"]*privacy[^"]*)"', t)
+    if priv and re.fullmatch(r"(\.\./)+privacy/", priv):  # 中身の無い仮の行き先
+        priv = ""
+    if not priv and lang != "ja":  # その言語のページに無ければ日本語ページのもの（外部URLだけ）
+        jp = read_current(slug, "ja")["priv"] or ""
+        priv = jp if jp.startswith("http") else ""
     guides = []
     for href, label in re.findall(r'<a href="([^"]*guide/[^"]*)"[^>]*>(.*?)</a>', t, re.S):
         label = re.sub(r"<[^>]+>", "", label).strip()
@@ -67,8 +82,10 @@ def read_current(slug, lang="ja"):
         title=_one(r"<title>(.*?)</title>", t), desc=_one(r'<meta name="description" content="([^"]*)"', t),
         itunes=_one(r'(<meta name="apple-itunes-app"[^>]*>)', t), canonical=_one(r'(<link rel="canonical"[^>]*>)', t),
         alternates="\n".join(re.findall(r'<link rel="alternate" hreflang[^>]*>', t)), lds=lds, faq=faq,
-        store=store, priv=priv, guides=guides,
+        store=store, priv=priv, guides=guides, slug=slug,
         langs_row=_one(r'(<p class="langs-row".*?</p>)', t),
+        html_lang=_one(r'<html lang="([^"]+)"', t, "ja"),
+        badge_src=_one(r'<img[^>]*src="([^"]*badge_[^"]*\.svg)"', t),
     )
 
 
@@ -149,9 +166,10 @@ def faq_block(cur, cls=""):
 
 def footer(cur, cls=""):
     priv = cur["priv"] or "../../../privacy/"
-    return ('<footer class="foot %s"><p>Made by minari ・ <a href="%s">プライバシーポリシー</a> ・ '
-            '<a href="mailto:minariapps@gmail.com">お問い合わせ</a> ・ <a href="../../../ja/">すべてのアプリ</a></p>%s</footer>'
-            % (cls, priv, cur["langs_row"]))
+    d = " ・ " if L == "ja" else " · "
+    return ('<footer class="foot %s"><p>Made by minari%s<a href="%s">プライバシーポリシー</a>%s'
+            '<a href="mailto:minariapps@gmail.com">お問い合わせ</a>%s<a href="../../../ja/">すべてのアプリ</a></p>%s</footer>'
+            % (cls, d, priv, d, d, cur["langs_row"]))
 
 
 def br(s):
