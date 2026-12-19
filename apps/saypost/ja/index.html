@@ -7,104 +7,175 @@
 <title>Saypost — 写真と声で送る、はがき・デジタル年賀状（iPhone）</title>
 <meta name="description" content="声が聞こえる、はがき。写真を1枚選んで、ひとこと話すだけ。リンクで送れて、受け取る人はブラウザで開くだけ。元日の朝や誕生日まで封をしておけます。">
 <link rel="canonical" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/saypost/ja/">
-<!-- seo -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="minari">
-<meta property="og:title" content="Saypost — 写真と声で送る、はがき・デジタル年賀状（iPhone）">
-<meta property="og:description" content="声が聞こえる、はがき。写真を1枚選んで、ひとこと話すだけ。リンクで送れて、受け取る人はブラウザで開くだけ。元日の朝や誕生日まで封をしておけます。">
-<meta property="og:url" content="https://tdsms-mnr.github.io/minari-app-feeds/apps/saypost/ja/">
-<meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="https://tdsms-mnr.github.io/minari-app-feeds/og/saypost_ja.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<!-- /seo -->
 <link rel="alternate" hreflang="en" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/saypost/">
 <link rel="alternate" hreflang="ja" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/saypost/ja/">
 <link rel="alternate" hreflang="x-default" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/saypost/">
+<meta name="theme-color" content="#EEEAE3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root { --bezel:#1B1A18; --bg:#EEEAE3; --surface:#FBF9F4; --ink:#1B1A18; --dim:#7A746B; --track:#D9D2C6; --accent:#E2583E; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bezel:#1B1A18; --bg:#EEEAE3; --surface:#FBF9F4; --ink:#1B1A18; --dim:#7A746B; --track:#D9D2C6; --accent:#E2583E; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink);
-         font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", sans-serif;
-         -webkit-font-smoothing: antialiased; line-height:1.6; }
-  a { color:var(--accent); }
-  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
-  .nav { position:sticky; top:12px; z-index:2; display:flex; justify-content:center; padding:0 16px; }
-  .nav-inner { display:flex; align-items:center; gap:10px; padding:8px 18px 8px 10px; border-radius:999px;
-               background:color-mix(in srgb, var(--surface) 80%, transparent); backdrop-filter:blur(12px);
-               box-shadow:0 1px 8px rgba(0,0,0,.06); font-weight:600; font-size:15px; }
-  .nav img { width:28px; height:28px; border-radius:7px; }
-  .nav .lang { font-weight:400; font-size:14px; color:var(--dim); text-decoration:none; margin-left:8px; }
-  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center; padding-top:56px; padding-bottom:80px; }
-  h1 { font-size:52px; line-height:1.15; font-weight:700; letter-spacing:-0.03em; margin:0 0 24px; }
-  .lead { color:var(--accent); }
-  .sub { font-size:18px; color:var(--dim); margin:0 0 32px; max-width:30em; }
-  .badge { display:inline-block; }
-  .badge img { height:54px; display:block; }
-  .facts { display:flex; flex-wrap:wrap; gap:8px; margin:28px 0 0; padding:0; list-style:none; }
-  .facts li { font-size:14px; padding:6px 12px; border-radius:999px; background:var(--track); }
-  .device { width:100%; max-width:300px; aspect-ratio:1320/2868; border:10px solid var(--bezel); border-radius:52px;
-            overflow:hidden; box-shadow:0 30px 60px -20px rgba(43,36,39,.35); background:#000; justify-self:center; }
-  .device img { width:100%; height:100%; object-fit:cover; display:block; }
-  .statement { text-align:center; padding:96px 24px; }
-  .statement p { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 auto; max-width:22em; }
-  .split { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; padding-bottom:96px; }
-  .split.rev .text { order:2; }
-  h2 { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 0 20px; }
-  .split .text p { font-size:18px; color:var(--dim); margin:0; max-width:28em; }
-  .pricing { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding-bottom:96px; }
-  .pricing h2 { grid-column:1/-1; text-align:center; margin-bottom:12px; }
-  .plan { background:var(--surface); border-radius:32px; padding:32px; }
-  .plan h3 { font-size:22px; letter-spacing:-0.02em; margin:0 0 4px; }
-  .plan h3 .price { font-weight:400; color:var(--dim); margin-left:8px; }
-  .plan .note { color:var(--dim); margin:0 0 16px; font-size:15px; }
-  .plan ul { margin:0; padding-left:1.1em; }
-  .plan li { margin:.35em 0; }
-  .pricing.three { grid-template-columns:repeat(3, 1fr); }
-  .pricing .extra { grid-column:1/-1; background:var(--surface); border-radius:32px; padding:24px 32px; }
-  .pricing .extra h3 { font-size:18px; margin:0 0 8px; }
-  .pricing .extra ul { margin:0; padding-left:1.1em; }
-  .pricing .terms { grid-column:1/-1; text-align:center; color:var(--dim); font-size:14px; margin:8px auto 0; max-width:44em; }
-  .faq { max-width:760px; padding-bottom:96px; }
-  .faq h2 { text-align:center; margin-bottom:32px; }
-  .faq .q { border-top:1px solid var(--track); padding:20px 0; }
-  .faq .q:last-child { border-bottom:1px solid var(--track); }
-  .faq .q b { display:block; font-weight:600; margin-bottom:4px; }
-  .faq .q span { color:var(--dim); }
-  .xapps { padding-bottom:72px; }
-  .xapps h2 { text-align:center; margin:0 0 24px; }
-  .xapps ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px; }
-  .xapps li a { display:flex; gap:16px; align-items:center; background:var(--surface); border-radius:24px;
-                padding:16px 20px 16px 16px; text-decoration:none; color:var(--ink); }
-  .xapps img { width:56px; height:56px; border-radius:13px; flex:none; box-shadow:0 0 0 0.5px rgba(0,0,0,.08); }
-  .xapps li a > span { color:var(--dim); font-size:15px; line-height:1.4; }
-  .xapps b { display:block; font-weight:600; font-size:17px; color:var(--ink); }
-  .xapps .all { text-align:center; margin:24px 0 0; font-size:15px; }
-  .closing { text-align:center; padding:32px 24px 96px; }
-  .closing p { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 auto 32px; max-width:18em; }
-  footer { text-align:center; color:var(--dim); font-size:14px; padding:0 24px 16px; }
-  .langs-row { text-align:center; font-size:13px; line-height:2; color:var(--dim); margin:0 16px 32px; }
-  .nb { display:inline-block; }
-  @media (max-width: 820px) {
-    .wrap { padding:0 16px; }
-    .hero, .split, .pricing, .pricing.three { grid-template-columns:1fr; gap:40px; }
-    .hero { padding-top:48px; padding-bottom:64px; }
-    .split.rev .text { order:0; }
-    h1 { font-size:40px; }
-    h2, .statement p, .closing p { font-size:30px; }
-    .statement { padding:64px 16px; }
-    .split, .pricing, .faq { padding-bottom:64px; }
-    .device { max-width:260px; }
-  }
-  :lang(ja) h1, :lang(ja) h2, :lang(ja) .statement p, :lang(ja) .closing p { letter-spacing:0.01em; line-height:1.35; }
-  :lang(ja) h1 { font-size:46px; }
-  @media (max-width: 820px) { :lang(ja) h1 { font-size:34px; } :lang(ja) h2, :lang(ja) .statement p, :lang(ja) .closing p { font-size:26px; } }
-  :lang(ja) body { word-break:auto-phrase; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;
+ font-weight:500;line-height:1.75;-webkit-font-smoothing:antialiased;word-break:auto-phrase;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.sf{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;letter-spacing:-.01em}
+.w{max-width:1248px;margin:0 auto;padding:0 24px;position:relative}
+h1,h2,.h1,.h2,.h3{font-weight:700;margin:0;letter-spacing:.04em;line-height:1.4}
+h1,.h1{font-size:clamp(34px,4.6vw,66px)}
+h2,.h2{font-size:clamp(28px,3.6vw,52px)}
+.h3{font-size:clamp(24px,2.8vw,40px)}
+.lead{font-size:clamp(16px,1.4vw,20px);opacity:.82;margin:24px 0 0;max-width:34em}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:28px 48px;position:relative;z-index:3}
+.nav-app{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:18px}
+.nav-app img{width:36px;height:36px;border-radius:8px}
+.nav-lang{font-size:15px;text-decoration:none;opacity:.8}
+.badge{display:inline-block;margin-top:36px}
+.badge img{height:54px;width:auto}
+.ph{margin:0;aspect-ratio:600/1304;border-radius:12.5%/5.752%;overflow:hidden;
+ box-shadow:0 24px 60px -20px rgba(0,0,0,.28);background:#000}
+.ph img{width:100%;height:100%;object-fit:cover}
+.crop{background-repeat:no-repeat;border-radius:28px}
+.sec{position:relative;padding:clamp(80px,10vw,150px) 0}
+.row{display:grid;grid-template-columns:1fr minmax(240px,380px);gap:clamp(40px,6vw,120px);align-items:center}
+.row.rev{grid-template-columns:minmax(240px,380px) 1fr}
+.row.rev>.ph,.row.rev>.vis{order:-1}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.pcard{border-radius:28px;padding:36px 40px 40px;background:var(--p-free,#fff);color:var(--p-free-ink,var(--ink))}
+.pcard.pro{background:var(--p-pro,#333);color:var(--p-pro-ink,#fff)}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:20px}
+.phead .pp{font-size:26px}
+.pcard ul{list-style:none;padding:0;margin:20px 0 0;font-size:16px;line-height:1.9;opacity:.88}
+.pnote{font-size:13px;opacity:.65;margin:14px 0 0}
+.terms{font-size:13px;opacity:.7;margin:20px 0 0;line-height:1.8}
+.xa{list-style:none;margin:40px 0 0;padding:0}
+.xa a{text-decoration:none}
+.xa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:28px 12px}
+.xa-grid a{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;text-align:center}
+.xa-grid img{width:64px;height:64px;border-radius:14px;box-shadow:0 0 0 .5px rgba(0,0,0,.1)}
+.xa-chips{display:flex;flex-wrap:wrap;gap:12px}
+.xa-chips a{display:flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--chip,#fff);font-size:14px;font-weight:600}
+.xa-chips img{width:28px;height:28px;border-radius:7px}
+.xa-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 32px}
+.xa-list a{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule,rgba(0,0,0,.1));font-size:14px}
+.xa-list img{width:44px;height:44px;border-radius:10px}
+.xa-list b{display:block;font-size:16px}
+.xa-list span{opacity:.75}
+.xa-list b{opacity:1}
+.faq{max-width:860px;margin:0 auto}
+.faq .q{border-top:1px solid var(--rule,rgba(0,0,0,.12));padding:20px 0}
+.faq .q:last-of-type{border-bottom:1px solid var(--rule,rgba(0,0,0,.12))}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;position:relative;padding-right:32px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:-2px;font-size:22px;font-weight:400;opacity:.6}
+.faq details[open] summary::after{content:"−"}
+.faq .q p{margin:10px 0 0;opacity:.8;font-size:16px}
+.faq h2{margin-bottom:32px}
+.faq .guides{margin:24px 0 0;font-size:15px}
+.foot{text-align:center;font-size:13px;padding:40px 24px 24px;opacity:.8}
+.foot p{margin:0 0 8px}
+.foot a{text-decoration:none}
+.foot .langs-row{opacity:.8}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+/* 出てくる動き（JS が html に .js を付けたときだけ） */
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js [data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none;transition:none}}
+@media (max-width:820px){
+ .nav{padding:20px 20px}
+ .row,.row.rev{grid-template-columns:1fr;gap:48px}
+ .row>.ph,.row.rev>.ph{width:min(72vw,320px);justify-self:center}
+ .row.rev>.ph,.row.rev>.vis{order:0}
+ .price{grid-template-columns:1fr}
+ .pcard{padding:28px 24px 32px}
+ .xa-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:22px 8px}
+ .xa-grid img{width:56px;height:56px;border-radius:12px}
+ .xa-grid a{font-size:11px}
+ .badge img{height:48px}
+}
+
+:root{--bg:#EEEAE3;--ink:#1B1A18;--p-free:#F8F5EE;--p-pro:#1B1A18;--p-pro-ink:#fff}
+.a{background:#EEEAE3}.b{background:#E6E1D8}
+.hero .w{display:grid;grid-template-columns:1fr 560px;gap:40px;align-items:center;min-height:1000px;padding-bottom:40px}
+.hero h1{font-size:clamp(34px,4.6vw,66px)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
+.tags li{background:#E2DDD3;border-radius:19px;padding:5px 16px;font-size:15px}
+.pc{position:relative;container-type:inline-size;width:400px;aspect-ratio:400/592;background:#F8F5EE;border-radius:6px;box-shadow:0 30px 60px -30px rgba(27,26,24,.35)}
+.pc .stampf{position:absolute;left:76%;top:4.05%;width:18%;height:14.9%;border:1px solid rgba(27,26,24,.3)}
+.pc .v{position:absolute;margin:0;writing-mode:vertical-rl;font-weight:700;line-height:1;letter-spacing:0}
+.pc .g{left:80%;top:23.6%;font-size:6cqw}
+.pc .b1{left:68%;top:23.6%;font-size:4.5cqw;opacity:.8}
+.pc .b2{left:59%;top:23.6%;font-size:4.5cqw;opacity:.8}
+.pc .nm{left:10%;top:66.2%;font-size:4cqw;opacity:.7}
+.wv{display:flex;align-items:center}
+.wv i{display:block;background:#E0553D;border-radius:4px;flex:none}
+.cw{position:absolute;left:10%;top:84.8%;height:8.5%;gap:1.6cqw}
+.cw i{width:1.25cqw}
+.js .wv i{animation:talk 1.6s ease-in-out infinite;transform-origin:center}
+@keyframes talk{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.55)}}
+.hvis{position:relative;height:880px}
+.hvis .pc{position:absolute;left:0;top:70px;transform:rotate(4deg)}
+.hvis .ph{position:absolute;left:280px;top:190px;width:330px}
+.two{display:flex;justify-content:center;gap:60px;margin-top:80px;align-items:flex-start}
+.two .crop{width:400px;border-radius:6px;transform:rotate(-3deg);box-shadow:0 30px 60px -30px rgba(27,26,24,.35)}
+.two .pc{transform:rotate(2deg)}
+.js .two>*{opacity:0;transition:opacity .8s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .two .crop{transform:rotate(-10deg) translateX(40px)}
+.js .two .pc{transform:rotate(10deg) translateX(-40px)}
+.js .two.in>*{opacity:1}
+.js .two.in .crop{transform:rotate(-3deg)}
+.js .two.in .pc{transform:rotate(2deg)}
+.tw{gap:11px;height:90px;margin-top:44px}
+.tw i{width:9px}
+.time{width:560px;text-align:center;font-size:18px;opacity:.6;margin:14px 0 0}
+.rec{width:560px;display:flex;justify-content:center;margin-top:20px}
+.rec i{width:96px;height:96px;border-radius:50%;background:#E0553D;display:grid;place-items:center}
+.rec i::after{content:"";width:28px;height:28px;border-radius:14px;background:#fff}
+.stamps-k{font-size:18px;font-weight:700;opacity:.7;margin:44px 0 0}
+.stamps{display:flex;flex-wrap:wrap;gap:12px 10px;max-width:620px;margin-top:16px}
+.stamps span{background:#F8F5EE;border:1px solid rgba(27,26,24,.25);border-radius:6px;padding:9px 18px;font-size:16px}
+.seal{display:inline-block;background:#1B1A18;color:#fff;border-radius:26px;padding:13px 32px;font-size:18px;font-weight:700;margin-top:36px}
+.js .seal{transform:scale(.8);opacity:0;transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .4s}
+.js .seal.in{transform:none;opacity:1}
+.st{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.st span{border-radius:22px;padding:9px 24px;font-size:16px}
+.st .r{background:#E0553D;color:#fff;font-weight:700}
+.st .o{background:#F8F5EE;opacity:.85}
+.terms a{color:inherit}
+.xl{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px}
+.xl a{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid rgba(27,26,24,.1);text-decoration:none;font-size:17px;font-weight:600}
+.xl img{width:40px;height:40px;border-radius:9px}
+.closing{text-align:center;padding:200px 0 30px}
+.closing h2{font-size:clamp(28px,3.4vw,48px)}
+.ew{justify-content:center;gap:8.4px;height:60px;margin-top:70px}
+.ew i{width:6px}
+.closing .badge{margin-top:40px}
+.closing .foot{margin-top:160px}
+@media (prefers-reduced-motion:reduce){.js .wv i{animation:none}.js .two>*,.js .seal{opacity:1;transition:none}.js .two .crop{transform:rotate(-3deg)}.js .two .pc{transform:rotate(2deg)}.js .seal{transform:none}}
+@media (max-width:820px){
+ .hero .w{grid-template-columns:1fr;min-height:0;padding-top:20px}
+ .hvis{height:auto;aspect-ratio:620/930;width:100%;container-type:inline-size}
+ .hvis .pc{width:64.5cqw;top:8cqw}
+ .hvis .ph{left:45cqw;top:21.6cqw;width:53cqw}
+ .two{flex-direction:column;align-items:center;gap:40px;margin-top:48px}
+ .two .crop,.two .pc{width:min(78vw,340px)}
+ .tw{gap:5px;height:70px}.tw i{width:5px}
+ .time,.rec{width:auto;max-width:330px}
+ .stamps span{font-size:14px;padding:7px 14px}
+ .phead{flex-direction:column;align-items:flex-start;gap:6px}
+ .xl{grid-template-columns:1fr 1fr;gap:0 20px}
+ .xl a{font-size:14px;gap:10px}.xl img{width:32px;height:32px}
+ .ew{gap:4px}.ew i{width:4px}
+}
 </style>
+<script>
+if(!/still/.test(location.search))document.documentElement.classList.add('js');
+addEventListener('DOMContentLoaded',()=>{
+ const io=new IntersectionObserver(es=>{for(const x of es){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}},{rootMargin:'0px 0px -12% 0px'});
+ document.querySelectorAll('[data-r],[data-in]').forEach(el=>io.observe(el));
+});
+</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -247,88 +318,101 @@
  ]
 }
 </script>
+<body class="lp-saypost">
 
-<nav class="nav"><div class="nav-inner"><img src="../img/icon.png" alt="">Saypost<a class="lang" href="../">English</a></div></nav>
-
-<section class="wrap hero">
-  <div>
-    <h1><span class="lead">声が聞こえる、</span><span class="nb">はがき。</span></h1>
-    <p class="sub">写真を1枚選んで、ひとこと話すだけ。リンクで送れて、元日の朝や誕生日まで封をしておけます。</p>
-    <a class="badge" href="https://apps.apple.com/app/id6846631944?pt=129250766&ct=lp-saypost-ja&mt=8"><img src="../img/badge_ja.svg" alt="App Storeからダウンロード"></a>
-    <ul class="facts"><li>無料で使える</li><li>広告なし</li><li>受け取る人はアプリ不要</li></ul>
+<header class="a hero">
+ <nav class="nav "><a class="nav-app" href="./"><img src="../../../icons/saypost.png" alt="" width="36" height="36"><span class="sf">Saypost</span></a><a class="nav-lang sf" href="../" hreflang="en">English</a></nav>
+ <div class="w">
+  <div data-r>
+   <h1>声が聞こえる、<br>はがき。</h1>
+   <p class="lead">写真を1枚選んで、ひとこと話すだけ。リンクで送れて、元日の朝や誕生日まで封をしておけます。</p>
+   <ul class="tags"><li>無料で使える</li><li>広告なし</li><li>受け取る人はアプリ不要</li></ul>
+   <a class="badge " href="https://apps.apple.com/app/id6846631944?pt=129250766&ct=lp-saypost-ja&mt=8"><img src="../img/badge_ja.svg" alt="App Storeからダウンロード" width="163" height="54"></a>
   </div>
-  <div class="device"><img src="../img/home_ja.jpg" alt="Saypostで作った縦書きの年賀状と、その下の録音機"></div>
+  <div class="hvis"><div class="pc "><i class="stampf"></i>
+ <p class="v g">あけましておめでとう</p><p class="v b1">今年初めての日の出を見たよ</p><p class="v b2">また会おうね</p><p class="v nm">みあ</p>
+ <div class="wv cw" aria-hidden="true"><i style="height:4.5cqw;animation-delay:0.00s"></i><i style="height:7.5cqw;animation-delay:0.13s"></i><i style="height:11.25cqw;animation-delay:0.26s"></i><i style="height:6.25cqw;animation-delay:0.39s"></i><i style="height:9.5cqw;animation-delay:0.52s"></i><i style="height:12.5cqw;animation-delay:0.65s"></i><i style="height:7.0cqw;animation-delay:0.78s"></i><i style="height:3.75cqw;animation-delay:0.00s"></i><i style="height:8.75cqw;animation-delay:0.13s"></i><i style="height:12.0cqw;animation-delay:0.26s"></i><i style="height:7.5cqw;animation-delay:0.39s"></i><i style="height:5.0cqw;animation-delay:0.52s"></i><i style="height:10.75cqw;animation-delay:0.65s"></i><i style="height:6.25cqw;animation-delay:0.78s"></i><i style="height:8.25cqw;animation-delay:0.00s"></i><i style="height:12.5cqw;animation-delay:0.13s"></i><i style="height:5.75cqw;animation-delay:0.26s"></i><i style="height:3.75cqw;animation-delay:0.39s"></i><i style="height:7.5cqw;animation-delay:0.52s"></i><i style="height:10.0cqw;animation-delay:0.65s"></i><i style="height:6.25cqw;animation-delay:0.78s"></i><i style="height:11.25cqw;animation-delay:0.00s"></i><i style="height:8.75cqw;animation-delay:0.13s"></i><i style="height:4.5cqw;animation-delay:0.26s"></i><i style="height:7.0cqw;animation-delay:0.39s"></i><i style="height:9.5cqw;animation-delay:0.52s"></i><i style="height:5.0cqw;animation-delay:0.65s"></i><i style="height:7.5cqw;animation-delay:0.78s"></i></div></div><figure class="ph "><img src="../img/lp2/home.jpg" alt="Saypostのはがきを作る画面" loading="lazy" decoding="async"></figure></div>
+ </div>
+</header>
+
+<section class="sec b">
+ <div class="w center">
+  <h2 data-r>表は写真。<br>裏は、あなたの声。</h2>
+  <div class="two" data-in><div class="crop " style="aspect-ratio:467.8/664.3;background-image:url(../img/lp2/web.jpg);background-size:128.260% auto;background-position:49.546% 43.880%;border-radius:6px;" role="img" aria-label=""></div><div class="pc "><i class="stampf"></i>
+ <p class="v g">あけましておめでとう</p><p class="v b1">今年初めての日の出を見たよ</p><p class="v b2">また会おうね</p><p class="v nm">みあ</p>
+ <div class="wv cw" aria-hidden="true"><i style="height:4.5cqw;animation-delay:0.00s"></i><i style="height:7.5cqw;animation-delay:0.13s"></i><i style="height:11.25cqw;animation-delay:0.26s"></i><i style="height:6.25cqw;animation-delay:0.39s"></i><i style="height:9.5cqw;animation-delay:0.52s"></i><i style="height:12.5cqw;animation-delay:0.65s"></i><i style="height:7.0cqw;animation-delay:0.78s"></i><i style="height:3.75cqw;animation-delay:0.00s"></i><i style="height:8.75cqw;animation-delay:0.13s"></i><i style="height:12.0cqw;animation-delay:0.26s"></i><i style="height:7.5cqw;animation-delay:0.39s"></i><i style="height:5.0cqw;animation-delay:0.52s"></i><i style="height:10.75cqw;animation-delay:0.65s"></i><i style="height:6.25cqw;animation-delay:0.78s"></i><i style="height:8.25cqw;animation-delay:0.00s"></i><i style="height:12.5cqw;animation-delay:0.13s"></i><i style="height:5.75cqw;animation-delay:0.26s"></i><i style="height:3.75cqw;animation-delay:0.39s"></i><i style="height:7.5cqw;animation-delay:0.52s"></i><i style="height:10.0cqw;animation-delay:0.65s"></i><i style="height:6.25cqw;animation-delay:0.78s"></i><i style="height:11.25cqw;animation-delay:0.00s"></i><i style="height:8.75cqw;animation-delay:0.13s"></i><i style="height:4.5cqw;animation-delay:0.26s"></i><i style="height:7.0cqw;animation-delay:0.39s"></i><i style="height:9.5cqw;animation-delay:0.52s"></i><i style="height:5.0cqw;animation-delay:0.65s"></i><i style="height:7.5cqw;animation-delay:0.78s"></i></div></div></div>
+ </div>
 </section>
 
-<section class="statement">
-  <p><span class="lead">表は写真。</span>裏は、あなたの声。</p>
-</section>
-
-<section class="wrap split">
-  <div class="text">
-    <h2><span class="lead">ひとこと、</span><span class="nb">話すだけ。</span></h2>
-    <p>1分まで。話した言葉は自動で文字になり、あとから直せます。季節の切手は、年賀・クリスマス・寒中見舞い・旧正月・バレンタイン・春・母の日・暑中見舞い・秋・誕生日・お礼から選べます。</p>
+<section class="sec a">
+ <div class="w row">
+  <div data-r>
+   <h2>ひとこと、<br>話すだけ。</h2>
+   <p class="lead">1分まで。話した言葉は自動で文字になり、あとから直せます。</p>
+   <div class="wv tw" aria-hidden="true"><i style="height:32px;animation-delay:0.00s"></i><i style="height:54px;animation-delay:0.13s"></i><i style="height:81px;animation-delay:0.26s"></i><i style="height:45px;animation-delay:0.39s"></i><i style="height:68px;animation-delay:0.52s"></i><i style="height:90px;animation-delay:0.65s"></i><i style="height:50px;animation-delay:0.78s"></i><i style="height:27px;animation-delay:0.00s"></i><i style="height:63px;animation-delay:0.13s"></i><i style="height:86px;animation-delay:0.26s"></i><i style="height:54px;animation-delay:0.39s"></i><i style="height:36px;animation-delay:0.52s"></i><i style="height:77px;animation-delay:0.65s"></i><i style="height:45px;animation-delay:0.78s"></i><i style="height:59px;animation-delay:0.00s"></i><i style="height:90px;animation-delay:0.13s"></i><i style="height:41px;animation-delay:0.26s"></i><i style="height:27px;animation-delay:0.39s"></i><i style="height:54px;animation-delay:0.52s"></i><i style="height:72px;animation-delay:0.65s"></i><i style="height:45px;animation-delay:0.78s"></i><i style="height:81px;animation-delay:0.00s"></i><i style="height:63px;animation-delay:0.13s"></i><i style="height:32px;animation-delay:0.26s"></i><i style="height:50px;animation-delay:0.39s"></i><i style="height:68px;animation-delay:0.52s"></i><i style="height:36px;animation-delay:0.65s"></i><i style="height:54px;animation-delay:0.78s"></i></div>
+   <p class="time sf">0:24 / 1:00</p>
+   <div class="rec"><i></i></div>
+   <p class="stamps-k">季節の切手</p>
+   <div class="stamps"><span>年賀</span><span>クリスマス</span><span>寒中見舞い</span><span>旧正月</span><span>バレンタイン</span><span>春</span><span>母の日</span><span>暑中見舞い</span><span>秋</span><span>誕生日</span><span>お礼</span></div>
   </div>
-  <div class="device"><img src="../img/back_ja.jpg" alt="" loading="lazy"></div>
+  <figure class="ph "><img src="../img/lp2/back.jpg" alt="声を録る画面" loading="lazy" decoding="async"></figure>
+ </div>
 </section>
-<section class="wrap split rev">
-  <div class="text">
-    <h2><span class="lead">裏返すと、</span><span class="nb">声が流れる。</span></h2>
-    <p>リンクをいつものメッセージアプリで送るだけ。受け取る人はブラウザで開き、アプリも登録もいりません。話した言葉が手書きのように裏に浮かび、はがきからそのまま声や文字で返事を送れます。</p>
+
+<section class="sec b">
+ <div class="w row rev">
+  <div data-r>
+   <h2>裏返すと、<br>声が流れる。</h2>
+   <p class="lead">リンクをいつものメッセージアプリで送るだけ。受け取る人はブラウザで開き、アプリも登録もいりません。話した言葉が手書きのように裏に浮かび、はがきからそのまま声や文字で返事を送れます。</p>
   </div>
-  <div class="device"><img src="../img/web_ja.jpg" alt="" loading="lazy"></div>
+  <figure class="ph "><img src="../img/lp2/web.jpg" alt="ブラウザで開いたはがき" loading="lazy" decoding="async"></figure>
+ </div>
 </section>
-<section class="wrap split">
-  <div class="text">
-    <h2><span class="lead">その日まで、</span><span class="nb">封をする。</span></h2>
-    <p>年賀状を今日書いて、封をしておけます。リンクは元日の朝に開きます。誕生日など、好きな日にも。</p>
+
+<section class="sec a">
+ <div class="w row">
+  <div data-r>
+   <h2>その日まで、<br>封をする。</h2>
+   <p class="lead">年賀状を今日書いて、封をしておけます。リンクは元日の朝に開きます。誕生日など、好きな日にも。</p>
+   <span class="seal" data-in>封・1月1日に開く</span>
   </div>
-  <div class="device"><img src="../img/seal_ja.jpg" alt="" loading="lazy"></div>
+  <figure class="ph "><img src="../img/lp2/seal.jpg" alt="封をする画面" loading="lazy" decoding="async"></figure>
+ </div>
 </section>
-<section class="wrap split rev">
-  <div class="text">
-    <h2><span class="lead">送ったはがきも、</span><span class="nb">届いたはがきも。</span></h2>
-    <p>送ったはがきも届いたはがきも、ポストに残っていきます。開かれたか、返事が来たかもひと目で分かります。見た目は縦書き・余白・フォト・絵はがきの4種。縦書きは日付が和暦で入ります。</p>
+
+<section class="sec b">
+ <div class="w row rev">
+  <div data-r>
+   <h2>送ったはがきも、<br>届いたはがきも。</h2>
+   <p class="lead">送ったはがきも届いたはがきも、ポストに残っていきます。開かれたか、返事が来たかもひと目で分かります。見た目は縦書き・余白・フォト・絵はがきの4種。縦書きは日付が和暦で入ります。</p>
+   <div class="st"><span class="r">返事が1通</span><span class="o">✓ 開かれました</span></div>
   </div>
-  <div class="device"><img src="../img/post_ja.jpg" alt="" loading="lazy"></div>
+  <figure class="ph "><img src="../img/lp2/post.jpg" alt="ポストの画面" loading="lazy" decoding="async"></figure>
+ </div>
 </section>
 
-<section class="wrap pricing">
-  <h2>料金のこと</h2>
-  <div class="plan"><h3>無料</h3><p class="note">広告なし・お礼や季節のはがきは何通でも。</p><ul><li>お礼・春・暑中見舞い・秋・寒中見舞い・ハロウィン・感謝祭のはがきを何通でも</li><li>年賀・クリスマス・誕生日・バレンタイン・母の日・父の日・卒業・イースター・旧正月のProカードを、合わせて3枚まで</li><li>話した言葉は自動で文字に（あとから直せる）</li><li>リンクで送る：受け取る人はアプリも登録も不要</li><li>返事は声でも文字でも、ポストに届く</li></ul></div>
-  <div class="plan"><h3>Saypost Pro<span class="price">月額¥500・年額¥4,000</span></h3><p class="note">月額または年額。</p><ul><li>Proカードを何枚でも</li><li>封をして、その日に開く</li><li>挨拶・本文・名前の書体を選べる（明朝・筆・丸ゴシックなど）</li><li>誕生日と季節の前にお知らせ</li></ul></div>
-  <p class="terms">購読は、期間が終わる24時間前までに解約しない限り自動で更新されます。お支払いはApple Accountに請求されます。管理と解約は、設定アプリのサブスクリプションからいつでもできます。 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">利用規約</a>・<a href="https://saypost.pages.dev/privacy?lang=ja">プライバシーポリシー</a></p>
+<section class="sec a">
+ <div class="w">
+  <h2 class="h3">料金のこと</h2>
+  <div class="price "><div class="pcard free"><div class="phead"><b>無料</b><b class="pp">¥0</b></div><ul><li>無料のカードは何通でも</li><li>Proカードは合計3枚まで</li><li>受け取る人はアプリ不要</li><li>広告なし</li></ul></div><div class="pcard pro"><div class="phead"><b>Pro</b><b class="pp">月額¥500・年額¥4,000</b></div><ul><li>Proカードを何枚でも</li><li>封をして、その日に開く</li><li>挨拶・本文・名前の書体を選べる（明朝・筆・丸ゴシックなど）</li><li>誕生日と季節の前にお知らせ</li></ul></div></div><p class="terms">購読は、期間が終わる24時間前までに解約しない限り自動で更新されます。お支払いはApple Accountに請求されます。管理と解約は、設定アプリのサブスクリプションからいつでもできます。<br><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">利用規約</a> ・ <a href="https://saypost.pages.dev/privacy?lang=ja">プライバシーポリシー</a></p>
+  <div style="margin-top:100px"><div class="faq "><h2 class="h3">よくある質問</h2><details class="q"><summary>受け取る人もアプリが要りますか</summary><p>要りません。リンクをブラウザで開くだけで、アプリも登録もいりません。</p></details><details class="q"><summary>年賀状を送るには</summary><p>年賀のはがきを選んで写真を入れ、ひとこと話して、リンクで送ります。</p></details><details class="q"><summary>はがきに封がされているのはなぜですか</summary><p>送った人が開く日を選んでいます。その日までは封をしたはがきとカウントダウンだけが表示され、写真・声・言葉は誰にも見えません。</p></details><details class="q"><summary>はがきを削除するには</summary><p>送ったiPhoneのSaypostではがきを開き、削除を選んでください。ページ・写真・声・返事がすべて消え、リンクも開けなくなります。</p></details><details class="q"><summary>望まないはがきが届きました</summary><p>ページの下の「このはがきを通報」を使うか、リンクを添えてminariapps@gmail.comにメールしてください。通報は24時間以内に確認します。</p></details><details class="q"><summary>写真と声はどう扱われますか</summary><p>リンクを受け取った人がはがきを開けるように、削除するまで保管します。プライバシーポリシーもご覧ください。</p></details><details class="q"><summary>別のiPhoneで購読しました</summary><p>アプリのSaypost Proの画面を開き、「購入を復元」を押してください。</p></details><details class="q"><summary>購読をやめるには</summary><p>iPhoneの設定アプリ › 自分の名前 › サブスクリプション から解約できます。</p></details><details class="q"><summary>問い合わせ先は</summary><p>minariapps@gmail.comにメールしてください。</p></details><p class="guides"><a href="../guide/voice-new-year-card/ja/">手順はこちら</a></p></div></div>
+ </div>
 </section>
 
-<section class="wrap faq">
-  <h2>よくある質問</h2>
-  <div class="q"><b>受け取る人もアプリが要りますか</b><span>要りません。リンクをブラウザで開くだけで、アプリも登録もいりません。</span></div>
-  <div class="q"><b>年賀状を送るには</b><span>年賀のはがきを選んで写真を入れ、ひとこと話して、リンクで送ります。<a href="../guide/voice-new-year-card/ja/">手順はこちら</a></span></div>
-  <div class="q"><b>はがきに封がされているのはなぜですか</b><span>送った人が開く日を選んでいます。その日までは封をしたはがきとカウントダウンだけが表示され、写真・声・言葉は誰にも見えません。</span></div>
-  <div class="q"><b>はがきを削除するには</b><span>送ったiPhoneのSaypostではがきを開き、削除を選んでください。ページ・写真・声・返事がすべて消え、リンクも開けなくなります。</span></div>
-  <div class="q"><b>望まないはがきが届きました</b><span>ページの下の「このはがきを通報」を使うか、リンクを添えてminariapps@gmail.comにメールしてください。通報は24時間以内に確認します。</span></div>
-  <div class="q"><b>写真と声はどう扱われますか</b><span>リンクを受け取った人がはがきを開けるように、削除するまで保管します。<a href="https://saypost.pages.dev/privacy?lang=ja">プライバシーポリシー</a>もご覧ください。</span></div>
-  <div class="q"><b>別のiPhoneで購読しました</b><span>アプリのSaypost Proの画面を開き、「購入を復元」を押してください。</span></div>
-  <div class="q"><b>購読をやめるには</b><span>iPhoneの設定アプリ › 自分の名前 › サブスクリプション から解約できます。</span></div>
-  <div class="q"><b>問い合わせ先は</b><span>minariapps@gmail.comにメールしてください。</span></div>
+<section class="sec a" style="padding-top:20px">
+ <div class="w">
+  <h2 class="h3" style="font-size:32px">ほかのアプリ</h2>
+  <ul class="xl"><li><a href="../../savebar/ja/"><img src="../../../icons/savebar.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Savebar</span></a></li><li><a href="../../datto/ja/"><img src="../../../icons/datto.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Datto</span></a></li><li><a href="../../kotoba/ja/"><img src="../../../icons/kotoba.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Kotoba</span></a></li><li><a href="../../mantel/ja/"><img src="../../../icons/mantel.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Mantel</span></a></li><li><a href="../../bookspine/ja/"><img src="../../../icons/bookspine.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Bookspine</span></a></li><li><a href="../../museday/ja/"><img src="../../../icons/museday.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Museday</span></a></li><li><a href="../../todayboard/ja/"><img src="../../../icons/todayboard.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Todayboard</span></a></li><li><a href="../../threeline/ja/"><img src="../../../icons/threeline.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Threeline</span></a></li><li><a href="../../leafday/ja/"><img src="../../../icons/leafday.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Leafday</span></a></li><li><a href="../../feelboard/ja/"><img src="../../../icons/feelboard.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Feelboard</span></a></li><li><a href="../../weeklybump/ja/"><img src="../../../icons/weeklybump.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Petalweek</span></a></li><li><a href="../../rowmark/ja/"><img src="../../../icons/rowmark.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Rowmark</span></a></li><li><a href="../../nightwick/ja/"><img src="../../../icons/nightwick.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Nightwick</span></a></li><li><a href="../../driftfall/ja/"><img src="../../../icons/driftfall.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Driftfall</span></a></li><li><a href="../../classicallog/ja/"><img src="../../../icons/classicallog.png" alt="" loading="lazy" width="40" height="40"><span class="sf">ClassicalLog</span></a></li><li><a href="../../slowdial/ja/"><img src="../../../icons/slowdial.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Slowdial</span></a></li><li><a href="../../farwalk/ja/"><img src="../../../icons/farwalk.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Farwalk</span></a></li><li><a href="../../ukiyobook/ja/"><img src="../../../icons/ukiyobook.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Ukiyobook</span></a></li><li><a href="../../backlabel/ja/"><img src="../../../icons/backlabel.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Backlabel</span></a></li><li><a href="../../petalbook/ja/"><img src="../../../icons/petalbook.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Petalbook</span></a></li><li><a href="../../awayglass/ja/"><img src="../../../icons/awayglass.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Awayglass</span></a></li><li><a href="../../star/ja/"><img src="../../../icons/star.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Star</span></a></li><li><a href="../../aurora/ja/"><img src="../../../icons/aurora.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Northwatch</span></a></li><li><a href="../../bogday/ja/"><img src="../../../icons/bogday.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Bogday</span></a></li><li><a href="../../shinkai/ja/"><img src="../../../icons/shinkai.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Stilldeep</span></a></li><li><a href="../../noodlepass/ja/"><img src="../../../icons/noodlepass.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Noodlepass</span></a></li><li><a href="../../whichbloom/ja/"><img src="../../../icons/whichbloom.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Whichbloom</span></a></li><li><a href="../../dinosaur/ja/"><img src="../../../icons/dinosaur.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Bonewalk</span></a></li><li><a href="../../giftline/ja/"><img src="../../../icons/giftline.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Giftline</span></a></li></ul>
+ </div>
 </section>
 
-<section class="wrap xapps">
-  <h2>ほかのアプリ</h2>
-  <ul>
-    <li><a href="../../../apps/giftline/ja/"><img src="../../../icons/giftline.png" alt="" loading="lazy"><span><b>Giftline</b>どのお店の物も、一つの欲しいものリストに</span></a></li>
-    <li><a href="../../../apps/datto/ja/"><img src="../../../icons/datto.png" alt="" loading="lazy"><span><b>Datto</b>あと何日をホーム画面に</span></a></li>
-    <li><a href="../../../apps/mantel/ja/"><img src="../../../icons/mantel.png" alt="" loading="lazy"><span><b>Mantel</b>好きな写真をホーム画面に</span></a></li>
-    <li><a href="../../../apps/petalbook/ja/"><img src="../../../icons/petalbook.png" alt="" loading="lazy"><span><b>Petalbook</b>閉じると、花が本にはさまる</span></a></li>
-    <li><a href="../../../apps/kotoba/ja/"><img src="../../../icons/kotoba.png" alt="" loading="lazy"><span><b>Kotoba</b>好きな言葉をホーム画面に</span></a></li>
-  </ul>
-  <p class="all"><a href="../../../ja/">すべてのアプリ</a></p>
+<section class="b closing">
+ <div class="w" data-r>
+  <h2>声が聞こえる、<br>はがき。</h2>
+  <div class="wv ew" aria-hidden="true"><i style="height:21px;animation-delay:0.00s"></i><i style="height:36px;animation-delay:0.13s"></i><i style="height:54px;animation-delay:0.26s"></i><i style="height:30px;animation-delay:0.39s"></i><i style="height:45px;animation-delay:0.52s"></i><i style="height:60px;animation-delay:0.65s"></i><i style="height:33px;animation-delay:0.78s"></i><i style="height:18px;animation-delay:0.00s"></i><i style="height:42px;animation-delay:0.13s"></i><i style="height:57px;animation-delay:0.26s"></i><i style="height:36px;animation-delay:0.39s"></i><i style="height:24px;animation-delay:0.52s"></i><i style="height:51px;animation-delay:0.65s"></i><i style="height:30px;animation-delay:0.78s"></i><i style="height:39px;animation-delay:0.00s"></i><i style="height:60px;animation-delay:0.13s"></i><i style="height:27px;animation-delay:0.26s"></i><i style="height:18px;animation-delay:0.39s"></i><i style="height:36px;animation-delay:0.52s"></i><i style="height:48px;animation-delay:0.65s"></i><i style="height:30px;animation-delay:0.78s"></i><i style="height:54px;animation-delay:0.00s"></i><i style="height:42px;animation-delay:0.13s"></i><i style="height:21px;animation-delay:0.26s"></i><i style="height:33px;animation-delay:0.39s"></i><i style="height:45px;animation-delay:0.52s"></i><i style="height:24px;animation-delay:0.65s"></i><i style="height:36px;animation-delay:0.78s"></i></div>
+  <a class="badge " href="https://apps.apple.com/app/id6846631944?pt=129250766&ct=lp-saypost-ja&mt=8"><img src="../img/badge_ja.svg" alt="App Storeからダウンロード" width="163" height="54"></a>
+ </div>
+ <footer class="foot "><p>Made by minari ・ <a href="https://saypost.pages.dev/privacy?lang=ja">プライバシーポリシー</a> ・ <a href="mailto:minariapps@gmail.com">お問い合わせ</a> ・ <a href="../../../ja/">すべてのアプリ</a></p><p class="langs-row"><a href="../" hreflang="en">English</a> · <b>日本語</b></p></footer>
 </section>
 
-<section class="closing">
-  <p><span class="lead">写真を1枚。</span>声で、ひとこと。</p>
-  <a class="badge" href="https://apps.apple.com/app/id6846631944?pt=129250766&ct=lp-saypost-ja&mt=8"><img src="../img/badge_ja.svg" alt="App Storeからダウンロード"></a>
-</section>
-
-<footer>iOS 17以降・Made by minari・<a href="https://saypost.pages.dev/privacy?lang=ja">プライバシーポリシー</a></footer>
-<p class="langs-row"><a href="../" hreflang="en">English</a> · <b>日本語</b></p>
+</body>

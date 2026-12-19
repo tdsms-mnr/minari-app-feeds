@@ -7,104 +7,158 @@
 <title>Northwatch — オーロラ予報と通知：今夜、自分の空のどこに見えるか（iPhone）</title>
 <meta name="description" content="今夜のオーロラは自分の空まで届くか。どの方角のどのくらいの高さかを示し、暗くて晴れている夜だけお知らせします。">
 <link rel="canonical" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/aurora/ja/">
-<!-- seo -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="minari">
-<meta property="og:title" content="Northwatch — オーロラ予報と通知：今夜、自分の空のどこに見えるか（iPhone）">
-<meta property="og:description" content="今夜のオーロラは自分の空まで届くか。どの方角のどのくらいの高さかを示し、暗くて晴れている夜だけお知らせします。">
-<meta property="og:url" content="https://tdsms-mnr.github.io/minari-app-feeds/apps/aurora/ja/">
-<meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="https://tdsms-mnr.github.io/minari-app-feeds/og/aurora_ja.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<!-- /seo -->
 <link rel="alternate" hreflang="en" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/aurora/">
 <link rel="alternate" hreflang="ja" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/aurora/ja/">
 <link rel="alternate" hreflang="x-default" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/aurora/">
+<meta name="theme-color" content="#0B1A18">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root { --bezel:#00524D; --bg:#050B0A; --surface:#0B1A18; --ink:#CBEFEB; --dim:#809896; --track:#1D2625; --accent:#48A89A; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bezel:#00524D; --bg:#050B0A; --surface:#0B1A18; --ink:#CBEFEB; --dim:#809896; --track:#1D2625; --accent:#48A89A; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink);
-         font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", sans-serif;
-         -webkit-font-smoothing: antialiased; line-height:1.6; }
-  a { color:var(--accent); }
-  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
-  .nav { position:sticky; top:12px; z-index:2; display:flex; justify-content:center; padding:0 16px; }
-  .nav-inner { display:flex; align-items:center; gap:10px; padding:8px 18px 8px 10px; border-radius:999px;
-               background:color-mix(in srgb, var(--surface) 80%, transparent); backdrop-filter:blur(12px);
-               box-shadow:0 1px 8px rgba(0,0,0,.06); font-weight:600; font-size:15px; }
-  .nav img { width:28px; height:28px; border-radius:7px; }
-  .nav .lang { font-weight:400; font-size:14px; color:var(--dim); text-decoration:none; margin-left:8px; }
-  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center; padding-top:56px; padding-bottom:80px; }
-  h1 { font-size:52px; line-height:1.15; font-weight:700; letter-spacing:-0.03em; margin:0 0 24px; }
-  .lead { color:var(--accent); }
-  .sub { font-size:18px; color:var(--dim); margin:0 0 32px; max-width:30em; }
-  .badge { display:inline-block; }
-  .badge img { height:54px; display:block; }
-  .facts { display:flex; flex-wrap:wrap; gap:8px; margin:28px 0 0; padding:0; list-style:none; }
-  .facts li { font-size:14px; padding:6px 12px; border-radius:999px; background:var(--track); }
-  .device { width:100%; max-width:300px; aspect-ratio:1320/2868; border:10px solid var(--bezel); border-radius:52px;
-            overflow:hidden; box-shadow:0 30px 60px -20px rgba(43,36,39,.35); background:#000; justify-self:center; }
-  .device img { width:100%; height:100%; object-fit:cover; display:block; }
-  .statement { text-align:center; padding:96px 24px; }
-  .statement p { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 auto; max-width:22em; }
-  .split { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; padding-bottom:96px; }
-  .split.rev .text { order:2; }
-  h2 { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 0 20px; }
-  .split .text p { font-size:18px; color:var(--dim); margin:0; max-width:28em; }
-  .pricing { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding-bottom:96px; }
-  .pricing h2 { grid-column:1/-1; text-align:center; margin-bottom:12px; }
-  .plan { background:var(--surface); border-radius:32px; padding:32px; }
-  .plan h3 { font-size:22px; letter-spacing:-0.02em; margin:0 0 4px; }
-  .plan h3 .price { font-weight:400; color:var(--dim); margin-left:8px; }
-  .plan .note { color:var(--dim); margin:0 0 16px; font-size:15px; }
-  .plan ul { margin:0; padding-left:1.1em; }
-  .plan li { margin:.35em 0; }
-  .pricing.three { grid-template-columns:repeat(3, 1fr); }
-  .pricing .extra { grid-column:1/-1; background:var(--surface); border-radius:32px; padding:24px 32px; }
-  .pricing .extra h3 { font-size:18px; margin:0 0 8px; }
-  .pricing .extra ul { margin:0; padding-left:1.1em; }
-  .pricing .terms { grid-column:1/-1; text-align:center; color:var(--dim); font-size:14px; margin:8px auto 0; max-width:44em; }
-  .faq { max-width:760px; padding-bottom:96px; }
-  .faq h2 { text-align:center; margin-bottom:32px; }
-  .faq .q { border-top:1px solid var(--track); padding:20px 0; }
-  .faq .q:last-child { border-bottom:1px solid var(--track); }
-  .faq .q b { display:block; font-weight:600; margin-bottom:4px; }
-  .faq .q span { color:var(--dim); }
-  .xapps { padding-bottom:72px; }
-  .xapps h2 { text-align:center; margin:0 0 24px; }
-  .xapps ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px; }
-  .xapps li a { display:flex; gap:16px; align-items:center; background:var(--surface); border-radius:24px;
-                padding:16px 20px 16px 16px; text-decoration:none; color:var(--ink); }
-  .xapps img { width:56px; height:56px; border-radius:13px; flex:none; box-shadow:0 0 0 0.5px rgba(0,0,0,.08); }
-  .xapps li a > span { color:var(--dim); font-size:15px; line-height:1.4; }
-  .xapps b { display:block; font-weight:600; font-size:17px; color:var(--ink); }
-  .xapps .all { text-align:center; margin:24px 0 0; font-size:15px; }
-  .closing { text-align:center; padding:32px 24px 96px; }
-  .closing p { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 auto 32px; max-width:18em; }
-  footer { text-align:center; color:var(--dim); font-size:14px; padding:0 24px 16px; }
-  .langs-row { text-align:center; font-size:13px; line-height:2; color:var(--dim); margin:0 16px 32px; }
-  .nb { display:inline-block; }
-  @media (max-width: 820px) {
-    .wrap { padding:0 16px; }
-    .hero, .split, .pricing, .pricing.three { grid-template-columns:1fr; gap:40px; }
-    .hero { padding-top:48px; padding-bottom:64px; }
-    .split.rev .text { order:0; }
-    h1 { font-size:40px; }
-    h2, .statement p, .closing p { font-size:30px; }
-    .statement { padding:64px 16px; }
-    .split, .pricing, .faq { padding-bottom:64px; }
-    .device { max-width:260px; }
-  }
-  :lang(ja) h1, :lang(ja) h2, :lang(ja) .statement p, :lang(ja) .closing p { letter-spacing:0.01em; line-height:1.35; }
-  :lang(ja) h1 { font-size:46px; }
-  @media (max-width: 820px) { :lang(ja) h1 { font-size:34px; } :lang(ja) h2, :lang(ja) .statement p, :lang(ja) .closing p { font-size:26px; } }
-  :lang(ja) body { word-break:auto-phrase; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;
+ font-weight:500;line-height:1.75;-webkit-font-smoothing:antialiased;word-break:auto-phrase;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.sf{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;letter-spacing:-.01em}
+.w{max-width:1248px;margin:0 auto;padding:0 24px;position:relative}
+h1,h2,.h1,.h2,.h3{font-weight:700;margin:0;letter-spacing:.04em;line-height:1.4}
+h1,.h1{font-size:clamp(34px,4.6vw,66px)}
+h2,.h2{font-size:clamp(28px,3.6vw,52px)}
+.h3{font-size:clamp(24px,2.8vw,40px)}
+.lead{font-size:clamp(16px,1.4vw,20px);opacity:.82;margin:24px 0 0;max-width:34em}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:28px 48px;position:relative;z-index:3}
+.nav-app{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:18px}
+.nav-app img{width:36px;height:36px;border-radius:8px}
+.nav-lang{font-size:15px;text-decoration:none;opacity:.8}
+.badge{display:inline-block;margin-top:36px}
+.badge img{height:54px;width:auto}
+.ph{margin:0;aspect-ratio:600/1304;border-radius:12.5%/5.752%;overflow:hidden;
+ box-shadow:0 24px 60px -20px rgba(0,0,0,.28);background:#000}
+.ph img{width:100%;height:100%;object-fit:cover}
+.crop{background-repeat:no-repeat;border-radius:28px}
+.sec{position:relative;padding:clamp(80px,10vw,150px) 0}
+.row{display:grid;grid-template-columns:1fr minmax(240px,380px);gap:clamp(40px,6vw,120px);align-items:center}
+.row.rev{grid-template-columns:minmax(240px,380px) 1fr}
+.row.rev>.ph,.row.rev>.vis{order:-1}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.pcard{border-radius:28px;padding:36px 40px 40px;background:var(--p-free,#fff);color:var(--p-free-ink,var(--ink))}
+.pcard.pro{background:var(--p-pro,#333);color:var(--p-pro-ink,#fff)}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:20px}
+.phead .pp{font-size:26px}
+.pcard ul{list-style:none;padding:0;margin:20px 0 0;font-size:16px;line-height:1.9;opacity:.88}
+.pnote{font-size:13px;opacity:.65;margin:14px 0 0}
+.terms{font-size:13px;opacity:.7;margin:20px 0 0;line-height:1.8}
+.xa{list-style:none;margin:40px 0 0;padding:0}
+.xa a{text-decoration:none}
+.xa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:28px 12px}
+.xa-grid a{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;text-align:center}
+.xa-grid img{width:64px;height:64px;border-radius:14px;box-shadow:0 0 0 .5px rgba(0,0,0,.1)}
+.xa-chips{display:flex;flex-wrap:wrap;gap:12px}
+.xa-chips a{display:flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--chip,#fff);font-size:14px;font-weight:600}
+.xa-chips img{width:28px;height:28px;border-radius:7px}
+.xa-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 32px}
+.xa-list a{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule,rgba(0,0,0,.1));font-size:14px}
+.xa-list img{width:44px;height:44px;border-radius:10px}
+.xa-list b{display:block;font-size:16px}
+.xa-list span{opacity:.75}
+.xa-list b{opacity:1}
+.faq{max-width:860px;margin:0 auto}
+.faq .q{border-top:1px solid var(--rule,rgba(0,0,0,.12));padding:20px 0}
+.faq .q:last-of-type{border-bottom:1px solid var(--rule,rgba(0,0,0,.12))}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;position:relative;padding-right:32px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:-2px;font-size:22px;font-weight:400;opacity:.6}
+.faq details[open] summary::after{content:"−"}
+.faq .q p{margin:10px 0 0;opacity:.8;font-size:16px}
+.faq h2{margin-bottom:32px}
+.faq .guides{margin:24px 0 0;font-size:15px}
+.foot{text-align:center;font-size:13px;padding:40px 24px 24px;opacity:.8}
+.foot p{margin:0 0 8px}
+.foot a{text-decoration:none}
+.foot .langs-row{opacity:.8}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+/* 出てくる動き（JS が html に .js を付けたときだけ） */
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js [data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none;transition:none}}
+@media (max-width:820px){
+ .nav{padding:20px 20px}
+ .row,.row.rev{grid-template-columns:1fr;gap:48px}
+ .row>.ph,.row.rev>.ph{width:min(72vw,320px);justify-self:center}
+ .row.rev>.ph,.row.rev>.vis{order:0}
+ .price{grid-template-columns:1fr}
+ .pcard{padding:28px 24px 32px}
+ .xa-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:22px 8px}
+ .xa-grid img{width:56px;height:56px;border-radius:12px}
+ .xa-grid a{font-size:11px}
+ .badge img{height:48px}
+}
+
+:root{--bg:#0B1A18;--ink:#DDEFEA;--p-free:#16302C;--p-pro:#24463F;--p-pro-ink:#DDEFEA;--rule:rgba(221,239,234,.12)}
+.a{background:#0B1A18}.b{background:#102421}
+.hero{min-height:1100px;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:640px 1fr;align-items:center;min-height:940px}
+.hero .lead{opacity:.75;max-width:27em}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
+.tags li{border:1px solid rgba(221,239,234,.35);border-radius:19px;padding:5px 16px;font-size:15px;opacity:.85}
+.hero .badge{margin-top:42px}
+.cvis{position:relative;width:760px;aspect-ratio:1;justify-self:start;margin-left:-80px}
+.cvis .compass{position:absolute;inset:0;width:100%;height:100%}
+.cvis .ph{position:absolute;left:50%;top:50%;width:33%;transform:translate(-50%,-50%)}
+.compass .narc{stroke-dasharray:1;stroke-dashoffset:0}
+.js .compass .rose{transform-origin:50% 50%;transform:rotate(-38deg);transition:transform 2.2s cubic-bezier(.2,.7,.2,1)}
+.js .in .compass .rose,.js .compass.in .rose{transform:none}
+.js .compass .narc{stroke-dashoffset:1;transition:stroke-dashoffset 1.6s .8s ease}
+.js .in .compass .narc,.js .compass.in .narc{stroke-dashoffset:0}
+.steps .kicker{font-size:22px;opacity:.7;margin:0 0 6px}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:110px;position:relative}
+.bars>div{position:relative}
+.bars .now{position:absolute;top:-34px;left:0;font-size:15px;color:#7FD8C0;font-style:normal}
+.bars i{display:block;height:20px;background:rgba(221,239,234,.12)}
+.bars span{display:block;margin-top:28px;font-size:22px;font-weight:700;opacity:.6}
+.bars .on span{opacity:1;color:#7FD8C0}
+.js .bars i b{display:block;height:100%;transform:scaleX(0);transform-origin:left;transition:transform .7s ease}
+.bars i b{display:block;height:100%}
+.js .bars.in i b{transform:none}
+.hdial{width:420px;max-width:100%;margin-top:48px;overflow:visible}
+.hline{transform-origin:3px 417px;transform:rotate(-25deg)}
+.js .hline{transform:rotate(0deg);transition:transform 1.8s .3s cubic-bezier(.2,.7,.2,1)}
+.js .hdial.in .hline{transform:rotate(-25deg)}
+.terms a{color:inherit}
+.xl{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px}
+.xl a{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid rgba(221,239,234,.1);text-decoration:none;font-size:17px;font-weight:600}
+.xl img{width:40px;height:40px;border-radius:9px}
+.xsec{border-top:1px solid rgba(221,239,234,.15)}
+.closing{text-align:center;padding:60px 0 40px}
+.closing .cwrap{position:relative;width:560px;max-width:92vw;aspect-ratio:1;margin:0 auto}
+.closing .compass{position:absolute;inset:0;width:100%;height:100%}
+.closing .cwrap>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:30px}
+.closing h2{font-size:clamp(28px,3.4vw,48px)}
+.closing .badge{margin-top:32px}
+.closing .foot{margin-top:120px}
+@media (prefers-reduced-motion:reduce){.js .compass .rose,.js .compass .narc,.js .hline,.js .bars i b{transition:none;transform:none;stroke-dashoffset:0}.js .hline{transform:rotate(-25deg)}}
+@media (max-width:820px){
+ .hero{min-height:0}
+ .hero .w{grid-template-columns:1fr;min-height:0;padding-top:30px;padding-bottom:60px}
+ .cvis{width:min(108vw,520px);justify-self:start;margin:48px 0 0 calc((100% - min(108vw,520px))/2)}
+ .cvis .compass text{font-size:30px}
+ .bars{grid-template-columns:repeat(2,1fr);row-gap:64px;margin-top:80px}
+ .phead{flex-direction:column;align-items:flex-start;gap:6px}
+ .bars span{font-size:17px;margin-top:16px}
+ .xl{grid-template-columns:1fr 1fr;gap:0 20px}
+ .xl a{font-size:14px;gap:10px}
+ .xl img{width:32px;height:32px}
+ .closing .compass text{font-size:34px}
+}
 </style>
+<script>
+if(!/still/.test(location.search))document.documentElement.classList.add('js');
+addEventListener('DOMContentLoaded',()=>{
+ const io=new IntersectionObserver(es=>{for(const x of es){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}},{rootMargin:'0px 0px -12% 0px'});
+ document.querySelectorAll('[data-r],[data-in]').forEach(el=>io.observe(el));
+});
+</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -239,87 +293,96 @@
  ]
 }
 </script>
+<body class="lp-aurora">
 
-<nav class="nav"><div class="nav-inner"><img src="../img/icon.png" alt="">Northwatch<a class="lang" href="../">English</a></div></nav>
-
-<section class="wrap hero">
-  <div>
-    <h1><span class="lead">今夜、オーロラは</span><span class="nb">自分の空のどこに。</span></h1>
-    <p class="sub">今夜のオーロラは自分の空まで届くか。どの方角のどのくらいの高さかを示し、暗くて晴れている夜だけお知らせします。</p>
-    <a class="badge" href="https://apps.apple.com/app/id6844412383?pt=129250766&ct=lp-aurora-ja&mt=8"><img src="../img/badge_ja.svg" alt="App Storeからダウンロード"></a>
-    <ul class="facts"><li>広告なし</li><li>アカウント不要</li><li>位置は開発者に送らない</li></ul>
+<header class="a hero">
+ <nav class="nav "><a class="nav-app" href="./"><img src="../../../icons/aurora.png" alt="" width="36" height="36"><span class="sf">Northwatch</span></a><a class="nav-lang sf" href="../" hreflang="en">English</a></nav>
+ <div class="w">
+  <div data-r>
+   <h1 style="font-size:clamp(34px,4.2vw,60px)">今夜、オーロラは<br>自分の空のどこに。</h1>
+   <p class="lead">今夜のオーロラは自分の空まで届くか。どの方角のどのくらいの高さかを示し、暗くて晴れている夜だけお知らせします。</p>
+   <ul class="tags"><li>広告なし</li><li>アカウント不要</li><li>位置は開発者に送らない</li></ul>
+   <a class="badge " href="https://apps.apple.com/app/id6844412383?pt=129250766&ct=lp-aurora-ja&mt=8"><img src="../img/badge_ja.svg" alt="App Storeからダウンロード" width="163" height="54"></a>
   </div>
-  <div class="device"><img src="../img/s1_ja.jpg" alt="Northwatchの今夜の見込み（カメラなら写る）"></div>
+  <div class="cvis" data-in><svg class="compass " viewBox="0 0 760 760" aria-hidden="true"><g class="rose"><circle cx="380.0" cy="380.0" r="376.0" fill="none" stroke="#DDEFEA" stroke-opacity=".25" stroke-width="1.5"/><g stroke="#DDEFEA" stroke-width="1.5"><line x1="380.0" y1="4.0" x2="380.0" y2="30.0" stroke-opacity=".6"/><line x1="412.8" y1="5.4" x2="411.7" y2="17.4" stroke-opacity=".3"/><line x1="445.3" y1="9.7" x2="443.2" y2="21.5" stroke-opacity=".3"/><line x1="477.3" y1="16.8" x2="474.2" y2="28.4" stroke-opacity=".3"/><line x1="508.6" y1="26.7" x2="504.5" y2="38.0" stroke-opacity=".3"/><line x1="538.9" y1="39.2" x2="533.8" y2="50.1" stroke-opacity=".3"/><line x1="568.0" y1="54.4" x2="555.0" y2="76.9" stroke-opacity=".6"/><line x1="595.7" y1="72.0" x2="588.8" y2="81.8" stroke-opacity=".3"/><line x1="621.7" y1="92.0" x2="614.0" y2="101.2" stroke-opacity=".3"/><line x1="645.9" y1="114.1" x2="637.4" y2="122.6" stroke-opacity=".3"/><line x1="668.0" y1="138.3" x2="658.8" y2="146.0" stroke-opacity=".3"/><line x1="688.0" y1="164.3" x2="678.2" y2="171.2" stroke-opacity=".3"/><line x1="705.6" y1="192.0" x2="683.1" y2="205.0" stroke-opacity=".6"/><line x1="720.8" y1="221.1" x2="709.9" y2="226.2" stroke-opacity=".3"/><line x1="733.3" y1="251.4" x2="722.0" y2="255.5" stroke-opacity=".3"/><line x1="743.2" y1="282.7" x2="731.6" y2="285.8" stroke-opacity=".3"/><line x1="750.3" y1="314.7" x2="738.5" y2="316.8" stroke-opacity=".3"/><line x1="754.6" y1="347.2" x2="742.6" y2="348.3" stroke-opacity=".3"/><line x1="756.0" y1="380.0" x2="730.0" y2="380.0" stroke-opacity=".6"/><line x1="754.6" y1="412.8" x2="742.6" y2="411.7" stroke-opacity=".3"/><line x1="750.3" y1="445.3" x2="738.5" y2="443.2" stroke-opacity=".3"/><line x1="743.2" y1="477.3" x2="731.6" y2="474.2" stroke-opacity=".3"/><line x1="733.3" y1="508.6" x2="722.0" y2="504.5" stroke-opacity=".3"/><line x1="720.8" y1="538.9" x2="709.9" y2="533.8" stroke-opacity=".3"/><line x1="705.6" y1="568.0" x2="683.1" y2="555.0" stroke-opacity=".6"/><line x1="688.0" y1="595.7" x2="678.2" y2="588.8" stroke-opacity=".3"/><line x1="668.0" y1="621.7" x2="658.8" y2="614.0" stroke-opacity=".3"/><line x1="645.9" y1="645.9" x2="637.4" y2="637.4" stroke-opacity=".3"/><line x1="621.7" y1="668.0" x2="614.0" y2="658.8" stroke-opacity=".3"/><line x1="595.7" y1="688.0" x2="588.8" y2="678.2" stroke-opacity=".3"/><line x1="568.0" y1="705.6" x2="555.0" y2="683.1" stroke-opacity=".6"/><line x1="538.9" y1="720.8" x2="533.8" y2="709.9" stroke-opacity=".3"/><line x1="508.6" y1="733.3" x2="504.5" y2="722.0" stroke-opacity=".3"/><line x1="477.3" y1="743.2" x2="474.2" y2="731.6" stroke-opacity=".3"/><line x1="445.3" y1="750.3" x2="443.2" y2="738.5" stroke-opacity=".3"/><line x1="412.8" y1="754.6" x2="411.7" y2="742.6" stroke-opacity=".3"/><line x1="380.0" y1="756.0" x2="380.0" y2="730.0" stroke-opacity=".6"/><line x1="347.2" y1="754.6" x2="348.3" y2="742.6" stroke-opacity=".3"/><line x1="314.7" y1="750.3" x2="316.8" y2="738.5" stroke-opacity=".3"/><line x1="282.7" y1="743.2" x2="285.8" y2="731.6" stroke-opacity=".3"/><line x1="251.4" y1="733.3" x2="255.5" y2="722.0" stroke-opacity=".3"/><line x1="221.1" y1="720.8" x2="226.2" y2="709.9" stroke-opacity=".3"/><line x1="192.0" y1="705.6" x2="205.0" y2="683.1" stroke-opacity=".6"/><line x1="164.3" y1="688.0" x2="171.2" y2="678.2" stroke-opacity=".3"/><line x1="138.3" y1="668.0" x2="146.0" y2="658.8" stroke-opacity=".3"/><line x1="114.1" y1="645.9" x2="122.6" y2="637.4" stroke-opacity=".3"/><line x1="92.0" y1="621.7" x2="101.2" y2="614.0" stroke-opacity=".3"/><line x1="72.0" y1="595.7" x2="81.8" y2="588.8" stroke-opacity=".3"/><line x1="54.4" y1="568.0" x2="76.9" y2="555.0" stroke-opacity=".6"/><line x1="39.2" y1="538.9" x2="50.1" y2="533.8" stroke-opacity=".3"/><line x1="26.7" y1="508.6" x2="38.0" y2="504.5" stroke-opacity=".3"/><line x1="16.8" y1="477.3" x2="28.4" y2="474.2" stroke-opacity=".3"/><line x1="9.7" y1="445.3" x2="21.5" y2="443.2" stroke-opacity=".3"/><line x1="5.4" y1="412.8" x2="17.4" y2="411.7" stroke-opacity=".3"/><line x1="4.0" y1="380.0" x2="30.0" y2="380.0" stroke-opacity=".6"/><line x1="5.4" y1="347.2" x2="17.4" y2="348.3" stroke-opacity=".3"/><line x1="9.7" y1="314.7" x2="21.5" y2="316.8" stroke-opacity=".3"/><line x1="16.8" y1="282.7" x2="28.4" y2="285.8" stroke-opacity=".3"/><line x1="26.7" y1="251.4" x2="38.0" y2="255.5" stroke-opacity=".3"/><line x1="39.2" y1="221.1" x2="50.1" y2="226.2" stroke-opacity=".3"/><line x1="54.4" y1="192.0" x2="76.9" y2="205.0" stroke-opacity=".6"/><line x1="72.0" y1="164.3" x2="81.8" y2="171.2" stroke-opacity=".3"/><line x1="92.0" y1="138.3" x2="101.2" y2="146.0" stroke-opacity=".3"/><line x1="114.1" y1="114.1" x2="122.6" y2="122.6" stroke-opacity=".3"/><line x1="138.3" y1="92.0" x2="146.0" y2="101.2" stroke-opacity=".3"/><line x1="164.3" y1="72.0" x2="171.2" y2="81.8" stroke-opacity=".3"/><line x1="192.0" y1="54.4" x2="205.0" y2="76.9" stroke-opacity=".6"/><line x1="221.1" y1="39.2" x2="226.2" y2="50.1" stroke-opacity=".3"/><line x1="251.4" y1="26.7" x2="255.5" y2="38.0" stroke-opacity=".3"/><line x1="282.7" y1="16.8" x2="285.8" y2="28.4" stroke-opacity=".3"/><line x1="314.7" y1="9.7" x2="316.8" y2="21.5" stroke-opacity=".3"/><line x1="347.2" y1="5.4" x2="348.3" y2="17.4" stroke-opacity=".3"/></g><path class="narc" d="M160.2 77.4 A374.0 374.0 0 0 1 599.8 77.4" fill="none" stroke="#7FD8C0" stroke-width="14" stroke-linecap="round" pathLength="1"/><g font-size="24" font-weight="700" text-anchor="middle"><text x="380.0" y="85.0" fill="#7FD8C0">北</text><text x="684.0" y="389.0" fill="#DDEFEA" fill-opacity=".6">東</text><text x="380.0" y="693.0" fill="#DDEFEA" fill-opacity=".6">南</text><text x="76.0" y="389.0" fill="#DDEFEA" fill-opacity=".6">西</text></g></g></svg><figure class="ph "><img src="../img/lp2/s1.jpg" alt="Northwatchの今夜の見込み" loading="lazy" decoding="async"></figure></div>
+ </div>
+</header>
+
+<section class="sec b steps">
+ <div class="w">
+  <p class="kicker" data-r>見えない・カメラなら写る・目で見える・頭上まで。</p>
+  <h2 data-r>自分の場所の見込みを4段で。</h2>
+  <div class="bars" data-in><div class=""><i><b style="background:rgba(127,216,192,.35);transition-delay:0.00s"></b></i><span>見えない</span></div><div class=""><i><b style="background:rgba(127,216,192,.65);transition-delay:0.25s"></b></i><span>カメラなら写る</span></div><div class="on"><em class="now">今夜</em><i><b style="background:rgba(127,216,192,.95);transition-delay:0.50s"></b></i><span>目で見える</span></div><div class=""><i><b style="background:rgba(221,239,234,0);transition-delay:0.75s"></b></i><span>頭上まで</span></div></div>
+ </div>
 </section>
 
-<section class="statement">
-  <p><span class="lead">見えない・カメラなら写る・目で見える・頭上まで。</span>自分の場所の見込みを4段で。</p>
-</section>
-
-<section class="wrap split">
-  <div class="text">
-    <h2><span class="lead">出ているなら、</span><span class="nb">どの方角のどの高さ。</span></h2>
-    <p>方角と、地平線からの高さを目盛りで。暗くなる時刻・雲・いちばん強い時間も分かります。</p>
+<section class="sec a">
+ <div class="w row">
+  <div data-r>
+   <h2>出ているなら、<br>どの方角のどの高さ。</h2>
+   <p class="lead" style="opacity:.75">方角と、地平線からの高さを目盛りで。<br>暗くなる時刻・雲・いちばん強い時間も分かります。</p>
+   <svg class="hdial" data-in viewBox="0 0 420 420" aria-hidden="true"><g stroke="#DDEFEA" stroke-width="1.5"><path d="M417 417 A414 414 0 0 0 3 3" fill="none" stroke-opacity=".25"/><line x1="3" y1="417" x2="417" y2="417" stroke-opacity=".4"/><line x1="417.0" y1="417.0" x2="393.0" y2="417.0" stroke-opacity=".6"/><line x1="415.4" y1="380.9" x2="405.5" y2="381.8" stroke-opacity=".3"/><line x1="410.7" y1="345.1" x2="400.9" y2="346.8" stroke-opacity=".3"/><line x1="402.9" y1="309.8" x2="393.2" y2="312.4" stroke-opacity=".3"/><line x1="392.0" y1="275.4" x2="382.6" y2="278.8" stroke-opacity=".3"/><line x1="378.2" y1="242.0" x2="369.1" y2="246.3" stroke-opacity=".3"/><line x1="361.5" y1="210.0" x2="340.7" y2="222.0" stroke-opacity=".6"/><line x1="342.1" y1="179.5" x2="333.9" y2="185.3" stroke-opacity=".3"/><line x1="320.1" y1="150.9" x2="312.5" y2="157.3" stroke-opacity=".3"/><line x1="295.7" y1="124.3" x2="288.7" y2="131.3" stroke-opacity=".3"/><line x1="269.1" y1="99.9" x2="262.7" y2="107.5" stroke-opacity=".3"/><line x1="240.5" y1="77.9" x2="234.7" y2="86.1" stroke-opacity=".3"/><line x1="210.0" y1="58.5" x2="198.0" y2="79.3" stroke-opacity=".6"/><line x1="178.0" y1="41.8" x2="173.7" y2="50.9" stroke-opacity=".3"/><line x1="144.6" y1="28.0" x2="141.2" y2="37.4" stroke-opacity=".3"/><line x1="110.2" y1="17.1" x2="107.6" y2="26.8" stroke-opacity=".3"/><line x1="74.9" y1="9.3" x2="73.2" y2="19.1" stroke-opacity=".3"/><line x1="39.1" y1="4.6" x2="38.2" y2="14.5" stroke-opacity=".3"/><line x1="3.0" y1="3.0" x2="3.0" y2="27.0" stroke-opacity=".6"/></g><line class="hline" x1="3" y1="417" x2="376" y2="417" stroke="#7FD8C0" stroke-width="2.5" stroke-linecap="round"/></svg>
   </div>
-  <div class="device"><img src="../img/s2_ja.jpg" alt="" loading="lazy"></div>
+  <figure class="ph "><img src="../img/lp2/s2.jpg" alt="方角と高さの画面" loading="lazy" decoding="async"></figure>
+ </div>
 </section>
-<section class="wrap split rev">
-  <div class="text">
-    <h2><span class="lead">iPhoneをかざして、</span><span class="nb">そちらを向く。</span></h2>
-    <p>iPhoneをかざすと、どちらへ向けばいいかが分かります。</p>
+
+<section class="sec b">
+ <div class="w row rev">
+  <div data-r>
+   <h2>iPhoneをかざして、<br>そちらを向く。</h2>
+   <p class="lead" style="opacity:.75">iPhoneをかざすと、どちらへ向けばいいかが分かります。</p>
   </div>
-  <div class="device"><img src="../img/s3_ja.jpg" alt="" loading="lazy"></div>
+  <figure class="ph "><img src="../img/lp2/s3.jpg" alt="iPhoneをかざして方角を合わせる画面" loading="lazy" decoding="async"></figure>
+ </div>
 </section>
-<section class="wrap split">
-  <div class="text">
-    <h2><span class="lead">この先の夜と、</span><span class="nb">次の見込み。</span></h2>
-    <p>この先の夜の見込みと、4週間先までの次の見込み。</p>
+
+<section class="sec a">
+ <div class="w row">
+  <div data-r>
+   <h2>この先の夜と、<br>次の見込み。</h2>
+   <p class="lead" style="opacity:.75">この先の夜の見込みと、4週間先までの次の見込み。</p>
   </div>
-  <div class="device"><img src="../img/s4_ja.jpg" alt="" loading="lazy"></div>
+  <figure class="ph "><img src="../img/lp2/s4.jpg" alt="この先の夜の画面" loading="lazy" decoding="async"></figure>
+ </div>
 </section>
-<section class="wrap split rev">
-  <div class="text">
-    <h2><span class="lead">晴れて暗い夜だけ、</span><span class="nb">知らせる。</span></h2>
-    <p>無料でも、自分の空まで届く大きな嵐（Kp7以上）は知らせます。Northwatch Proなら、晴れて暗い夜だけ前もって知らせ、強まったらもう一度。知らせる強さは自分で決められます。</p>
+
+<section class="sec b">
+ <div class="w row rev">
+  <div data-r>
+   <h2>晴れて暗い夜だけ、<br>知らせる。</h2>
+   <p class="lead" style="opacity:.75">無料でも、自分の空まで届く大きな嵐（Kp7以上）は知らせます。Northwatch Proなら、晴れて暗い夜だけ前もって知らせ、強まったらもう一度。知らせる強さは自分で決められます。</p>
   </div>
-  <div class="device"><img src="../img/s5_ja.jpg" alt="" loading="lazy"></div>
+  <figure class="ph "><img src="../img/lp2/s5.jpg" alt="お知らせの設定画面" loading="lazy" decoding="async"></figure>
+ </div>
 </section>
 
-<section class="wrap pricing">
-  <h2>料金のこと</h2>
-  <div class="plan"><h3>無料</h3><p class="note">広告なし・アカウント不要。</p><ul><li>自分の場所の今夜の見込み（4段）</li><li>方角と高さの目盛り</li><li>暗くなる時刻・雲・いちばん強い時間</li><li>4週間先までの見込み</li><li>自分の空まで届く大きな嵐（Kp7以上）の知らせ</li></ul></div>
-  <div class="plan"><h3>Northwatch Pro<span class="price">月額¥600・年額¥4,000</span></h3><p class="note">月額または年額。</p><ul><li>晴れて暗い夜だけ知らせる</li><li>前もって知らせる</li><li>強まったらもう一度</li><li>知らせる強さを選ぶ</li><li>今夜の見込みを出すロック画面のウィジェット</li></ul></div>
-  <p class="terms">購読は、期間が終わる24時間前までに解約しない限り自動で更新されます。お支払いはApple Accountに請求されます。管理と解約は、設定アプリのサブスクリプションからいつでもできます。 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">利用規約</a>・<a href="../../../privacy/aurora/ja/">プライバシーポリシー</a></p>
+<section class="sec a">
+ <div class="w">
+  <h2 class="h3">料金のこと</h2>
+  <div class="price "><div class="pcard free"><div class="phead"><b>無料</b><b class="pp">¥0</b></div><ul><li>自分の空まで届く大きな嵐（Kp7以上）のお知らせ</li><li>広告なし・アカウント不要</li><li>位置は開発者に送らない</li></ul></div><div class="pcard pro"><div class="phead"><b>Northwatch Pro</b><b class="pp">月額¥600・年額¥4,000</b></div><ul><li>晴れて暗い夜だけ知らせる</li><li>前もって知らせる</li><li>強まったらもう一度</li><li>知らせる強さを選ぶ</li><li>今夜の見込みを出すロック画面のウィジェット</li></ul></div></div><p class="terms">購読は、期間が終わる24時間前までに解約しない限り自動で更新されます。お支払いはApple Accountに請求されます。管理と解約は、設定アプリのサブスクリプションからいつでもできます。<br><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">利用規約</a> ・ <a href="../../../privacy/aurora/ja/">プライバシーポリシー</a></p>
+ </div>
 </section>
 
-<section class="wrap faq">
-  <h2>よくある質問</h2>
-  <div class="q"><b>4段の見込みはそれぞれ何ですか</b><span>見えない：見込みなし。カメラなら写る：iPhoneのナイトモードで写る。目で見える：肉眼で見える。頭上まで：頭の上まで広がる。</span></div>
-  <div class="q"><b>ほかの予報では強いのに「今夜は見えない見込み」と出ます</b><span>Northwatchは自分の空を見ています。オーロラがどこまで南に届く見込みか、自分の場所で何時に暗くなるか、雲はどうか。北の果てで強い夜でも、自分の地平線の下にあることがあります。</span></div>
-  <div class="q"><b>どのくらい先まで分かりますか</b><span>今夜と次の2晩ほどは3日予報から。その先は27日予報からの大まかな目安です。</span></div>
-  <div class="q"><b>位置はどこかに送られますか</b><span>位置はiPhoneの中で使い、雲と地名を調べるときだけAppleに渡します。開発者には送りません。<a href="../../../privacy/aurora/ja/">プライバシーポリシー</a>もご覧ください。</span></div>
-  <div class="q"><b>お知らせが届きません</b><span>アプリの中でお知らせ（ベル）がオンか、iPhoneの設定アプリでNorthwatchの通知が許可されているかを確かめてください。お知らせは、選んだ強さに届く見込みの夜だけ来ます。</span></div>
-  <div class="q"><b>別のiPhoneで購読しました</b><span>アプリの購読の画面を開き、「購入を復元」を押してください。</span></div>
-  <div class="q"><b>購読をやめるには</b><span>iPhoneの設定アプリ › 自分の名前 › サブスクリプション から解約できます。</span></div>
-  <div class="q"><b>問い合わせ先は</b><span>minariapps@gmail.comにメールしてください。宇宙天気：NOAA宇宙天気予報センター。天気：Appleの天気。</span></div>
+<section class="sec a" style="padding-top:0">
+ <div class="w"><div class="faq "><h2 class="h3">よくある質問</h2><details class="q"><summary>4段の見込みはそれぞれ何ですか</summary><p>見えない：見込みなし。カメラなら写る：iPhoneのナイトモードで写る。目で見える：肉眼で見える。頭上まで：頭の上まで広がる。</p></details><details class="q"><summary>ほかの予報では強いのに「今夜は見えない見込み」と出ます</summary><p>Northwatchは自分の空を見ています。オーロラがどこまで南に届く見込みか、自分の場所で何時に暗くなるか、雲はどうか。北の果てで強い夜でも、自分の地平線の下にあることがあります。</p></details><details class="q"><summary>どのくらい先まで分かりますか</summary><p>今夜と次の2晩ほどは3日予報から。その先は27日予報からの大まかな目安です。</p></details><details class="q"><summary>位置はどこかに送られますか</summary><p>位置はiPhoneの中で使い、雲と地名を調べるときだけAppleに渡します。開発者には送りません。プライバシーポリシーもご覧ください。</p></details><details class="q"><summary>お知らせが届きません</summary><p>アプリの中でお知らせ（ベル）がオンか、iPhoneの設定アプリでNorthwatchの通知が許可されているかを確かめてください。お知らせは、選んだ強さに届く見込みの夜だけ来ます。</p></details><details class="q"><summary>別のiPhoneで購読しました</summary><p>アプリの購読の画面を開き、「購入を復元」を押してください。</p></details><details class="q"><summary>購読をやめるには</summary><p>iPhoneの設定アプリ › 自分の名前 › サブスクリプション から解約できます。</p></details><details class="q"><summary>問い合わせ先は</summary><p>minariapps@gmail.comにメールしてください。宇宙天気：NOAA宇宙天気予報センター。天気：Appleの天気。</p></details></div></div>
 </section>
 
-<section class="wrap xapps">
-  <h2>ほかのアプリ</h2>
-  <ul>
-    <li><a href="../../../apps/star/ja/"><img src="../../../icons/star.png" alt="" loading="lazy"><span><b>Star</b>今夜の本物の星空を、部屋で</span></a></li>
-    <li><a href="../../../apps/whichbloom/ja/"><img src="../../../icons/whichbloom.png" alt="" loading="lazy"><span><b>Whichbloom</b>今日の花粉を、植物の名前で</span></a></li>
-    <li><a href="../../../apps/shinkai/ja/"><img src="../../../icons/shinkai.png" alt="" loading="lazy"><span><b>Stilldeep</b>深海の生きものを飼う</span></a></li>
-    <li><a href="../../../apps/datto/ja/"><img src="../../../icons/datto.png" alt="" loading="lazy"><span><b>Datto</b>あと何日をホーム画面に</span></a></li>
-    <li><a href="../../../apps/driftfall/ja/"><img src="../../../icons/driftfall.png" alt="" loading="lazy"><span><b>Driftfall</b>自分の写真に雪と花びらを</span></a></li>
-  </ul>
-  <p class="all"><a href="../../../ja/">すべてのアプリ</a></p>
+<section class="sec a xsec">
+ <div class="w">
+  <h2 class="h3" style="font-size:32px">ほかのアプリ</h2>
+  <ul class="xl"><li><a href="../../savebar/ja/"><img src="../../../icons/savebar.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Savebar</span></a></li><li><a href="../../datto/ja/"><img src="../../../icons/datto.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Datto</span></a></li><li><a href="../../kotoba/ja/"><img src="../../../icons/kotoba.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Kotoba</span></a></li><li><a href="../../mantel/ja/"><img src="../../../icons/mantel.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Mantel</span></a></li><li><a href="../../bookspine/ja/"><img src="../../../icons/bookspine.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Bookspine</span></a></li><li><a href="../../museday/ja/"><img src="../../../icons/museday.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Museday</span></a></li><li><a href="../../todayboard/ja/"><img src="../../../icons/todayboard.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Todayboard</span></a></li><li><a href="../../threeline/ja/"><img src="../../../icons/threeline.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Threeline</span></a></li><li><a href="../../leafday/ja/"><img src="../../../icons/leafday.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Leafday</span></a></li><li><a href="../../feelboard/ja/"><img src="../../../icons/feelboard.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Feelboard</span></a></li><li><a href="../../weeklybump/ja/"><img src="../../../icons/weeklybump.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Petalweek</span></a></li><li><a href="../../rowmark/ja/"><img src="../../../icons/rowmark.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Rowmark</span></a></li><li><a href="../../nightwick/ja/"><img src="../../../icons/nightwick.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Nightwick</span></a></li><li><a href="../../driftfall/ja/"><img src="../../../icons/driftfall.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Driftfall</span></a></li><li><a href="../../classicallog/ja/"><img src="../../../icons/classicallog.png" alt="" loading="lazy" width="40" height="40"><span class="sf">ClassicalLog</span></a></li><li><a href="../../slowdial/ja/"><img src="../../../icons/slowdial.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Slowdial</span></a></li><li><a href="../../farwalk/ja/"><img src="../../../icons/farwalk.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Farwalk</span></a></li><li><a href="../../ukiyobook/ja/"><img src="../../../icons/ukiyobook.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Ukiyobook</span></a></li><li><a href="../../backlabel/ja/"><img src="../../../icons/backlabel.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Backlabel</span></a></li><li><a href="../../petalbook/ja/"><img src="../../../icons/petalbook.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Petalbook</span></a></li><li><a href="../../awayglass/ja/"><img src="../../../icons/awayglass.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Awayglass</span></a></li><li><a href="../../star/ja/"><img src="../../../icons/star.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Star</span></a></li><li><a href="../../bogday/ja/"><img src="../../../icons/bogday.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Bogday</span></a></li><li><a href="../../shinkai/ja/"><img src="../../../icons/shinkai.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Stilldeep</span></a></li><li><a href="../../noodlepass/ja/"><img src="../../../icons/noodlepass.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Noodlepass</span></a></li><li><a href="../../whichbloom/ja/"><img src="../../../icons/whichbloom.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Whichbloom</span></a></li><li><a href="../../dinosaur/ja/"><img src="../../../icons/dinosaur.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Bonewalk</span></a></li><li><a href="../../giftline/ja/"><img src="../../../icons/giftline.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Giftline</span></a></li><li><a href="../../saypost/ja/"><img src="../../../icons/saypost.png" alt="" loading="lazy" width="40" height="40"><span class="sf">Saypost</span></a></li></ul>
+ </div>
 </section>
 
-<section class="closing">
-  <p><span class="lead">出かける価値がある夜だけ、</span>空を見に行く。</p>
-  <a class="badge" href="https://apps.apple.com/app/id6844412383?pt=129250766&ct=lp-aurora-ja&mt=8"><img src="../img/badge_ja.svg" alt="App Storeからダウンロード"></a>
+<section class="a closing">
+ <div class="w">
+  <div class="cwrap" data-in><svg class="compass " viewBox="0 0 560 560" aria-hidden="true"><g class="rose"><circle cx="280.0" cy="280.0" r="276.0" fill="none" stroke="#DDEFEA" stroke-opacity=".25" stroke-width="1.5"/><g stroke="#DDEFEA" stroke-width="1.5"><line x1="280.0" y1="4.0" x2="280.0" y2="30.0" stroke-opacity=".6"/><line x1="304.1" y1="5.1" x2="303.0" y2="17.0" stroke-opacity=".3"/><line x1="327.9" y1="8.2" x2="325.8" y2="20.0" stroke-opacity=".3"/><line x1="351.4" y1="13.4" x2="348.3" y2="25.0" stroke-opacity=".3"/><line x1="374.4" y1="20.6" x2="370.3" y2="31.9" stroke-opacity=".3"/><line x1="396.6" y1="29.9" x2="391.6" y2="40.7" stroke-opacity=".3"/><line x1="418.0" y1="41.0" x2="405.0" y2="63.5" stroke-opacity=".6"/><line x1="438.3" y1="53.9" x2="431.4" y2="63.7" stroke-opacity=".3"/><line x1="457.4" y1="68.6" x2="449.7" y2="77.8" stroke-opacity=".3"/><line x1="475.2" y1="84.8" x2="466.7" y2="93.3" stroke-opacity=".3"/><line x1="491.4" y1="102.6" x2="482.2" y2="110.3" stroke-opacity=".3"/><line x1="506.1" y1="121.7" x2="496.3" y2="128.6" stroke-opacity=".3"/><line x1="519.0" y1="142.0" x2="496.5" y2="155.0" stroke-opacity=".6"/><line x1="530.1" y1="163.4" x2="519.3" y2="168.4" stroke-opacity=".3"/><line x1="539.4" y1="185.6" x2="528.1" y2="189.7" stroke-opacity=".3"/><line x1="546.6" y1="208.6" x2="535.0" y2="211.7" stroke-opacity=".3"/><line x1="551.8" y1="232.1" x2="540.0" y2="234.2" stroke-opacity=".3"/><line x1="554.9" y1="255.9" x2="543.0" y2="257.0" stroke-opacity=".3"/><line x1="556.0" y1="280.0" x2="530.0" y2="280.0" stroke-opacity=".6"/><line x1="554.9" y1="304.1" x2="543.0" y2="303.0" stroke-opacity=".3"/><line x1="551.8" y1="327.9" x2="540.0" y2="325.8" stroke-opacity=".3"/><line x1="546.6" y1="351.4" x2="535.0" y2="348.3" stroke-opacity=".3"/><line x1="539.4" y1="374.4" x2="528.1" y2="370.3" stroke-opacity=".3"/><line x1="530.1" y1="396.6" x2="519.3" y2="391.6" stroke-opacity=".3"/><line x1="519.0" y1="418.0" x2="496.5" y2="405.0" stroke-opacity=".6"/><line x1="506.1" y1="438.3" x2="496.3" y2="431.4" stroke-opacity=".3"/><line x1="491.4" y1="457.4" x2="482.2" y2="449.7" stroke-opacity=".3"/><line x1="475.2" y1="475.2" x2="466.7" y2="466.7" stroke-opacity=".3"/><line x1="457.4" y1="491.4" x2="449.7" y2="482.2" stroke-opacity=".3"/><line x1="438.3" y1="506.1" x2="431.4" y2="496.3" stroke-opacity=".3"/><line x1="418.0" y1="519.0" x2="405.0" y2="496.5" stroke-opacity=".6"/><line x1="396.6" y1="530.1" x2="391.6" y2="519.3" stroke-opacity=".3"/><line x1="374.4" y1="539.4" x2="370.3" y2="528.1" stroke-opacity=".3"/><line x1="351.4" y1="546.6" x2="348.3" y2="535.0" stroke-opacity=".3"/><line x1="327.9" y1="551.8" x2="325.8" y2="540.0" stroke-opacity=".3"/><line x1="304.1" y1="554.9" x2="303.0" y2="543.0" stroke-opacity=".3"/><line x1="280.0" y1="556.0" x2="280.0" y2="530.0" stroke-opacity=".6"/><line x1="255.9" y1="554.9" x2="257.0" y2="543.0" stroke-opacity=".3"/><line x1="232.1" y1="551.8" x2="234.2" y2="540.0" stroke-opacity=".3"/><line x1="208.6" y1="546.6" x2="211.7" y2="535.0" stroke-opacity=".3"/><line x1="185.6" y1="539.4" x2="189.7" y2="528.1" stroke-opacity=".3"/><line x1="163.4" y1="530.1" x2="168.4" y2="519.3" stroke-opacity=".3"/><line x1="142.0" y1="519.0" x2="155.0" y2="496.5" stroke-opacity=".6"/><line x1="121.7" y1="506.1" x2="128.6" y2="496.3" stroke-opacity=".3"/><line x1="102.6" y1="491.4" x2="110.3" y2="482.2" stroke-opacity=".3"/><line x1="84.8" y1="475.2" x2="93.3" y2="466.7" stroke-opacity=".3"/><line x1="68.6" y1="457.4" x2="77.8" y2="449.7" stroke-opacity=".3"/><line x1="53.9" y1="438.3" x2="63.7" y2="431.4" stroke-opacity=".3"/><line x1="41.0" y1="418.0" x2="63.5" y2="405.0" stroke-opacity=".6"/><line x1="29.9" y1="396.6" x2="40.7" y2="391.6" stroke-opacity=".3"/><line x1="20.6" y1="374.4" x2="31.9" y2="370.3" stroke-opacity=".3"/><line x1="13.4" y1="351.4" x2="25.0" y2="348.3" stroke-opacity=".3"/><line x1="8.2" y1="327.9" x2="20.0" y2="325.8" stroke-opacity=".3"/><line x1="5.1" y1="304.1" x2="17.0" y2="303.0" stroke-opacity=".3"/><line x1="4.0" y1="280.0" x2="30.0" y2="280.0" stroke-opacity=".6"/><line x1="5.1" y1="255.9" x2="17.0" y2="257.0" stroke-opacity=".3"/><line x1="8.2" y1="232.1" x2="20.0" y2="234.2" stroke-opacity=".3"/><line x1="13.4" y1="208.6" x2="25.0" y2="211.7" stroke-opacity=".3"/><line x1="20.6" y1="185.6" x2="31.9" y2="189.7" stroke-opacity=".3"/><line x1="29.9" y1="163.4" x2="40.7" y2="168.4" stroke-opacity=".3"/><line x1="41.0" y1="142.0" x2="63.5" y2="155.0" stroke-opacity=".6"/><line x1="53.9" y1="121.7" x2="63.7" y2="128.6" stroke-opacity=".3"/><line x1="68.6" y1="102.6" x2="77.8" y2="110.3" stroke-opacity=".3"/><line x1="84.8" y1="84.8" x2="93.3" y2="93.3" stroke-opacity=".3"/><line x1="102.6" y1="68.6" x2="110.3" y2="77.8" stroke-opacity=".3"/><line x1="121.7" y1="53.9" x2="128.6" y2="63.7" stroke-opacity=".3"/><line x1="142.0" y1="41.0" x2="155.0" y2="63.5" stroke-opacity=".6"/><line x1="163.4" y1="29.9" x2="168.4" y2="40.7" stroke-opacity=".3"/><line x1="185.6" y1="20.6" x2="189.7" y2="31.9" stroke-opacity=".3"/><line x1="208.6" y1="13.4" x2="211.7" y2="25.0" stroke-opacity=".3"/><line x1="232.1" y1="8.2" x2="234.2" y2="20.0" stroke-opacity=".3"/><line x1="255.9" y1="5.1" x2="257.0" y2="17.0" stroke-opacity=".3"/></g><path class="narc" d="M118.9 58.3 A274.0 274.0 0 0 1 441.1 58.3" fill="none" stroke="#7FD8C0" stroke-width="14" stroke-linecap="round" pathLength="1"/><g font-size="24" font-weight="700" text-anchor="middle"></g></g></svg>
+   <div><span style="color:#7FD8C0;font-weight:700;font-size:24px;position:absolute;top:13%">北</span>
+   <h2>今夜の空の、<br>どこに出るか。</h2><a class="badge " href="https://apps.apple.com/app/id6844412383?pt=129250766&ct=lp-aurora-ja&mt=8"><img src="../img/badge_ja.svg" alt="App Storeからダウンロード" width="163" height="54"></a></div>
+  </div>
+  <footer class="foot "><p>Made by minari ・ <a href="../../../privacy/aurora/ja/">プライバシーポリシー</a> ・ <a href="mailto:minariapps@gmail.com">お問い合わせ</a> ・ <a href="../../../ja/">すべてのアプリ</a></p><p class="langs-row"><a href="../" hreflang="en">English</a> · <b>日本語</b></p></footer>
+ </div>
 </section>
 
-<footer>iOS 17以降・Made by minari・<a href="../../../privacy/aurora/ja/">プライバシーポリシー</a></footer>
-<p class="langs-row"><a href="../" hreflang="en">English</a> · <b>日本語</b></p>
+</body>

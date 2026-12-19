@@ -7,104 +7,165 @@
 <title>Whichbloom — スギ・ヒノキ花粉予報：自分に効く花粉が記録でわかる（iPhone）</title>
 <meta name="description" content="今日の花粉を、スギ・ヒノキ・イネ科と植物ごとに。つらさを2タップで残すと、どの植物が自分に効いていそうかが分かります。">
 <link rel="canonical" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/whichbloom/ja/">
-<!-- seo -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="minari">
-<meta property="og:title" content="Whichbloom — スギ・ヒノキ花粉予報：自分に効く花粉が記録でわかる（iPhone）">
-<meta property="og:description" content="今日の花粉を、スギ・ヒノキ・イネ科と植物ごとに。つらさを2タップで残すと、どの植物が自分に効いていそうかが分かります。">
-<meta property="og:url" content="https://tdsms-mnr.github.io/minari-app-feeds/apps/whichbloom/ja/">
-<meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="https://tdsms-mnr.github.io/minari-app-feeds/og/whichbloom_ja.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<!-- /seo -->
 <link rel="alternate" hreflang="en" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/whichbloom/">
 <link rel="alternate" hreflang="ja" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/whichbloom/ja/">
 <link rel="alternate" hreflang="x-default" href="https://tdsms-mnr.github.io/minari-app-feeds/apps/whichbloom/">
+<meta name="theme-color" content="#D4E3EE">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root { --bezel:#2B2F2A; --bg:#EEF0E8; --surface:#FBF8F1; --ink:#2B2F2A; --dim:#6E736A; --track:#E2DFD5; --accent:#7D8F6A; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bezel:#2B2F2A; --bg:#EEF0E8; --surface:#FBF8F1; --ink:#2B2F2A; --dim:#6E736A; --track:#E2DFD5; --accent:#7D8F6A; }
-  }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink);
-         font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", sans-serif;
-         -webkit-font-smoothing: antialiased; line-height:1.6; }
-  a { color:var(--accent); }
-  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
-  .nav { position:sticky; top:12px; z-index:2; display:flex; justify-content:center; padding:0 16px; }
-  .nav-inner { display:flex; align-items:center; gap:10px; padding:8px 18px 8px 10px; border-radius:999px;
-               background:color-mix(in srgb, var(--surface) 80%, transparent); backdrop-filter:blur(12px);
-               box-shadow:0 1px 8px rgba(0,0,0,.06); font-weight:600; font-size:15px; }
-  .nav img { width:28px; height:28px; border-radius:7px; }
-  .nav .lang { font-weight:400; font-size:14px; color:var(--dim); text-decoration:none; margin-left:8px; }
-  .hero { display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center; padding-top:56px; padding-bottom:80px; }
-  h1 { font-size:52px; line-height:1.15; font-weight:700; letter-spacing:-0.03em; margin:0 0 24px; }
-  .lead { color:var(--accent); }
-  .sub { font-size:18px; color:var(--dim); margin:0 0 32px; max-width:30em; }
-  .badge { display:inline-block; }
-  .badge img { height:54px; display:block; }
-  .facts { display:flex; flex-wrap:wrap; gap:8px; margin:28px 0 0; padding:0; list-style:none; }
-  .facts li { font-size:14px; padding:6px 12px; border-radius:999px; background:var(--track); }
-  .device { width:100%; max-width:300px; aspect-ratio:1320/2868; border:10px solid var(--bezel); border-radius:52px;
-            overflow:hidden; box-shadow:0 30px 60px -20px rgba(43,36,39,.35); background:#000; justify-self:center; }
-  .device img { width:100%; height:100%; object-fit:cover; display:block; }
-  .statement { text-align:center; padding:96px 24px; }
-  .statement p { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 auto; max-width:22em; }
-  .split { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; padding-bottom:96px; }
-  .split.rev .text { order:2; }
-  h2 { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 0 20px; }
-  .split .text p { font-size:18px; color:var(--dim); margin:0; max-width:28em; }
-  .pricing { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding-bottom:96px; }
-  .pricing h2 { grid-column:1/-1; text-align:center; margin-bottom:12px; }
-  .plan { background:var(--surface); border-radius:32px; padding:32px; }
-  .plan h3 { font-size:22px; letter-spacing:-0.02em; margin:0 0 4px; }
-  .plan h3 .price { font-weight:400; color:var(--dim); margin-left:8px; }
-  .plan .note { color:var(--dim); margin:0 0 16px; font-size:15px; }
-  .plan ul { margin:0; padding-left:1.1em; }
-  .plan li { margin:.35em 0; }
-  .pricing.three { grid-template-columns:repeat(3, 1fr); }
-  .pricing .extra { grid-column:1/-1; background:var(--surface); border-radius:32px; padding:24px 32px; }
-  .pricing .extra h3 { font-size:18px; margin:0 0 8px; }
-  .pricing .extra ul { margin:0; padding-left:1.1em; }
-  .pricing .terms { grid-column:1/-1; text-align:center; color:var(--dim); font-size:14px; margin:8px auto 0; max-width:44em; }
-  .faq { max-width:760px; padding-bottom:96px; }
-  .faq h2 { text-align:center; margin-bottom:32px; }
-  .faq .q { border-top:1px solid var(--track); padding:20px 0; }
-  .faq .q:last-child { border-bottom:1px solid var(--track); }
-  .faq .q b { display:block; font-weight:600; margin-bottom:4px; }
-  .faq .q span { color:var(--dim); }
-  .xapps { padding-bottom:72px; }
-  .xapps h2 { text-align:center; margin:0 0 24px; }
-  .xapps ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(290px, 1fr)); gap:12px; }
-  .xapps li a { display:flex; gap:16px; align-items:center; background:var(--surface); border-radius:24px;
-                padding:16px 20px 16px 16px; text-decoration:none; color:var(--ink); }
-  .xapps img { width:56px; height:56px; border-radius:13px; flex:none; box-shadow:0 0 0 0.5px rgba(0,0,0,.08); }
-  .xapps li a > span { color:var(--dim); font-size:15px; line-height:1.4; }
-  .xapps b { display:block; font-weight:600; font-size:17px; color:var(--ink); }
-  .xapps .all { text-align:center; margin:24px 0 0; font-size:15px; }
-  .closing { text-align:center; padding:32px 24px 96px; }
-  .closing p { font-size:40px; line-height:1.2; font-weight:600; letter-spacing:-0.035em; margin:0 auto 32px; max-width:18em; }
-  footer { text-align:center; color:var(--dim); font-size:14px; padding:0 24px 16px; }
-  .langs-row { text-align:center; font-size:13px; line-height:2; color:var(--dim); margin:0 16px 32px; }
-  .nb { display:inline-block; }
-  @media (max-width: 820px) {
-    .wrap { padding:0 16px; }
-    .hero, .split, .pricing, .pricing.three { grid-template-columns:1fr; gap:40px; }
-    .hero { padding-top:48px; padding-bottom:64px; }
-    .split.rev .text { order:0; }
-    h1 { font-size:40px; }
-    h2, .statement p, .closing p { font-size:30px; }
-    .statement { padding:64px 16px; }
-    .split, .pricing, .faq { padding-bottom:64px; }
-    .device { max-width:260px; }
-  }
-  :lang(ja) h1, :lang(ja) h2, :lang(ja) .statement p, :lang(ja) .closing p { letter-spacing:0.01em; line-height:1.35; }
-  :lang(ja) h1 { font-size:46px; }
-  @media (max-width: 820px) { :lang(ja) h1 { font-size:34px; } :lang(ja) h2, :lang(ja) .statement p, :lang(ja) .closing p { font-size:26px; } }
-  :lang(ja) body { word-break:auto-phrase; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;
+ font-weight:500;line-height:1.75;-webkit-font-smoothing:antialiased;word-break:auto-phrase;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+.sf{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",sans-serif;letter-spacing:-.01em}
+.w{max-width:1248px;margin:0 auto;padding:0 24px;position:relative}
+h1,h2,.h1,.h2,.h3{font-weight:700;margin:0;letter-spacing:.04em;line-height:1.4}
+h1,.h1{font-size:clamp(34px,4.6vw,66px)}
+h2,.h2{font-size:clamp(28px,3.6vw,52px)}
+.h3{font-size:clamp(24px,2.8vw,40px)}
+.lead{font-size:clamp(16px,1.4vw,20px);opacity:.82;margin:24px 0 0;max-width:34em}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:28px 48px;position:relative;z-index:3}
+.nav-app{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:18px}
+.nav-app img{width:36px;height:36px;border-radius:8px}
+.nav-lang{font-size:15px;text-decoration:none;opacity:.8}
+.badge{display:inline-block;margin-top:36px}
+.badge img{height:54px;width:auto}
+.ph{margin:0;aspect-ratio:600/1304;border-radius:12.5%/5.752%;overflow:hidden;
+ box-shadow:0 24px 60px -20px rgba(0,0,0,.28);background:#000}
+.ph img{width:100%;height:100%;object-fit:cover}
+.crop{background-repeat:no-repeat;border-radius:28px}
+.sec{position:relative;padding:clamp(80px,10vw,150px) 0}
+.row{display:grid;grid-template-columns:1fr minmax(240px,380px);gap:clamp(40px,6vw,120px);align-items:center}
+.row.rev{grid-template-columns:minmax(240px,380px) 1fr}
+.row.rev>.ph,.row.rev>.vis{order:-1}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px}
+.pcard{border-radius:28px;padding:36px 40px 40px;background:var(--p-free,#fff);color:var(--p-free-ink,var(--ink))}
+.pcard.pro{background:var(--p-pro,#333);color:var(--p-pro-ink,#fff)}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:20px}
+.phead .pp{font-size:26px}
+.pcard ul{list-style:none;padding:0;margin:20px 0 0;font-size:16px;line-height:1.9;opacity:.88}
+.pnote{font-size:13px;opacity:.65;margin:14px 0 0}
+.terms{font-size:13px;opacity:.7;margin:20px 0 0;line-height:1.8}
+.xa{list-style:none;margin:40px 0 0;padding:0}
+.xa a{text-decoration:none}
+.xa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:28px 12px}
+.xa-grid a{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;text-align:center}
+.xa-grid img{width:64px;height:64px;border-radius:14px;box-shadow:0 0 0 .5px rgba(0,0,0,.1)}
+.xa-chips{display:flex;flex-wrap:wrap;gap:12px}
+.xa-chips a{display:flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--chip,#fff);font-size:14px;font-weight:600}
+.xa-chips img{width:28px;height:28px;border-radius:7px}
+.xa-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 32px}
+.xa-list a{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule,rgba(0,0,0,.1));font-size:14px}
+.xa-list img{width:44px;height:44px;border-radius:10px}
+.xa-list b{display:block;font-size:16px}
+.xa-list span{opacity:.75}
+.xa-list b{opacity:1}
+.faq{max-width:860px;margin:0 auto}
+.faq .q{border-top:1px solid var(--rule,rgba(0,0,0,.12));padding:20px 0}
+.faq .q:last-of-type{border-bottom:1px solid var(--rule,rgba(0,0,0,.12))}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;position:relative;padding-right:32px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:-2px;font-size:22px;font-weight:400;opacity:.6}
+.faq details[open] summary::after{content:"−"}
+.faq .q p{margin:10px 0 0;opacity:.8;font-size:16px}
+.faq h2{margin-bottom:32px}
+.faq .guides{margin:24px 0 0;font-size:15px}
+.foot{text-align:center;font-size:13px;padding:40px 24px 24px;opacity:.8}
+.foot p{margin:0 0 8px}
+.foot a{text-decoration:none}
+.foot .langs-row{opacity:.8}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+/* 出てくる動き（JS が html に .js を付けたときだけ） */
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js [data-r].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js [data-r]{opacity:1;transform:none;transition:none}}
+@media (max-width:820px){
+ .nav{padding:20px 20px}
+ .row,.row.rev{grid-template-columns:1fr;gap:48px}
+ .row>.ph,.row.rev>.ph{width:min(72vw,320px);justify-self:center}
+ .row.rev>.ph,.row.rev>.vis{order:0}
+ .price{grid-template-columns:1fr}
+ .pcard{padding:28px 24px 32px}
+ .xa-grid{grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:22px 8px}
+ .xa-grid img{width:56px;height:56px;border-radius:12px}
+ .xa-grid a{font-size:11px}
+ .badge img{height:48px}
+}
+
+html{background:#D4E3EE}
+:root{--bg:#F7F4EC;--ink:#2B2F2A;--chip:#ECE9E1}
+.sky{background:#D4E3EE}.cream{background:#F7F4EC}
+.hero .w{display:grid;grid-template-columns:1fr 400px;gap:80px;align-items:center;min-height:960px;padding-bottom:40px}
+.hero h1{font-size:clamp(34px,4.6vw,66px)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
+.tags li{background:#C3D6E3;border-radius:19px;padding:5px 16px;font-size:15px}
+.plants{max-width:1000px;margin:80px auto 0}
+.plants .k{font-size:30px;font-weight:700;opacity:.55;margin:0 0 6px}
+.prow{display:grid;grid-template-columns:1fr auto 130px;align-items:center;gap:40px;padding:18px 0;border-bottom:1px solid rgba(43,47,42,.1)}
+.prow .n{font-size:64px;font-weight:700;line-height:1.3;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.prow.hot .n{color:#A65A45}
+.pill{font-size:24px;background:#F2DCD6;color:#A65A45;border-radius:64px;padding:6px 26px;line-height:1.6}
+.meter{display:flex;gap:13px}
+.meter i{width:35px;height:15px;border-radius:35px;background:#DCDAD2}
+.meter i.on{background:#6E8A5E}
+.js .meter i.on{background:#DCDAD2;transition:background .4s}
+.js .in .meter i.on{background:#6E8A5E}
+.prow .lv{font-size:32px;opacity:.6;font-weight:500}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px;background:#E4ECF1;border-radius:20px;max-width:560px;margin-top:44px}
+.seg span{text-align:center;font-size:19px;padding:10px 0;border-radius:16px}
+.seg .on{background:#2B2F2A;color:#fff}
+.js .seg .on{background:transparent;color:inherit;transition:background .5s .3s,color .5s .3s}
+.js .seg.in .on{background:#2B2F2A;color:#fff}
+.sym{display:flex;flex-wrap:wrap;gap:12px 10px;margin-top:26px;max-width:560px}
+.sym span{background:#ECE9E1;border-radius:23px;padding:8px 22px;font-size:18px}
+.sym .on{background:#6E8A5E;color:#fff}
+.bars{margin-top:60px;max-width:580px}
+.bars div{display:grid;grid-template-columns:200px 1fr;gap:0;align-items:center;margin-bottom:40px;position:relative}
+.bars b{font-size:28px}
+.bars .hi{color:#A65A45}
+.bars i{display:block;height:12px;background:#DCDAD2;position:relative}
+.bars i em{position:absolute;left:0;top:0;bottom:0;background:#A65A45;width:var(--w)}
+.js .bars i em{width:0;transition:width 1.2s cubic-bezier(.3,.7,.2,1)}
+.js .bars.in i em{width:var(--w)}
+.bars small{position:absolute;right:0;top:44px;font-size:15px;opacity:.6}
+.sub{background:#2F3A2C;color:#fff;border-radius:28px;padding:40px 48px;margin-top:48px}
+.sub .phead{font-size:22px}.sub ul{list-style:none;padding:0;margin:22px 0 0;font-size:17px;line-height:1.9;opacity:.9}
+.sub .pnote{font-size:14px}
+.terms a{color:inherit}
+.xsec{padding-top:40px;padding-bottom:110px}
+.closing{text-align:center;padding:180px 0 30px}
+.closing h2{font-size:clamp(28px,3.4vw,48px)}
+.closing .badge{margin-top:40px}
+.closing .foot{margin-top:180px}
+@media (prefers-reduced-motion:reduce){.js .meter i.on{background:#6E8A5E;transition:none}.js .seg .on{background:#2B2F2A;color:#fff;transition:none}.js .bars i em{width:var(--w);transition:none}}
+@media (max-width:820px){
+ .hero .w{grid-template-columns:1fr;gap:48px;min-height:0;padding-top:20px}
+ .hero .ph{width:min(72vw,320px);justify-self:center}
+ .plants{margin-top:48px}
+ .plants .k{font-size:20px}
+ .prow{grid-template-columns:1fr auto;gap:8px 16px}
+ .prow .n{font-size:40px;grid-column:1/-1;gap:12px}
+ .pill{font-size:16px;padding:4px 16px}
+ .meter{gap:8px}.meter i{width:28px;height:12px}
+ .prow .lv{font-size:20px}
+ .seg span{font-size:16px}
+ .sym span{font-size:15px;padding:6px 16px}
+ .bars div{grid-template-columns:100px 1fr}
+ .bars b{font-size:22px}
+ .sub{padding:28px 24px}
+ .sub .phead{flex-direction:column;align-items:flex-start;gap:6px}
+}
 </style>
+<script>
+if(!/still/.test(location.search))document.documentElement.classList.add('js');
+addEventListener('DOMContentLoaded',()=>{
+ const io=new IntersectionObserver(es=>{for(const x of es){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}},{rootMargin:'0px 0px -12% 0px'});
+ document.querySelectorAll('[data-r],[data-in]').forEach(el=>io.observe(el));
+});
+</script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -239,80 +300,89 @@
  ]
 }
 </script>
+<body class="lp-whichbloom">
 
-<nav class="nav"><div class="nav-inner"><img src="../img/icon.png" alt="">Whichbloom<a class="lang" href="../">English</a></div></nav>
-
-<section class="wrap hero">
-  <div>
-    <h1><span class="lead">今日の花粉を、</span><span class="nb">植物ごとに。</span></h1>
-    <p class="sub">スギ・ヒノキ・イネ科と植物ごとに出す花粉予報です。近くに観測所がなくても、いる場所の値が出ます。</p>
-    <a class="badge" href="https://apps.apple.com/app/id6844322941?pt=129250766&ct=lp-whichbloom-ja&mt=8"><img src="../img/badge_ja.svg" alt="App Storeからダウンロード"></a>
-    <ul class="facts"><li>広告なし</li><li>記録はiPhoneの中だけ</li><li>7日間無料で試せる</li></ul>
+<header class="sky hero">
+ <nav class="nav "><a class="nav-app" href="./"><img src="../../../icons/whichbloom.png" alt="" width="36" height="36"><span class="sf">Whichbloom</span></a><a class="nav-lang sf" href="../" hreflang="en">English</a></nav>
+ <div class="w">
+  <div data-r>
+   <h1>今日の花粉を、<br>植物ごとに。</h1>
+   <p class="lead">スギ・ヒノキ・イネ科と植物ごとに出す花粉予報です。近くに観測所がなくても、いる場所の値が出ます。</p>
+   <ul class="tags"><li>広告なし</li><li>記録はiPhoneの中だけ</li><li>7日間無料で試せる</li></ul>
+   <a class="badge " href="https://apps.apple.com/app/id6844322941?pt=129250766&ct=lp-whichbloom-ja&mt=8"><img src="../img/badge_ja.svg" alt="App Storeからダウンロード" width="163" height="54"></a>
   </div>
-  <div class="device"><img src="../img/s1_ja.jpg" alt="Whichbloomの今日の花粉（植物ごと）"></div>
+  <figure class="ph "><img src="../img/lp2/s1.jpg" alt="Whichbloomの今日の花粉の画面" loading="lazy" decoding="async"></figure>
+ </div>
+</header>
+
+<section class="sec cream">
+ <div class="w">
+  <h2 data-r>ひとつの数字ではなく、<br>植物の名前で。</h2>
+  <div class="plants" data-in><p class="k">ヒノキが多い日</p><div class="prow hot"><span class="n">ヒノキ<span class="pill">あなたに効く</span></span><span class="meter"><i class="on" style="transition-delay:0.00s"></i><i class="on" style="transition-delay:0.18s"></i><i class="on" style="transition-delay:0.36s"></i><i class="" style="transition-delay:0.54s"></i></span><span class="lv">多い</span></div><div class="prow"><span class="n">スギ</span><span class="meter"><i class="on" style="transition-delay:0.00s"></i><i class="" style="transition-delay:0.18s"></i><i class="" style="transition-delay:0.36s"></i><i class="" style="transition-delay:0.54s"></i></span><span class="lv">少ない</span></div><div class="prow"><span class="n">イネ科</span><span class="meter"><i class="on" style="transition-delay:0.00s"></i><i class="" style="transition-delay:0.18s"></i><i class="" style="transition-delay:0.36s"></i><i class="" style="transition-delay:0.54s"></i></span><span class="lv">少ない</span></div></div>
+ </div>
 </section>
 
-<section class="statement">
-  <p><span class="lead">ひとつの数字ではなく、</span>植物の名前で。</p>
-</section>
-
-<section class="wrap split">
-  <div class="text">
-    <h2><span class="lead">つらさは、</span><span class="nb">2タップで残す。</span></h2>
-    <p>くしゃみ・目のかゆみ・鼻づまり・鼻水・薬を飲んだ。つらかった時期は花粉カレンダーで振り返れます。</p>
+<section class="sec sky">
+ <div class="w row">
+  <div data-r>
+   <h2>つらさは、<br>2タップで残す。</h2>
+   <p class="lead">くしゃみ・目のかゆみ・鼻づまり・鼻水・薬を飲んだ。つらかった時期は花粉カレンダーで振り返れます。</p>
+   <div class="seg" data-in><span class="">なし</span><span class="">少し</span><span class="on">つらい</span><span class="">とても</span></div>
+   <div class="sym"><span class="on">くしゃみ</span><span class="">目のかゆみ</span><span class="">鼻づまり</span><span class="on">鼻水</span><span class="">薬を飲んだ</span></div>
   </div>
-  <div class="device"><img src="../img/s2_ja.jpg" alt="" loading="lazy"></div>
+  <figure class="ph "><img src="../img/lp2/s2.jpg" alt="つらさを残す画面" loading="lazy" decoding="async"></figure>
+ </div>
 </section>
-<section class="wrap split rev">
-  <div class="text">
-    <h2><span class="lead">自分に効く植物が</span><span class="nb">分かる。</span></h2>
-    <p>1週間ほどで、つらかった日と花粉を重ねて、どの植物が自分に効いていそうかが分かります。出す植物は候補で、診断ではありません。</p>
+
+<section class="sec cream">
+ <div class="w row rev">
+  <div data-r>
+   <h2>自分に効く植物が<br>分かる。</h2>
+   <p class="lead">1週間ほどで、つらかった日と花粉を重ねて、どの植物が自分に効いていそうかが分かります。出す植物は候補で、診断ではありません。</p>
+   <div class="bars" data-in>
+    <div><b class="hi">ヒノキ</b><i><em style="--w:67%"></em></i><small>強い</small></div>
+    <div><b>スギ</b><i><em style="--w:4%"></em></i><small>弱い</small></div>
+   </div>
   </div>
-  <div class="device"><img src="../img/s3_ja.jpg" alt="" loading="lazy"></div>
+  <figure class="ph "><img src="../img/lp2/s3.jpg" alt="自分に効く植物の画面" loading="lazy" decoding="async"></figure>
+ </div>
 </section>
-<section class="wrap split">
-  <div class="text">
-    <h2><span class="lead">前の晩に、</span><span class="nb">知らせる。</span></h2>
-    <p>効く植物が多い日は、前の晩に知らせます。ホーム画面とロック画面のウィジェットにも、植物の名前で出ます。</p>
+
+<section class="sec sky">
+ <div class="w row">
+  <div data-r>
+   <h2>前の晩に、<br>知らせる。</h2>
+   <p class="lead">効く植物が多い日は、前の晩に知らせます。ホーム画面とロック画面のウィジェットにも、植物の名前で出ます。</p>
   </div>
-  <div class="device"><img src="../img/s4_ja.jpg" alt="" loading="lazy"></div>
+  <figure class="ph "><img src="../img/lp2/s4.jpg" alt="お知らせの設定画面" loading="lazy" decoding="async"></figure>
+ </div>
 </section>
 
-<section class="wrap pricing">
-  <h2>料金のこと</h2>
-  <div class="plan"><h3>無料</h3><p class="note">広告なし。</p><ul><li>住んでいる街の今日の花粉を、植物ごとに</li><li>つらさと症状の記録（くしゃみ・目のかゆみ・鼻づまり・鼻水・薬を飲んだ）</li><li>花粉カレンダーで、つらかった時期を振り返る</li></ul></div>
-  <div class="plan"><h3>Whichbloom subscription<span class="price">月額¥600・年額¥4,000</span></h3><p class="note">月額または年額。はじめての方は7日間無料。</p><ul><li>自分に効く植物が分かる</li><li>効く植物が多い日の前の晩に知らせる</li><li>ホーム画面とロック画面のウィジェット（植物の名前で出ます）</li><li>街の単位（約10km）ではなく、約1km単位の花粉</li></ul></div>
-  <p class="terms">購読は、期間が終わる24時間前までに解約しない限り自動で更新されます。お支払いはApple Accountに請求されます。管理と解約は、設定アプリのサブスクリプションからいつでもできます。 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">利用規約</a>・<a href="../../../privacy/whichbloom/ja/">プライバシーポリシー</a></p>
+<section class="sec cream">
+ <div class="w">
+  <h2 class="h3">料金のこと</h2>
+  <div class="sub"><div class="phead"><b>月額または年額</b><b class="pp">月額¥600・年額¥4,000</b></div><ul><li>自分に効く植物が分かる</li><li>効く植物が多い日の前の晩に知らせる</li><li>ホーム画面とロック画面のウィジェット（植物の名前で出ます）</li><li>街の単位（約10km）ではなく、約1km単位の花粉</li></ul><p class="pnote">はじめての方は7日間無料。</p></div>
+  <p class="terms">購読は、期間が終わる24時間前までに解約しない限り自動で更新されます。お支払いはApple Accountに請求されます。管理と解約は、設定アプリのサブスクリプションからいつでもできます。<br><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">利用規約</a> ・ <a href="../../../privacy/whichbloom/ja/">プライバシーポリシー</a></p>
+ </div>
 </section>
 
-<section class="wrap faq">
-  <h2>よくある質問</h2>
-  <div class="q"><b>診断ですか</b><span>診断ではありません。Whichbloomが出す植物は候補です。確かめるには、医師にアレルギーの検査を相談してください。</span></div>
-  <div class="q"><b>「花粉の少ない日」と出ます</b><span>季節の外では、ほとんどの植物が花粉をほぼ出しません。不具合ではなく、実際の予報です。</span></div>
-  <div class="q"><b>自分に効く植物はいつ分かりますか</b><span>記録を始めて1週間ほど、つらかった日が3日以上たまると分かります。<a href="../guide/which-pollen/ja/">手順はこちら</a></span></div>
-  <div class="q"><b>位置はどこかに送られますか</b><span>花粉の予報を取るために、丸めた位置（約1km。購読していなければ約10km）だけを送ります。記録はiPhoneの中に残ります。<a href="../../../privacy/whichbloom/ja/">プライバシーポリシー</a>もご覧ください。</span></div>
-  <div class="q"><b>前の晩のお知らせが届きません</b><span>購読の機能で、自分に効く植物が翌日に多いときだけ届きます。アプリの設定で「前の晩に知らせる」がオンか、iPhoneの設定アプリでWhichbloomの通知が許可されているかを確かめてください。</span></div>
-  <div class="q"><b>別のiPhoneで購読しました</b><span>アプリの設定を開き、「購入を復元」を押してください。</span></div>
-  <div class="q"><b>購読をやめるには</b><span>iPhoneの設定アプリ › 自分の名前 › サブスクリプション から解約できます。</span></div>
-  <div class="q"><b>問い合わせ先は</b><span>minariapps@gmail.comにメールしてください。花粉のデータはGoogleのものを含みます。</span></div>
+<section class="sec cream" style="padding-top:0">
+ <div class="w"><div class="faq "><h2 class="h3">よくある質問</h2><details class="q"><summary>診断ですか</summary><p>診断ではありません。Whichbloomが出す植物は候補です。確かめるには、医師にアレルギーの検査を相談してください。</p></details><details class="q"><summary>「花粉の少ない日」と出ます</summary><p>季節の外では、ほとんどの植物が花粉をほぼ出しません。不具合ではなく、実際の予報です。</p></details><details class="q"><summary>自分に効く植物はいつ分かりますか</summary><p>記録を始めて1週間ほど、つらかった日が3日以上たまると分かります。</p></details><details class="q"><summary>位置はどこかに送られますか</summary><p>花粉の予報を取るために、丸めた位置（約1km。購読していなければ約10km）だけを送ります。記録はiPhoneの中に残ります。プライバシーポリシーもご覧ください。</p></details><details class="q"><summary>前の晩のお知らせが届きません</summary><p>購読の機能で、自分に効く植物が翌日に多いときだけ届きます。アプリの設定で「前の晩に知らせる」がオンか、iPhoneの設定アプリでWhichbloomの通知が許可されているかを確かめてください。</p></details><details class="q"><summary>別のiPhoneで購読しました</summary><p>アプリの設定を開き、「購入を復元」を押してください。</p></details><details class="q"><summary>購読をやめるには</summary><p>iPhoneの設定アプリ › 自分の名前 › サブスクリプション から解約できます。</p></details><details class="q"><summary>問い合わせ先は</summary><p>minariapps@gmail.comにメールしてください。花粉のデータはGoogleのものを含みます。</p></details><p class="guides"><a href="../guide/which-pollen/ja/">手順はこちら</a></p></div></div>
 </section>
 
-<section class="wrap xapps">
-  <h2>ほかのアプリ</h2>
-  <ul>
-    <li><a href="../../../apps/aurora/ja/"><img src="../../../icons/aurora.png" alt="" loading="lazy"><span><b>Northwatch</b>今夜、オーロラはどっちの空に</span></a></li>
-    <li><a href="../../../apps/bogday/ja/"><img src="../../../icons/bogday.png" alt="" loading="lazy"><span><b>Bogday</b>食虫植物を本物どおりに育てる</span></a></li>
-    <li><a href="../../../apps/star/ja/"><img src="../../../icons/star.png" alt="" loading="lazy"><span><b>Star</b>今夜の本物の星空を、部屋で</span></a></li>
-    <li><a href="../../../apps/datto/ja/"><img src="../../../icons/datto.png" alt="" loading="lazy"><span><b>Datto</b>あと何日をホーム画面に</span></a></li>
-    <li><a href="../../../apps/leafday/ja/"><img src="../../../icons/leafday.png" alt="" loading="lazy"><span><b>Leafday</b>今日水をやる鉢をホーム画面に</span></a></li>
-  </ul>
-  <p class="all"><a href="../../../ja/">すべてのアプリ</a></p>
+<section class="cream xsec">
+ <div class="w">
+  <h2 class="h3" style="font-size:28px">ほかのアプリ</h2>
+  <ul class="xa xa-chips "><li><a href="../../savebar/ja/"><img src="../../../icons/savebar.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Savebar</span></a></li><li><a href="../../datto/ja/"><img src="../../../icons/datto.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Datto</span></a></li><li><a href="../../kotoba/ja/"><img src="../../../icons/kotoba.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Kotoba</span></a></li><li><a href="../../mantel/ja/"><img src="../../../icons/mantel.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Mantel</span></a></li><li><a href="../../bookspine/ja/"><img src="../../../icons/bookspine.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Bookspine</span></a></li><li><a href="../../museday/ja/"><img src="../../../icons/museday.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Museday</span></a></li><li><a href="../../todayboard/ja/"><img src="../../../icons/todayboard.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Todayboard</span></a></li><li><a href="../../threeline/ja/"><img src="../../../icons/threeline.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Threeline</span></a></li><li><a href="../../leafday/ja/"><img src="../../../icons/leafday.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Leafday</span></a></li><li><a href="../../feelboard/ja/"><img src="../../../icons/feelboard.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Feelboard</span></a></li><li><a href="../../weeklybump/ja/"><img src="../../../icons/weeklybump.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Petalweek</span></a></li><li><a href="../../rowmark/ja/"><img src="../../../icons/rowmark.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Rowmark</span></a></li><li><a href="../../nightwick/ja/"><img src="../../../icons/nightwick.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Nightwick</span></a></li><li><a href="../../driftfall/ja/"><img src="../../../icons/driftfall.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Driftfall</span></a></li><li><a href="../../classicallog/ja/"><img src="../../../icons/classicallog.png" alt="" loading="lazy" width="28" height="28"><span class="sf">ClassicalLog</span></a></li><li><a href="../../slowdial/ja/"><img src="../../../icons/slowdial.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Slowdial</span></a></li><li><a href="../../farwalk/ja/"><img src="../../../icons/farwalk.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Farwalk</span></a></li><li><a href="../../ukiyobook/ja/"><img src="../../../icons/ukiyobook.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Ukiyobook</span></a></li><li><a href="../../backlabel/ja/"><img src="../../../icons/backlabel.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Backlabel</span></a></li><li><a href="../../petalbook/ja/"><img src="../../../icons/petalbook.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Petalbook</span></a></li><li><a href="../../awayglass/ja/"><img src="../../../icons/awayglass.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Awayglass</span></a></li><li><a href="../../star/ja/"><img src="../../../icons/star.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Star</span></a></li><li><a href="../../aurora/ja/"><img src="../../../icons/aurora.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Northwatch</span></a></li><li><a href="../../bogday/ja/"><img src="../../../icons/bogday.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Bogday</span></a></li><li><a href="../../shinkai/ja/"><img src="../../../icons/shinkai.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Stilldeep</span></a></li><li><a href="../../noodlepass/ja/"><img src="../../../icons/noodlepass.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Noodlepass</span></a></li><li><a href="../../dinosaur/ja/"><img src="../../../icons/dinosaur.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Bonewalk</span></a></li><li><a href="../../giftline/ja/"><img src="../../../icons/giftline.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Giftline</span></a></li><li><a href="../../saypost/ja/"><img src="../../../icons/saypost.png" alt="" loading="lazy" width="28" height="28"><span class="sf">Saypost</span></a></li></ul>
+ </div>
 </section>
 
-<section class="closing">
-  <p><span class="lead">つらい日の花粉を、</span>名前で知る。</p>
-  <a class="badge" href="https://apps.apple.com/app/id6844322941?pt=129250766&ct=lp-whichbloom-ja&mt=8"><img src="../img/badge_ja.svg" alt="App Storeからダウンロード"></a>
+<section class="sky closing">
+ <div class="w" data-r>
+  <h2>今日の花粉を、<br>植物の名前で。</h2>
+  <a class="badge " href="https://apps.apple.com/app/id6844322941?pt=129250766&ct=lp-whichbloom-ja&mt=8"><img src="../img/badge_ja.svg" alt="App Storeからダウンロード" width="163" height="54"></a>
+ </div>
+ <footer class="foot "><p>Made by minari ・ <a href="../../../privacy/whichbloom/ja/">プライバシーポリシー</a> ・ <a href="mailto:minariapps@gmail.com">お問い合わせ</a> ・ <a href="../../../ja/">すべてのアプリ</a></p><p class="langs-row"><a href="../" hreflang="en">English</a> · <b>日本語</b></p></footer>
 </section>
 
-<footer>iOS 17以降・Made by minari・<a href="../../../privacy/whichbloom/ja/">プライバシーポリシー</a></footer>
-<p class="langs-row"><a href="../" hreflang="en">English</a> · <b>日本語</b></p>
+</body>
